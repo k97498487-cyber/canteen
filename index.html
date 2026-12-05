@@ -84,6 +84,11 @@ body[data-theme="newyear"] .tinsel-title {
 header.cover-on .tinsel-title { color: white; }
 @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
 header p { margin: 0; color: var(--header-sub); font-weight: 600; }
+.open-hours {
+    display: inline-block; margin-top: 10px;
+    background: rgba(255,255,255,0.16); color: #fff;
+    padding: 5px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+}
 .garland { display: flex; justify-content: center; gap: 18px; margin-top: 12px; height: 26px; }
 .bulb { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 8px currentColor; animation: twinkle 2.2s ease-in-out infinite; }
 .bulb:nth-child(1) { background:#ff5252; color:#ff5252; }
@@ -111,6 +116,15 @@ header p { margin: 0; color: var(--header-sub); font-weight: 600; }
     margin-bottom: 15px; text-align: center; color: var(--muted);
 }
 .sync-banner.connected { background: #E8F5E9; border-color: #A5D6A7; color: #1B5E20; }
+.closed-banner {
+    display: none;
+    background: #FDECEA; border: 2px solid var(--danger); color: #B01E00;
+    padding: 16px; border-radius: 16px; margin-bottom: 15px;
+    text-align: center; font-weight: 800; font-size: 16px;
+    position: relative; z-index: 500;
+}
+.closed-banner.show { display: block; }
+.closed-banner .cb-sub { font-weight: 500; font-size: 14px; margin-top: 4px; }
 .notif-banner {
     display: none; padding: 14px 16px; border-radius: 16px; margin-bottom: 15px;
     font-weight: 700; font-size: 15px; text-align: left;
@@ -264,6 +278,17 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .admin-sec { display: none; }
 .admin-sec.active { display: block; }
 
+.shop-status-box {
+    background: #FAF3E8; border: 2px solid rgba(80,35,20,0.15);
+    border-radius: 16px; padding: 14px; margin-bottom: 14px;
+}
+.shop-status-box .ss-title { font-weight: 800; margin-bottom: 6px; }
+.shop-status-open { color: #1B5E20; }
+.shop-status-closed { color: #B01E00; }
+.shop-status-auto { color: #7A5A00; }
+.shop-status-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.shop-status-btns .btn { flex: 1; min-width: 130px; font-size: 13px; padding: 10px 8px; }
+
 .admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
 .admin-item .a-emoji { font-size:34px; width:48px; text-align:center; }
@@ -313,6 +338,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <p id="site-welcome">Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛</p>
             </div>
         </div>
+        <div class="open-hours">🕘 Работаем с 9:00 до 22:00</div>
         <div class="garland" id="garland">
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -321,6 +347,11 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
     </header>
 
     <div id="sync-banner" class="sync-banner">📴 Локальный режим</div>
+
+    <div id="closed-banner" class="closed-banner">
+        🚪 Извините, столовая сейчас закрыта
+        <div class="cb-sub">Заказы принимаются с 9:00 до 22:00. Загляните позже — будем рады! 💛</div>
+    </div>
 
     <div id="notif-banner" class="notif-banner"></div>
     <div id="notif-permission" class="notif-permission">
@@ -425,6 +456,16 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
 
                 <!-- ЗАКАЗЫ -->
                 <div id="admin-sec-orders" class="admin-sec active">
+                    <div class="shop-status-box">
+                        <div class="ss-title">🚪 Режим работы заведения</div>
+                        <div id="shop-status-text" class="shop-status-auto">Часы работы: с 9:00 до 22:00</div>
+                        <div class="shop-status-btns">
+                            <button class="btn btn-outline" onclick="setShopState('auto')">🕘 По часам</button>
+                            <button class="btn btn-success" onclick="setShopState('open')">✅ Открыть сейчас</button>
+                            <button class="btn btn-danger" onclick="setShopState('closed')">🚪 Закрыть сейчас</button>
+                        </div>
+                    </div>
+
                     <h3>📦 Заказы</h3>
                     <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
                     <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
@@ -608,7 +649,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         </div>
     </div>
 
-    <footer>🍲 Столовая Дома · готовим с любовью 💛</footer>
+    <footer>🍲 Столовая Дома · готовим с любовью 💛 · с 9:00 до 22:00</footer>
 </div>
 
 <!-- НИЖНЯЯ КНОПКА КОРЗИНЫ -->
@@ -621,6 +662,8 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
 const ADMIN_PASSWORD = "020513";
 const FIREBASE_API_KEY = "AIzaSyCiius0mBxuEgge1IoL66Xy3C-nQUR6wso";
 const FIREBASE_APP_ID = "1:1044408967212:web:f8dbaae62185cc957dea9";
+const OPEN_HOUR = 9;   // начало работы
+const CLOSE_HOUR = 22; // конец работы
 
 const firebaseConfig = {
     apiKey: FIREBASE_API_KEY,
@@ -740,6 +783,54 @@ function checkNotificationPermission() {
     }
 }
 
+// ---------- Режим работы заведения ----------
+function isWithinHours() {
+    const h = new Date().getHours();
+    return h >= OPEN_HOUR && h < CLOSE_HOUR;
+}
+
+function isShopOpen() {
+    const state = settings.shopState || 'auto';
+    if (state === 'open') return true;
+    if (state === 'closed') return false;
+    return isWithinHours();
+}
+
+function updateShopStatus() {
+    const banner = document.getElementById('closed-banner');
+    const open = isShopOpen();
+    banner.classList.toggle('show', !open);
+    const state = settings.shopState || 'auto';
+    const st = document.getElementById('shop-status-text');
+    if (st) {
+        if (state === 'open') {
+            st.textContent = '✅ Заведение ОТКРЫТО (открыто вручную)';
+            st.className = 'ss-title shop-status-open';
+        } else if (state === 'closed') {
+            st.textContent = '🚪 Заведение ЗАКРЫТО (закрыто вручную)';
+            st.className = 'ss-title shop-status-closed';
+        } else {
+            st.textContent = isWithinHours()
+                ? '🕘 Открыто по часам работы (9:00 – 22:00)'
+                : '🌙 Сейчас вне часов работы — закрыто до 9:00';
+            st.className = 'ss-title ' + (isWithinHours() ? 'shop-status-open' : 'shop-status-closed');
+        }
+    }
+}
+
+function setShopState(state) {
+    if (!cloudMode) { settings.shopState = state; updateShopStatus(); return; }
+    firebase.database().ref('settings/shopState').set(state).then(function() {
+        const msg = state === 'open' ? 'Заведение открыто ✅'
+            : state === 'closed' ? 'Заведение закрыто 🚪'
+            : 'Возвращён режим по часам работы (9:00 – 22:00) 🕘';
+        alert(msg);
+    });
+}
+
+// Проверка каждый час — если время вышло за график, статус обновится сам
+setInterval(updateShopStatus, 60 * 1000);
+
 // ---------- Снегопад ----------
 function startSnow() {
     const container = document.getElementById('snowfall');
@@ -782,6 +873,7 @@ function showTab(name) {
     });
     if (name === 'menu') hideBanner();
     if (name !== 'cart') window.scrollTo(0, 0);
+    updateShopStatus();
 }
 
 function showAdminTab(name) {
@@ -803,7 +895,10 @@ function setMode(mode) {
 
 // ---------- Настройки ----------
 function startSettingsListener() {
-    if (!cloudMode) return;
+    if (!cloudMode) {
+        updateShopStatus();
+        return;
+    }
     firebase.database().ref('settings').on('value', function(snap) {
         settings = snap.val() || {};
         applyTheme(settings.theme || 'bk');
@@ -816,6 +911,7 @@ function startSettingsListener() {
             renderBlocksAdmin();
         }
         renderBlocks();
+        updateShopStatus();
     });
 }
 
@@ -1240,6 +1336,7 @@ function addToCart(name, qty, note) {
 }
 
 function addCustomToCart() {
+    if (!isShopOpen()) { alert("Столовая сейчас закрыта 🚪 Заказы принимаются с 9:00 до 22:00."); return; }
     const name = document.getElementById('custom-name').value.trim();
     const note = document.getElementById('custom-note').value.trim();
     const qty = parseInt(document.getElementById('custom-qty').value, 10) || 1;
@@ -1295,6 +1392,10 @@ function renderCart() {
 }
 
 function checkout() {
+    if (!isShopOpen()) {
+        alert("Столовая сейчас закрыта 🚪\nЗаказы принимаются с 9:00 до 22:00. Загляните позже!");
+        return;
+    }
     if (cart.length === 0) { alert("Корзина пуста!"); return; }
     const customerName = document.getElementById('customer-name').value.trim();
     if (!customerName) { alert("Напишите ваше имя, чтобы мы знали, чей заказ 🙂"); return; }
@@ -1559,6 +1660,7 @@ function loginAdmin() {
         renderAdminMenuList();
         renderBlocksAdmin();
         renderThemeGrid();
+        updateShopStatus();
         if (settings.cover) {
             document.getElementById('cover-preview').src = settings.cover;
             document.getElementById('cover-preview').style.display = 'block';
@@ -1581,6 +1683,7 @@ function logoutAdmin() {
 startSnow();
 if (myName) document.getElementById('customer-name').value = myName;
 checkNotificationPermission();
+updateShopStatus();
 renderCart();
 loadMenu();
 startOrdersListener();
