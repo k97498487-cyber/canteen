@@ -1,461 +1,660 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Столовая</title>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-    <style>
-        :root {
-            --primary: #4a90e2;
-            --success: #2ecc71;
-            --danger: #e74c3c;
-            --bg: #f4f7f6;
-            --text: #333;
-            --card: #ffffff;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            background: var(--card);
-            padding: 15px 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .status-badge {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .status-connected {
-            background-color: var(--success);
-            color: white;
-        }
-        .status-disconnected {
-            background-color: #f39c12;
-            color: white;
-        }
-        .main-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 20px;
-        }
-        @media (max-width: 768px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-        .menu-item {
-            background: var(--card);
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-        }
-        .menu-item h3 {
-            margin: 0 0 10px 0;
-            color: var(--primary);
-        }
-        .menu-item .price {
-            font-weight: bold;
-            margin-top: auto;
-            margin-bottom: 10px;
-        }
-        .add-btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-        }
-        .add-btn:hover {
-            background-color: #357abd;
-        }
-        .cart-panel {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-        }
-        .cart-total {
-            margin-top: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            text-align: right;
-        }
-        .checkout-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--success);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            margin-top: 15px;
-            cursor: pointer;
-        }
-        .admin-panel {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-top: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        .admin-actions button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-right: 10px;
-            color: white;
-        }
-        .btn-add { background-color: var(--primary); }
-        .btn-clear { background-color: var(--danger); }
-        .orders-list {
-            margin-top: 20px;
-        }
-        .order-card {
-            background: var(--card);
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary);
-            margin-bottom: 10px;
-        }
-        .loading {
-            text-align: center;
-            padding: 20px;
-            color: #777;
-        }
-        .type-label {
-            color: #888;
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍲 Столовая Дома</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<style>
+:root {
+    --primary: #e67e22;
+    --primary-dark: #cf6a15;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --bg: #fdf6ec;
+    --text: #4a3b2a;
+    --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+header {
+    background: linear-gradient(135deg, #ffe3c2, #ffd0a8);
+    padding: 25px 20px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 15px;
+    text-align: center;
+}
+header h1 { margin: 0 0 8px 0; color: #8a4b10; }
+header p { margin: 0; color: #a06a30; }
+.sync-banner {
+    background: #fff3d6;
+    border: 1px solid #f0d9a0;
+    color: #8a6d1a;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.sync-banner.connected { background: #e2f7e8; border-color: #b6e6c5; color: #1e7a44; }
+nav { display: flex; gap: 10px; margin-bottom: 20px; }
+nav button {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--primary);
+    background: var(--card);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+nav button.active { background: var(--primary); color: white; }
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; color: #8a4b10; }
+.page { display: none; }
+.page.active { display: block; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #e0d0b8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+.btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--success); }
+.btn-danger { background: var(--danger); }
+.btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline.active { background: var(--primary); color: white; }
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 15px;
+}
+.menu-item {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+.menu-item .emoji { font-size: 34px; margin-bottom: 6px; }
+.menu-item h3 { margin: 0 0 4px 0; color: var(--primary-dark); }
+.menu-item .desc { color: #8a7a64; font-size: 14px; margin: 0 0 8px 0; }
+.menu-item .price { font-weight: bold; margin-top: auto; margin-bottom: 10px; font-size: 17px; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.cat-tab {
+    padding: 7px 14px;
+    border: 1px solid #e0d0b8;
+    border-radius: 20px;
+    background: var(--card);
+    cursor: pointer;
+    font-size: 14px;
+}
+.cat-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0e8da; }
+.del-btn { color: var(--danger); background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 8px; }
+.cart-total { margin-top: 12px; font-size: 18px; font-weight: bold; text-align: right; }
+.mode-row { display: flex; gap: 10px; margin: 12px 0; }
+.mode-row button { flex: 1; }
+.order-card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.mode-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
+.mode-dinein { background: var(--primary); }
+.mode-takeaway { background: #f39c12; }
+.status-done { color: var(--success); font-weight: 600; }
+.status-new { color: var(--danger); font-weight: 600; }
+.muted { color: #999; text-align: center; padding: 15px 0; }
+details { margin-top: 15px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
+details ol { color: #7a6a52; font-size: 14px; }
+footer { text-align: center; color: #a08a68; padding: 20px 0; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🍽️ Столовая</h1>
-            <div id="status-badge" class="status-badge status-disconnected">☁️ Локальный режим</div>
-        </header>
+<div class="container">
+    <header>
+        <h1>🍲 Столовая Дома</h1>
+        <p>🏡 Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛</p>
+    </header>
 
-        <div class="main-content">
-            <div>
-                <h2>Меню</h2>
-                <div class="menu-grid" id="menu-container">
-                    <div class="loading">Загрузка меню...</div>
+    <div id="sync-banner" class="sync-banner">📴 Локальный режим — заказы не синхронизируются. Инструкция для подключения — в панели админа.</div>
+
+    <nav>
+        <button id="tab-menu" class="active" onclick="showTab('menu')">🍽 Меню</button>
+        <button id="tab-orders" onclick="showTab('orders')">📋 Мои заказы</button>
+        <button id="tab-admin" onclick="showTab('admin')">🔐 Админ</button>
+    </nav>
+
+    <!-- СТРАНИЦА МЕНЮ -->
+    <div id="page-menu" class="page active">
+        <div class="card">
+            <h2>✍️ Заказать своё блюдо</h2>
+            <p>Хочешь что-то особенное? Напиши, что приготовить, и это появится в заказе!</p>
+            <div class="form-group">
+                <label>Название блюда</label>
+                <input type="text" id="custom-name" placeholder="Например: Блины с икрой">
+            </div>
+            <div class="form-group">
+                <label>Как готовить / пожелания</label>
+                <input type="text" id="custom-note" placeholder="Например: блинчики тонкие, сметана сверху">
+            </div>
+            <div class="form-group">
+                <label>Количество (порций)</label>
+                <input type="number" id="custom-qty" value="1" min="1">
+            </div>
+            <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
+        </div>
+
+        <div class="card">
+            <h2>🛒 Ваш заказ</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
+            <div class="form-group" style="margin-top:12px;">
+                <label>Ваше имя</label>
+                <input type="text" id="customer-name" placeholder="Кто заказывает?">
+            </div>
+            <div class="form-group">
+                <label>Комментарий (когда подать, пожелания)</label>
+                <input type="text" id="customer-comment" placeholder="Например: к обеду в 13:00">
+            </div>
+            <div class="form-group">
+                <label>Как получите заказ?</label>
+                <div class="mode-row">
+                    <button id="mode-dinein" class="btn btn-outline active" onclick="setMode('В заведении')">🏠 В заведении</button>
+                    <button id="mode-takeaway" class="btn btn-outline" onclick="setMode('С собой')">🥡 С собой</button>
                 </div>
             </div>
-            <div>
-                <div class="cart-panel">
-                    <h3>Корзина</h3>
-                    <div id="cart-items"></div>
-                    <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
-                    <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
-                </div>
+            <button class="btn btn-success" style="width:100%;" onclick="checkout()">Отправить заказ ✅</button>
+        </div>
 
-                <div class="admin-panel">
-                    <h3>🔐 Админ-панель</h3>
-                    <div id="admin-login">
-                        <div class="form-group">
-                            <label>Пароль</label>
-                            <input type="password" id="admin-password" placeholder="Введите пароль">
-                        </div>
-                        <button class="btn-add" onclick="loginAdmin()">Войти</button>
-                    </div>
-                    <div id="admin-content" style="display: none;">
-                        <div class="form-group">
-                            <label>Название блюда</label>
-                            <input type="text" id="item-name" placeholder="Например: Борщ">
-                        </div>
-                        <div class="form-group">
-                            <label>Цена (₽)</label>
-                            <input type="number" id="item-price" placeholder="150">
-                        </div>
-                        <div class="form-group">
-                            <label>Тип</label>
-                            <select id="item-type">
-                                <option value="Суп">Суп</option>
-                                <option value="Горячее">Горячее</option>
-                                <option value="Салат">Салат</option>
-                                <option value="Напиток">Напиток</option>
-                            </select>
-                        </div>
-                        <div class="admin-actions">
-                            <button class="btn-add" onclick="addMenuItem()">Добавить блюдо</button>
-                            <button class="btn-clear" onclick="clearCompleted()">Очистить выполненные</button>
-                        </div>
-                    </div>
-                    <div class="orders-list">
-                        <h3>Заказы</h3>
-                        <div id="orders-container"><p>Загрузка заказов...</p></div>
-                    </div>
-                </div>
+        <div class="card">
+            <h2>🍽 Меню</h2>
+            <div class="cat-tabs" id="cat-tabs"></div>
+            <div class="menu-grid" id="menu-container">
+                <div class="muted">Загрузка меню...</div>
             </div>
         </div>
     </div>
 
-    <script>
-        // ================== НАСТРОЙКИ ==================
-        const ADMIN_PASSWORD = "020513"
-        const FIREBASE_API_KEY = "AIzaSyCiius0mBxuEgge1IoL66Xy3C-nQUR6wso";
+    <!-- СТРАНИЦА МОИХ ЗАКАЗОВ -->
+    <div id="page-orders" class="page">
+        <div class="card">
+            <h2>📋 Мои заказы</h2>
+            <div id="my-orders-container"><div class="muted">Загрузка заказов...</div></div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА АДМИНА -->
+    <div id="page-admin" class="page">
+        <div class="card" id="admin-login">
+            <h2>🔐 Вход для администратора</h2>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="admin-password" placeholder="Введите пароль">
+            </div>
+            <button class="btn btn-primary" onclick="loginAdmin()">Войти</button>
+        </div>
+
+        <div id="admin-content" style="display:none;">
+            <div class="card">
+                <h2>⚙️ Панель администратора</h2>
+
+                <h3>📦 Заказы</h3>
+                <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить выполненные</button>
+                <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
+
+                <h3 style="margin-top:25px;">📖 Управление меню</h3>
+                <div class="form-group">
+                    <label>Название блюда</label>
+                    <input type="text" id="item-name" placeholder="Например: Борщ">
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <input type="text" id="item-desc" placeholder="Например: с пампушками и сметаной">
+                </div>
+                <div class="form-group">
+                    <label>Цена (₽)</label>
+                    <input type="number" id="item-price" placeholder="150">
+                </div>
+                <div class="form-group">
+                    <label>Эмодзи</label>
+                    <input type="text" id="item-emoji" placeholder="🍲">
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="item-category">
+                        <option value="Первые блюда">Первые блюда</option>
+                        <option value="Вторые блюда">Вторые блюда</option>
+                        <option value="Салаты">Салаты</option>
+                        <option value="Завтраки">Завтраки</option>
+                        <option value="Десерты">Десерты</option>
+                        <option value="Напитки">Напитки</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
+
+                <details>
+                    <summary>☁️ Синхронизация: как подключить (5 минут)</summary>
+                    <ol>
+                        <li>Зайдите на сайт <b>firebase.google.com</b> под своим Google-аккаунтом и нажмите «Создать проект».</li>
+                        <li>В меню слева выберите Realtime Database → «Создать базу данных» → режим «Тест».</li>
+                        <li>Откройте Настройки проекта → «Ваши приложения» → значок веб <b>&lt;/&gt;</b> → зарегистрируйте приложение.</li>
+                        <li>Скопируйте блок <code>firebaseConfig</code> — значения в кавычках.</li>
+                        <li>Откройте файл index.html на GitHub (карандаш) и впишите ключи в строки <code>FIREBASE_API_KEY</code> и <code>FIREBASE_APP_ID</code>.</li>
+                        <li>Сохраните — и заказы всей семьи будут появляться в админке в реальном времени 🎉</li>
+                    </ol>
+                </details>
+
+                <p style="margin-top:15px;"><button class="btn btn-outline" onclick="logoutAdmin()">Выйти из админки</button></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>Столовая Дома · готовим с любовью 💛</footer>
+</div>
+
+<script>
+// ================== НАСТРОЙКИ ==================
+const ADMIN_PASSWORD = "020513";
+const FIREBASE_API_KEY = "AIzaSyCiius0mBxuEgge1IoL66Xy3C-nQUR6wso";
 const FIREBASE_APP_ID = "1:1044408967212:web:f8dbaae62185cc957dea9";
 
-        const firebaseConfig = {
-            apiKey: FIREBASE_API_KEY,
-            authDomain: "domos-3f19f.firebaseapp.com",
-            databaseURL: "https://domos-3f19f-default-rtdb.firebaseio.com",
-            projectId: "domos-3f19f",
-            storageBucket: "domos-3f19f.appspot.com",
-            messagingSenderId: "",
-            appId: FIREBASE_APP_ID
+const firebaseConfig = {
+    apiKey: FIREBASE_API_KEY,
+    authDomain: "domos-3f19f.firebaseapp.com",
+    databaseURL: "https://domos-3f19f-default-rtdb.firebaseio.com",
+    projectId: "domos-3f19f",
+    storageBucket: "domos-3f19f.appspot.com",
+    messagingSenderId: "",
+    appId: FIREBASE_APP_ID
+};
+
+let cart = [];
+let orderMode = 'В заведении';
+let isAdminLoggedIn = false;
+let cloudMode = false;
+let allMenuItems = [];
+let currentCategory = 'Всё';
+let allOrders = {};
+
+// ---------- Запуск Firebase ----------
+const configReady = FIREBASE_API_KEY.length > 20 && FIREBASE_APP_ID.length > 5;
+if (configReady) {
+    try {
+        firebase.initializeApp(firebaseConfig);
+        cloudMode = true;
+        const banner = document.getElementById('sync-banner');
+        banner.textContent = "☁️ Синхронизация включена — заказы и меню общие для всей семьи!";
+        banner.className = "sync-banner connected";
+    } catch (e) {
+        console.error("Ошибка Firebase:", e);
+    }
+}
+
+// ---------- Вкладки ----------
+function showTab(name) {
+    ['menu', 'orders', 'admin'].forEach(function(t) {
+        document.getElementById('page-' + t).classList.toggle('active', t === name);
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+    });
+}
+
+// ---------- Режим получения ----------
+function setMode(mode) {
+    orderMode = mode;
+    document.getElementById('mode-dinein').classList.toggle('active', mode === 'В заведении');
+    document.getElementById('mode-takeaway').classList.toggle('active', mode === 'С собой');
+}
+
+// ---------- Меню ----------
+function loadMenu() {
+    const container = document.getElementById('menu-container');
+    if (!cloudMode) {
+        container.innerHTML = '<div class="muted">Меню пустое. Войдите в админку и добавьте блюда.</div>';
+        return;
+    }
+    firebase.database().ref('menu').on('value', function(snapshot) {
+        const menu = snapshot.val();
+        allMenuItems = [];
+        if (menu) {
+            Object.keys(menu).forEach(function(key) {
+                const item = menu[key];
+                item._key = key;
+                allMenuItems.push(item);
+            });
+        }
+        buildCategoryTabs();
+        renderMenu();
+    });
+}
+
+function buildCategoryTabs() {
+    const tabsContainer = document.getElementById('cat-tabs');
+    tabsContainer.innerHTML = '';
+    const types = ['Всё'];
+    allMenuItems.forEach(function(item) {
+        const cat = item.category || 'Другое';
+        if (types.indexOf(cat) === -1) types.push(cat);
+    });
+    types.forEach(function(type) {
+        const btn = document.createElement('button');
+        btn.className = 'cat-tab' + (type === currentCategory ? ' active' : '');
+        btn.textContent = type;
+        btn.onclick = function() {
+            currentCategory = type;
+            buildCategoryTabs();
+            renderMenu();
         };
+        tabsContainer.appendChild(btn);
+    });
+}
 
-        let cart = [];
-        let isAdminLoggedIn = false;
-        let cloudMode = false;
+function renderMenu() {
+    const container = document.getElementById('menu-container');
+    container.innerHTML = '';
+    const items = allMenuItems.filter(function(item) {
+        return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
+    });
+    if (items.length === 0) {
+        container.innerHTML = '<div class="muted">В этой категории пока пусто 🍳</div>';
+        return;
+    }
+    items.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.textContent = item.emoji || '🍽';
+        const nameEl = document.createElement('h3');
+        nameEl.textContent = item.name;
+        const descEl = document.createElement('p');
+        descEl.className = 'desc';
+        descEl.textContent = item.description || '';
+        const priceEl = document.createElement('div');
+        priceEl.className = 'price';
+        priceEl.textContent = item.price + ' ₽';
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'В корзину';
+        btn.onclick = function() { addToCart(item.name, Number(item.price), 1); };
+        div.appendChild(emoji);
+        div.appendChild(nameEl);
+        div.appendChild(descEl);
+        div.appendChild(priceEl);
+        div.appendChild(btn);
+        container.appendChild(div);
+    });
+}
 
-        // ---------- Проверка конфига и запуск ----------
-        const configReady = FIREBASE_API_KEY.length > 20 && FIREBASE_APP_ID.length > 5;
-
-        if (configReady) {
-            try {
-                firebase.initializeApp(firebaseConfig);
-                cloudMode = true;
-                const badge = document.getElementById('status-badge');
-                badge.textContent = "☁️ Синхронизация включена";
-                badge.className = "status-badge status-connected";
-            } catch (e) {
-                console.error("Ошибка Firebase:", e);
-            }
-        }
-
-        // ---------- Меню ----------
-        function loadMenu() {
-            const container = document.getElementById('menu-container');
-            if (!cloudMode) {
-                container.innerHTML = '<p>Меню пустое. Войдите в админ-панель и добавьте блюда.</p>';
-                return;
-            }
-            firebase.database().ref('menu').once('value').then(snapshot => {
-                const menu = snapshot.val();
-                container.innerHTML = '';
-                if (menu) {
-                    Object.keys(menu).forEach(key => {
-                        const item = menu[key];
-                        const div = document.createElement('div');
-                        div.className = 'menu-item';
-                        const nameEl = document.createElement('h3');
-                        nameEl.textContent = item.name;
-                        const typeEl = document.createElement('p');
-                        typeEl.className = 'type-label';
-                        typeEl.textContent = item.type;
-                        const priceEl = document.createElement('div');
-                        priceEl.className = 'price';
-                        priceEl.textContent = item.price + ' ₽';
-                        const btn = document.createElement('button');
-                        btn.className = 'add-btn';
-                        btn.textContent = 'В корзину';
-                        btn.onclick = () => addToCart(item.name, item.price);
-                        div.appendChild(nameEl);
-                        div.appendChild(typeEl);
-                        div.appendChild(priceEl);
-                        div.appendChild(btn);
-                        container.appendChild(div);
-                    });
-                } else {
-                    container.innerHTML = '<p>Меню пустое. Добавьте блюда в админ-панели.</p>';
-                }
-            }).catch(() => {
-                container.innerHTML = '<p style="color:red">Ошибка загрузки меню</p>';
-            });
-        }
-
-        // ---------- Корзина ----------
-        function addToCart(name, price) {
-            cart.push({ name: name, price: price });
+// ---------- Корзина ----------
+function addToCart(name, price, qty) {
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name && cart[i].price === price) {
+            cart[i].qty += qty;
             renderCart();
+            return;
         }
+    }
+    cart.push({ name: name, price: price, qty: qty, note: '' });
+    renderCart();
+}
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
+function addCustomToCart() {
+    const name = document.getElementById('custom-name').value.trim();
+    const note = document.getElementById('custom-note').value.trim();
+    const qty = parseInt(document.getElementById('custom-qty').value, 10) || 1;
+    if (!name) { alert("Напишите, что приготовить 🙂"); return; }
+    cart.push({ name: name, price: 0, qty: qty, note: note, custom: true });
+    document.getElementById('custom-name').value = '';
+    document.getElementById('custom-note').value = '';
+    document.getElementById('custom-qty').value = 1;
+    renderCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    container.innerHTML = '';
+    let total = 0;
+    if (cart.length === 0) {
+        container.innerHTML = '<div class="muted">Корзина пока пустая 🛒</div>';
+    }
+    cart.forEach(function(item, index) {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        const nameSpan = document.createElement('span');
+        let text = item.name + ' × ' + item.qty;
+        if (item.custom) {
+            text += ' (своё блюдо)';
+        }
+        nameSpan.textContent = text;
+        const rightSpan = document.createElement('span');
+        rightSpan.textContent = (item.price * item.qty) + ' ₽';
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '✕';
+        delBtn.className = 'del-btn';
+        delBtn.onclick = function() { removeFromCart(index); };
+        rightSpan.appendChild(delBtn);
+        div.appendChild(nameSpan);
+        div.appendChild(rightSpan);
+        container.appendChild(div);
+    });
+    document.getElementById('cart-total').textContent = total;
+}
+
+function checkout() {
+    if (cart.length === 0) { alert("Корзина пуста!"); return; }
+    const customerName = document.getElementById('customer-name').value.trim();
+    if (!customerName) { alert("Напишите ваше имя, чтобы мы знали, чей заказ 🙂"); return; }
+    const comment = document.getElementById('customer-comment').value.trim();
+    const items = cart.map(function(i) {
+        return { name: i.name, qty: i.qty, note: i.note || '', price: i.price };
+    });
+    const total = cart.reduce(function(sum, i) { return sum + i.price * i.qty; }, 0);
+    const order = {
+        customer: customerName,
+        comment: comment,
+        items: items,
+        total: total,
+        mode: orderMode,
+        status: 'new',
+        timestamp: new Date().toLocaleString()
+    };
+    if (cloudMode) {
+        firebase.database().ref('orders').push(order).then(function() {
+            alert("Заказ отправлен! 💛 (" + orderMode + ")");
+            cart = [];
             renderCart();
-        }
+            document.getElementById('customer-comment').value = '';
+        }).catch(function(err) {
+            alert("Ошибка отправки: " + err);
+        });
+    } else {
+        alert("Заказ сохранён локально (облако не подключено).");
+        cart = [];
+        renderCart();
+    }
+}
 
-        function renderCart() {
-            const container = document.getElementById('cart-items');
-            container.innerHTML = '';
-            let total = 0;
-            cart.forEach(function(item, index) {
-                total += item.price;
-                const div = document.createElement('div');
-                div.className = 'cart-item';
-                const nameSpan = document.createElement('span');
-                nameSpan.textContent = item.name;
-                const priceSpan = document.createElement('span');
-                priceSpan.textContent = item.price + ' ₽';
-                const delBtn = document.createElement('button');
-                delBtn.textContent = '✕';
-                delBtn.style.cssText = 'color:red; background:none; border:none; cursor:pointer; margin-left:8px;';
-                delBtn.onclick = function() { removeFromCart(index); };
-                priceSpan.appendChild(delBtn);
-                div.appendChild(nameSpan);
-                div.appendChild(priceSpan);
-                container.appendChild(div);
-            });
-            document.getElementById('cart-total').textContent = total;
-        }
+// ---------- Заказы ----------
+function renderOrderCard(order, forAdmin) {
+    const div = document.createElement('div');
+    div.className = 'order-card';
+    const itemsText = (order.items || []).map(function(i) {
+        return i.name + ' × ' + i.qty + (i.note ? ' (' + i.note + ')' : '');
+    }).join(', ');
+    const mode = order.mode || 'В заведении';
+    const modeClass = mode === 'С собой' ? 'mode-takeaway' : 'mode-dinein';
+    const statusHtml = order.status === 'done'
+        ? '<span class="status-done">Выполнен ✅</span>'
+        : '<span class="status-new">Новый 🔔</span>';
+    let html = '<strong>' + (order.customer || 'Гость') + '</strong> · ' + (order.timestamp || '') +
+        ' <span class="mode-tag ' + modeClass + '">' + mode + '</span><br>' +
+        '<strong>Блюда: </strong>' + itemsText + '<br>' +
+        '<strong>Итого: </strong>' + (order.total || 0) + ' ₽<br>';
+    if (order.comment) html += '<strong>Комментарий: </strong>' + order.comment + '<br>';
+    html += '<strong>Статус: </strong>' + statusHtml;
+    div.innerHTML = html;
+    if (forAdmin && order.status !== 'done') {
+        const doneBtn = document.createElement('button');
+        doneBtn.className = 'btn btn-success';
+        doneBtn.style.marginTop = '8px';
+        doneBtn.textContent = 'Выполнено ✅';
+        doneBtn.onclick = function() { markDone(order._key); };
+        div.appendChild(doneBtn);
+    }
+    return div;
+}
 
-        function checkout() {
-            if (cart.length === 0) {
-                alert("Корзина пуста!");
-                return;
-            }
-            const names = cart.map(function(i) { return i.name; });
-            const total = cart.reduce(function(sum, i) { return sum + i.price; }, 0);
-            const order = {
-                items: names,
-                total: total,
-                status: 'new',
-                timestamp: new Date().toLocaleString()
-            };
-            if (cloudMode) {
-                firebase.database().ref('orders').push(order).then(function() {
-                    alert("Заказ отправлен!");
-                    cart = [];
-                    renderCart();
-                }).catch(function(err) {
-                    alert("Ошибка отправки: " + err);
-                });
-            } else {
-                alert("Заказ сохранён локально (облако не подключено).");
-                cart = [];
-                renderCart();
-            }
-        }
+function startOrdersListener() {
+    if (!cloudMode) {
+        document.getElementById('admin-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        document.getElementById('my-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    firebase.database().ref('orders').on('value', function(snapshot) {
+        allOrders = snapshot.val() || {};
+        renderMyOrders();
+        renderAdminOrders();
+    });
+}
 
-        // ---------- Админ-панель ----------
-        function loginAdmin() {
-            const pass = document.getElementById('admin-password').value;
-            if (pass === ADMIN_PASSWORD) {
-                isAdminLoggedIn = true;
-                document.getElementById('admin-login').style.display = 'none';
-                document.getElementById('admin-content').style.display = 'block';
-            } else {
-                alert("Неверный пароль");
-            }
-        }
+function renderMyOrders() {
+    const container = document.getElementById('my-orders-container');
+    container.innerHTML = '';
+    const list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; });
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет. Загляните в меню 🙂</div>';
+        return;
+    }
+    list.reverse();
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, false));
+    });
+}
 
-        function addMenuItem() {
-            if (!isAdminLoggedIn) return;
-            const name = document.getElementById('item-name').value.trim();
-            const price = parseInt(document.getElementById('item-price').value, 10);
-            const type = document.getElementById('item-type').value;
-            if (!name || !price) {
-                alert("Заполните название и цену");
-                return;
-            }
-            if (cloudMode) {
-                firebase.database().ref('menu').push({ name: name, price: price, type: type }).then(function() {
-                    document.getElementById('item-name').value = '';
-                    document.getElementById('item-price').value = '';
-                    loadMenu();
-                });
-            } else {
-                alert("Сначала вставьте ключи Firebase в код (FIREBASE_API_KEY и FIREBASE_APP_ID).");
-            }
-        }
+function renderAdminOrders() {
+    const container = document.getElementById('admin-orders-container');
+    container.innerHTML = '';
+    const list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; });
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    list.reverse();
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, true));
+    });
+}
 
-        function clearCompleted() {
-            if (!isAdminLoggedIn) return;
-            if (confirm("Очистить все выполненные заказы?")) {
-                if (cloudMode) {
-                    firebase.database().ref('orders').remove().then(loadOrders);
-                } else {
-                    document.getElementById('orders-container').innerHTML = '<p>Заказов пока нет.</p>';
-                }
-            }
-        }
+function markDone(key) {
+    if (!cloudMode) return;
+    firebase.database().ref('orders/' + key + '/status').set('done');
+}
 
-        // ---------- Заказы ----------
-        function loadOrders() {
-            const container = document.getElementById('orders-container');
-            if (!cloudMode) {
-                container.innerHTML = '<p>Заказов пока нет.</p>';
-                return;
-            }
-            firebase.database().ref('orders').once('value').then(function(snapshot) {
-                container.innerHTML = '';
-                const orders = snapshot.val();
-                if (orders) {
-                    const list = Object.keys(orders).map(function(k) { return orders[k]; });
-                    list.reverse();
-                    list.forEach(function(order) {
-                        const div = document.createElement('div');
-                        div.className = 'order-card';
-                        const itemsText = Array.isArray(order.items) ? order.items.join(', ') : String(order.items);
-                        div.innerHTML = '<strong>Заказ от: </strong>' + order.timestamp + '<br>' +
-                            '<strong>Блюда: </strong>' + itemsText + '<br>' +
-                            '<strong>Итого: </strong>' + order.total + ' ₽<br>' +
-                            '<strong>Статус: </strong><span style="color:green">Новый</span>';
-                        container.appendChild(div);
-                    });
-                } else {
-                    container.innerHTML = '<p>Заказов пока нет.</p>';
-                }
-            }).catch(function() {
-                container.innerHTML = '<p style="color:red">Ошибка загрузки заказов</p>';
-            });
-        }
+function clearCompleted() {
+    if (!isAdminLoggedIn) return;
+    if (!confirm("Очистить все выполненные заказы?")) return;
+    if (!cloudMode) return;
+    const updates = {};
+    Object.keys(allOrders).forEach(function(k) {
+        if (allOrders[k].status === 'done') updates[k] = null;
+    });
+    firebase.database().ref('orders').update(updates);
+}
 
-        // Запуск
-        loadMenu();
-        loadOrders();
-    </script>
+// ---------- Админ ----------
+function loginAdmin() {
+    const pass = document.getElementById('admin-password').value;
+    if (pass === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+    } else {
+        alert("Неверный пароль");
+    }
+}
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    document.getElementById('admin-login').style.display = 'block';
+    document.getElementById('admin-content').style.display = 'none';
+}
+
+function addMenuItem() {
+    if (!isAdminLoggedIn) return;
+    const name = document.getElementById('item-name').value.trim();
+    const desc = document.getElementById('item-desc').value.trim();
+    const price = parseInt(document.getElementById('item-price').value, 10);
+    const emoji = document.getElementById('item-emoji').value.trim() || '🍽';
+    const category = document.getElementById('item-category').value;
+    if (!name || !price) { alert("Заполните название и цену"); return; }
+    if (cloudMode) {
+        firebase.database().ref('menu').push({
+            name: name, description: desc, price: price, emoji: emoji, category: category
+        }).then(function() {
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-desc').value = '';
+            document.getElementById('item-price').value = '';
+            document.getElementById('item-emoji').value = '';
+        });
+    } else {
+        alert("Сначала подключите Firebase — инструкция в блоке «Синхронизация» ниже.");
+    }
+}
+
+// ---------- Запуск ----------
+renderCart();
+loadMenu();
+startOrdersListener();
+</script>
 </body>
 </html>
