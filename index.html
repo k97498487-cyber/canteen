@@ -35,4 +35,1112 @@ body[data-theme="pink"] {
 body[data-theme="dark"] {
     --primary: #e67e22; --primary-dark: #cf6a15; --bg: #1e272e; --text: #e8e0d4;
     --card: #2d3a45; --muted: #9aa8b2;
-    --header-grad: linear-gradient(135deg, #3a2a1a, #4a3520);
+    --header-grad: linear-gradient(135deg, #3a2a1a, #4a3520); --header-title: #ffd0a8; --header-sub: #d4a878;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg); color: var(--text); margin: 0; padding: 0;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+header {
+    background: var(--header-grad);
+    padding: 22px 20px; border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 15px; text-align: center;
+}
+header.cover-on {
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+header.cover-on h1, header.cover-on p { color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+.header-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.site-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    object-fit: cover; border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    font-size: 40px; line-height: 56px; text-align: center; background: white;
+}
+header h1 { margin: 0 0 6px 0; color: var(--header-title); }
+header p { margin: 0; color: var(--header-sub); }
+.sync-banner {
+    background: var(--card); border: 1px solid rgba(0,0,0,0.08);
+    padding: 10px 14px; border-radius: 10px; font-size: 14px;
+    margin-bottom: 15px; text-align: center; color: var(--muted);
+}
+.sync-banner.connected { background: #e2f7e8; border-color: #b6e6c5; color: #1e7a44; }
+.notif-banner {
+    display: none;
+    padding: 12px 16px; border-radius: 10px; margin-bottom: 15px;
+    font-weight: 600; font-size: 15px; text-align: center;
+    animation: pulse 1s ease-in-out infinite;
+}
+.notif-banner.show { display: block; }
+.notif-banner.new-order { background: #fff3d6; border: 2px solid #f39c12; color: #8a5a00; }
+.notif-banner.order-ready { background: #e2f7e8; border: 2px solid #27ae60; color: #1e7a44; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+.notif-permission {
+    display: none;
+    background: #fdecea; border: 1px solid #f5b7ae; color: #a93226;
+    padding: 10px 14px; border-radius: 10px; font-size: 14px;
+    margin-bottom: 15px; text-align: center;
+}
+.notif-permission button {
+    margin-left: 8px; padding: 5px 12px; border: none; border-radius: 8px;
+    background: #a93226; color: white; cursor: pointer; font-weight: 600;
+}
+nav { display: flex; gap: 10px; margin-bottom: 20px; }
+nav button {
+    flex: 1; padding: 12px; border: 2px solid var(--primary);
+    background: var(--card); color: var(--primary);
+    border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+nav button.active { background: var(--primary); color: white; }
+.card {
+    background: var(--card); padding: 20px; border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; color: var(--primary-dark); }
+.page { display: none; }
+.page.active { display: block; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 9px; border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 8px; font-size: 15px; font-family: inherit;
+    background: var(--card); color: var(--text);
+}
+.btn { padding: 11px 18px; border: none; border-radius: 10px; cursor: pointer; color: white; font-size: 15px; font-weight: 600; }
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--success); }
+.btn-danger { background: var(--danger); }
+.btn-outline { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline.active { background: var(--primary); color: white; }
+.btn-small { padding: 5px 10px; font-size: 13px; border-radius: 7px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; }
+.menu-item {
+    background: var(--card); padding: 16px; border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; flex-direction: column;
+}
+.menu-photo {
+    width: 100%; height: 150px; object-fit: cover;
+    border-radius: 10px; margin-bottom: 8px;
+}
+.menu-item .emoji { font-size: 40px; margin-bottom: 6px; }
+.menu-item h3 { margin: 0 0 4px 0; color: var(--primary-dark); }
+.menu-item .desc { color: var(--muted); font-size: 14px; margin: 0 0 10px 0; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.cat-tab {
+    padding: 7px 14px; border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 20px; background: var(--card); cursor: pointer; font-size: 14px; color: var(--text);
+}
+.cat-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.del-btn { color: var(--danger); background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 8px; }
+.mode-row { display: flex; gap: 10px; margin: 12px 0; }
+.mode-row button { flex: 1; }
+.order-card {
+    background: var(--card); padding: 15px; border-radius: 10px;
+    border-left: 5px solid var(--primary); margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.order-card.card-ready { border-left-color: var(--success); }
+.mode-tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; color: white; }
+.mode-dinein { background: var(--primary); }
+.mode-takeaway { background: #f39c12; }
+.status-tag { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: white; }
+.st-Принят { background: #4a90e2; }
+.st-Готовится { background: #f39c12; }
+.st-Готов { background: #27ae60; }
+.st-Завершён { background: #95a5a6; }
+.status-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.status-btn {
+    padding: 6px 12px; border: none; border-radius: 8px;
+    cursor: pointer; font-size: 13px; font-weight: 600; color: white;
+}
+.ready-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.ready-row input { padding: 6px; border: 1px solid rgba(0,0,0,0.2); border-radius: 6px; background: var(--card); color: var(--text); }
+.ready-time { font-weight: 700; color: var(--success); }
+.admin-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px; border: 1px solid rgba(0,0,0,0.1); border-radius: 10px; margin-bottom: 8px;
+}
+.admin-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.admin-item .a-emoji { font-size: 34px; width: 48px; text-align: center; }
+.admin-item .grow { flex: 1; }
+.block-card {
+    background: var(--card); border: 2px dashed var(--primary);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.block-card h3 { margin: 0 0 6px 0; color: var(--primary-dark); }
+.block-card p { margin: 0; color: var(--text); }
+.theme-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.theme-btn.active { border-color: var(--text); }
+.cover-preview { max-width: 100%; border-radius: 10px; margin-top: 8px; display: none; }
+.muted { color: var(--muted); text-align: center; padding: 15px 0; }
+footer { text-align: center; color: var(--muted); padding: 20px 0; }
+</style>
+</head>
+<body data-theme="warm">
+<div class="container">
+    <header id="site-header">
+        <div class="header-row">
+            <span id="site-avatar" class="site-avatar">🍲</span>
+            <div>
+                <h1>🍲 <span id="site-title">Столовая Дома</span></h1>
+                <p id="site-welcome">🏡 Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛</p>
+            </div>
+        </div>
+    </header>
+
+    <div id="sync-banner" class="sync-banner">📴 Локальный режим</div>
+
+    <div id="notif-banner" class="notif-banner"></div>
+    <div id="notif-permission" class="notif-permission">
+        🔔 Включите уведомления — так вы узнаете о новых заказах и готовности! 
+        <button onclick="requestNotificationPermission()">Включить</button>
+    </div>
+
+    <nav>
+        <button id="tab-menu" class="active" onclick="showTab('menu')">🍽 Меню</button>
+        <button id="tab-orders" onclick="showTab('orders')">📋 Мои заказы</button>
+        <button id="tab-admin" onclick="showTab('admin')">🔐 Админ</button>
+    </nav>
+
+    <div id="page-menu" class="page active">
+        <div id="blocks-container"></div>
+
+        <div class="card">
+            <h2>✍️ Заказать своё блюдо</h2>
+            <p>Хочешь что-то особенное? Напиши, что приготовить!</p>
+            <div class="form-group">
+                <label>Название блюда</label>
+                <input type="text" id="custom-name" placeholder="Например: Блины с икрой">
+            </div>
+            <div class="form-group">
+                <label>Как готовить / пожелания</label>
+                <input type="text" id="custom-note" placeholder="Например: тонкие блинчики, сметана сверху">
+            </div>
+            <div class="form-group">
+                <label>Количество (порций)</label>
+                <input type="number" id="custom-qty" value="1" min="1">
+            </div>
+            <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
+        </div>
+
+        <div class="card">
+            <h2>🛒 Ваш заказ <span class="muted" style="padding:0;font-size:14px;">· всё бесплатно 💛</span></h2>
+            <div id="cart-items"></div>
+            <div class="form-group" style="margin-top:12px;">
+                <label>Ваше имя</label>
+                <input type="text" id="customer-name" placeholder="Кто заказывает?" value="">
+            </div>
+            <div class="form-group">
+                <label>Комментарий (когда подать, пожелания)</label>
+                <input type="text" id="customer-comment" placeholder="Например: к обеду в 13:00">
+            </div>
+            <div class="form-group">
+                <label>Как получите заказ?</label>
+                <div class="mode-row">
+                    <button id="mode-dinein" class="btn btn-outline active" onclick="setMode('В заведении')">🏠 В заведении</button>
+                    <button id="mode-takeaway" class="btn btn-outline" onclick="setMode('С собой')">🥡 С собой</button>
+                </div>
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="checkout()">Отправить заказ ✅</button>
+        </div>
+
+        <div class="card">
+            <h2>🍽 Меню</h2>
+            <div class="cat-tabs" id="cat-tabs"></div>
+            <div class="menu-grid" id="menu-container">
+                <div class="muted">Загрузка меню...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-orders" class="page">
+        <div class="card">
+            <h2>📋 Мои заказы</h2>
+            <div id="my-orders-container"><div class="muted">Загрузка заказов...</div></div>
+        </div>
+    </div>
+
+    <div id="page-admin" class="page">
+        <div class="card" id="admin-login">
+            <h2>🔐 Вход для администратора</h2>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="admin-password" placeholder="Введите пароль">
+            </div>
+            <button class="btn btn-primary" onclick="loginAdmin()">Войти</button>
+        </div>
+
+        <div id="admin-content" style="display:none;">
+            <div class="card">
+                <h2>⚙️ Панель администратора</h2>
+
+                <h3>📦 Заказы</h3>
+                <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
+                <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
+
+                <h3 style="margin-top:25px;">📖 Управление меню</h3>
+                <div id="admin-menu-list"></div>
+                <hr style="border:none;border-top:1px solid rgba(0,0,0,0.1);margin:15px 0;">
+                <div class="form-group">
+                    <label>Название блюда</label>
+                    <input type="text" id="item-name" placeholder="Например: Борщ">
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <input type="text" id="item-desc" placeholder="Например: с пампушками и сметаной">
+                </div>
+                <div class="form-group">
+                    <label>Фото блюда</label>
+                    <input type="file" id="item-photo" accept="image/*" onchange="previewItemPhoto(this)">
+                    <div id="photo-preview" style="margin-top:8px;"></div>
+                    <input type="text" id="item-photo-url" placeholder="…или вставьте ссылку на картинку (https://...)">
+                </div>
+                <div class="form-group">
+                    <label>Эмодзи (если фото нет)</label>
+                    <input type="text" id="item-emoji" placeholder="🍲">
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="item-category">
+                        <option value="Первые блюда">Первые блюда</option>
+                        <option value="Вторые блюда">Вторые блюда</option>
+                        <option value="Салаты">Салаты</option>
+                        <option value="Завтраки">Завтраки</option>
+                        <option value="Десерты">Десерты</option>
+                        <option value="Напитки">Напитки</option>
+                        <option value="Выпечка">Выпечка</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
+
+                <h3 style="margin-top:25px;">🖼 Обложка сайта</h3>
+                <p class="muted" style="padding:0;">Картинка-фон шапки. Видна всем гостям.</p>
+                <div class="form-group">
+                    <label>Загрузить с компьютера</label>
+                    <input type="file" id="site-cover-input" accept="image/*" onchange="uploadCover(this)">
+                </div>
+                <div class="form-group">
+                    <label>…или ссылка на картинку</label>
+                    <input type="text" id="cover-url" placeholder="https://...">
+                    <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveCoverUrl()">Поставить обложку по ссылке</button>
+                </div>
+                <img id="cover-preview" class="cover-preview" alt="">
+                <button class="btn btn-small btn-danger" style="margin-top:8px;" onclick="removeCover()">Убрать обложку</button>
+
+                <h3 style="margin-top:25px;">🎨 Тема сайта</h3>
+                <p class="muted" style="padding:0;">Выбранная тема увидят все гости сайта.</p>
+                <div class="theme-grid" id="theme-grid"></div>
+
+                <h3 style="margin-top:25px;">🖼 Аватарка и приветствие</h3>
+                <div class="form-group">
+                    <label>Аватарка сайта (кружок в шапке)</label>
+                    <input type="file" id="site-avatar-input" accept="image/*" onchange="uploadAvatar(this)">
+                    <button class="btn btn-small btn-danger" onclick="removeAvatar()" style="margin-top:6px;">Убрать аватарку</button>
+                </div>
+                <div class="form-group">
+                    <label>Приветствие в шапке</label>
+                    <input type="text" id="edit-welcome" placeholder="Текст приветствия">
+                    <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveWelcome()">Сохранить приветствие</button>
+                </div>
+
+                <h3 style="margin-top:25px;">📌 Свои карточки (объявления)</h3>
+                <p class="muted" style="padding:0;">Появятся на странице меню — добавляйте что угодно и когда угодно.</p>
+                <div id="admin-blocks-list"></div>
+                <div class="form-group">
+                    <label>Эмодзи</label>
+                    <input type="text" id="block-emoji" placeholder="📌">
+                </div>
+                <div class="form-group">
+                    <label>Заголовок</label>
+                    <input type="text" id="block-title" placeholder="Например: Блюдо дня!">
+                </div>
+                <div class="form-group">
+                    <label>Текст</label>
+                    <textarea id="block-text" rows="2" placeholder="Например: сегодня печём пирожки с капустой 🥟"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="addBlock()">Добавить карточку ➕</button>
+
+                <p style="margin-top:15px;"><button class="btn btn-outline" onclick="logoutAdmin()">Выйти из админки</button></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>Столовая Дома · готовим с любовью 💛</footer>
+</div>
+<script>
+// ================== НАСТРОЙКИ ==================
+const ADMIN_PASSWORD = "020513";
+const FIREBASE_API_KEY = "AIzaSyCiius0mBxuEgge1IoL66Xy3C-nQUR6wso";
+const FIREBASE_APP_ID = "1:1044408967212:web:f8dbaae62185cc957dea9";
+
+const firebaseConfig = {
+    apiKey: FIREBASE_API_KEY,
+    authDomain: "domos-3f19f.firebaseapp.com",
+    databaseURL: "https://domos-3f19f-default-rtdb.firebaseio.com",
+    projectId: "domos-3f19f",
+    storageBucket: "domos-3f19f.appspot.com",
+    messagingSenderId: "",
+    appId: FIREBASE_APP_ID
+};
+
+const THEMES = {
+    warm:  { name: 'Оранжевая', color: '#e67e22' },
+    green: { name: 'Зелёная',   color: '#27ae60' },
+    blue:  { name: 'Синяя',     color: '#4a90e2' },
+    pink:  { name: 'Розовая',   color: '#e84393' },
+    dark:  { name: 'Тёмная',    color: '#2d3a45' }
+};
+const STATUS_LIST = ['Принят', 'Готовится', 'Готов к выдаче', 'Завершён'];
+
+let cart = [];
+let orderMode = 'В заведении';
+let isAdminLoggedIn = false;
+let cloudMode = false;
+let allMenuItems = [];
+let currentCategory = 'Всё';
+let allOrders = {};
+let settings = {};
+let pendingPhoto = null;
+
+// ---------- Уведомления ----------
+let knownOrders = {};
+let notificationsOn = false;
+let myName = localStorage.getItem('stolovaya_my_name') || '';
+
+const notifBanner = document.getElementById('notif-banner');
+let bannerTimer = null;
+
+function beep(times) {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let t = ctx.currentTime;
+        for (let i = 0; i < times; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.value = 880;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+            osc.start(t);
+            osc.stop(t + 0.25);
+            t += 0.35;
+        }
+    } catch (e) { /* звук не критичен */ }
+}
+
+function showBanner(text, cls) {
+    notifBanner.textContent = text;
+    notifBanner.className = 'notif-banner show ' + cls;
+    if (bannerTimer) clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function() {
+        notifBanner.className = 'notif-banner';
+    }, 15000);
+}
+
+function pushNotification(title, body) {
+    if (notificationsOn && 'Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body: body }); } catch (e) {}
+    }
+}
+
+function requestNotificationPermission() {
+    if ('Notification' in window) {
+        Notification.requestPermission().then(function(p) {
+            if (p === 'granted') {
+                notificationsOn = true;
+                document.getElementById('notif-permission').style.display = 'none';
+            }
+        });
+    }
+    document.getElementById('notif-permission').style.display = 'none';
+}
+
+document.addEventListener('click', function unlock() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) {}
+}, { once: true });
+
+function checkNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+        document.getElementById('notif-permission').style.display = 'block';
+    } else if ('Notification' in window && Notification.permission === 'granted') {
+        notificationsOn = true;
+    }
+}
+
+// ---------- Запуск Firebase ----------
+const configReady = FIREBASE_API_KEY.length > 20 && FIREBASE_APP_ID.length > 5;
+if (configReady) {
+    try {
+        firebase.initializeApp(firebaseConfig);
+        cloudMode = true;
+        const banner = document.getElementById('sync-banner');
+        banner.textContent = "☁️ Синхронизация включена — заказы и меню общие для всей семьи!";
+        banner.className = "sync-banner connected";
+    } catch (e) { console.error("Ошибка Firebase:", e); }
+}
+
+// ---------- Вкладки ----------
+function showTab(name) {
+    ['menu', 'orders', 'admin'].forEach(function(t) {
+        document.getElementById('page-' + t).classList.toggle('active', t === name);
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+    });
+    if (name === 'menu') notifBanner.className = 'notif-banner';
+}
+
+function setMode(mode) {
+    orderMode = mode;
+    document.getElementById('mode-dinein').classList.toggle('active', mode === 'В заведении');
+    document.getElementById('mode-takeaway').classList.toggle('active', mode === 'С собой');
+}
+
+// ---------- Настройки (тема, аватар, обложка, карточки) ----------
+function startSettingsListener() {
+    if (!cloudMode) return;
+    firebase.database().ref('settings').on('value', function(snap) {
+        settings = snap.val() || {};
+        applyTheme(settings.theme || 'warm');
+        applyAvatar(settings.avatar);
+        applyCover(settings.cover);
+        document.getElementById('site-welcome').textContent = settings.welcome || '🏡 Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛';
+        if (isAdminLoggedIn) {
+            const w = document.getElementById('edit-welcome');
+            if (w && !w.value) w.value = settings.welcome || '';
+            renderBlocksAdmin();
+        }
+        renderBlocks();
+    });
+}
+
+function applyTheme(theme) {
+    document.body.dataset.theme = THEMES[theme] ? theme : 'warm';
+    renderThemeGrid();
+}
+
+function renderThemeGrid() {
+    const grid = document.getElementById('theme-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    Object.keys(THEMES).forEach(function(key) {
+        const btn = document.createElement('button');
+        btn.className = 'theme-btn' + ((settings.theme || 'warm') === key ? ' active' : '');
+        btn.style.background = THEMES[key].color;
+        btn.title = THEMES[key].name;
+        btn.onclick = function() {
+            if (cloudMode) firebase.database().ref('settings/theme').set(key);
+        };
+        grid.appendChild(btn);
+    });
+}
+
+function applyAvatar(avatar) {
+    const el = document.getElementById('site-avatar');
+    if (avatar) {
+        el.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = avatar;
+        img.className = 'site-avatar';
+        img.style.width = '56px'; img.style.height = '56px';
+        el.appendChild(img);
+    } else {
+        el.textContent = '🍲';
+    }
+}
+
+function uploadAvatar(input) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 200, function(dataURL) {
+        if (cloudMode) firebase.database().ref('settings/avatar').set(dataURL);
+        input.value = '';
+    });
+}
+
+function removeAvatar() {
+    if (cloudMode) firebase.database().ref('settings/avatar').remove();
+}
+
+// ---------- Обложка сайта ----------
+function applyCover(coverUrl) {
+    const header = document.getElementById('site-header');
+    if (coverUrl) {
+        header.style.backgroundImage = 'linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("' + coverUrl + '")';
+        header.classList.add('cover-on');
+    } else {
+        header.style.backgroundImage = '';
+        header.classList.remove('cover-on');
+    }
+}
+
+function uploadCover(input) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 1200, function(dataURL) {
+        if (cloudMode) {
+            firebase.database().ref('settings/cover').set(dataURL).then(function() {
+                input.value = '';
+            }).catch(function() {
+                alert("Картинка слишком большая для базы. Попробуйте фото поменьше 🙂");
+                input.value = '';
+            });
+        }
+    });
+}
+
+function saveCoverUrl() {
+    const url = document.getElementById('cover-url').value.trim();
+    if (!url) { alert("Вставьте ссылку на картинку 🙂"); return; }
+    if (cloudMode) firebase.database().ref('settings/cover').set(url);
+}
+
+function removeCover() {
+    if (cloudMode) firebase.database().ref('settings/cover').remove();
+}
+
+function saveWelcome() {
+    const text = document.getElementById('edit-welcome').value.trim();
+    if (!text) return;
+    if (cloudMode) firebase.database().ref('settings/welcome').set(text);
+}
+
+// ---------- Свои карточки ----------
+function renderBlocks() {
+    const container = document.getElementById('blocks-container');
+    container.innerHTML = '';
+    const blocks = settings.blocks || {};
+    Object.keys(blocks).forEach(function(k) {
+        const b = blocks[k];
+        const div = document.createElement('div');
+        div.className = 'block-card';
+        const h = document.createElement('h3');
+        h.textContent = (b.emoji ? b.emoji + ' ' : '') + (b.title || '');
+        const p = document.createElement('p');
+        p.textContent = b.text || '';
+        div.appendChild(h);
+        div.appendChild(p);
+        container.appendChild(div);
+    });
+}
+
+function addBlock() {
+    if (!isAdminLoggedIn) return;
+    const emoji = document.getElementById('block-emoji').value.trim() || '📌';
+    const title = document.getElementById('block-title').value.trim();
+    const text = document.getElementById('block-text').value.trim();
+    if (!title && !text) { alert("Напишите хотя бы заголовок или текст 🙂"); return; }
+    if (cloudMode) {
+        firebase.database().ref('settings/blocks').push({ emoji: emoji, title: title, text: text }).then(function() {
+            document.getElementById('block-emoji').value = '';
+            document.getElementById('block-title').value = '';
+            document.getElementById('block-text').value = '';
+        });
+    }
+}
+
+function removeBlock(key) {
+    if (cloudMode) firebase.database().ref('settings/blocks/' + key).remove();
+}
+
+function renderBlocksAdmin() {
+    const container = document.getElementById('admin-blocks-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const blocks = settings.blocks || {};
+    Object.keys(blocks).forEach(function(k) {
+        const b = blocks[k];
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        const e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = b.emoji || '📌';
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = b.title || '(без заголовка)';
+        grow.querySelector('span').textContent = b.text || '';
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = 'Удалить';
+        del.onclick = function() { removeBlock(k); };
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+    if (Object.keys(blocks).length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет своих карточек.</div>';
+    }
+}
+
+// ---------- Меню ----------
+function loadMenu() {
+    const container = document.getElementById('menu-container');
+    if (!cloudMode) {
+        container.innerHTML = '<div class="muted">Меню пустое. Войдите в админку и добавьте блюда.</div>';
+        return;
+    }
+    firebase.database().ref('menu').on('value', function(snapshot) {
+        const menu = snapshot.val();
+        allMenuItems = [];
+        if (menu) {
+            Object.keys(menu).forEach(function(key) {
+                const item = menu[key];
+                item._key = key;
+                allMenuItems.push(item);
+            });
+        }
+        buildCategoryTabs();
+        renderMenu();
+        if (isAdminLoggedIn) renderAdminMenuList();
+    });
+}
+
+function buildCategoryTabs() {
+    const tabsContainer = document.getElementById('cat-tabs');
+    tabsContainer.innerHTML = '';
+    const types = ['Всё'];
+    allMenuItems.forEach(function(item) {
+        const cat = item.category || 'Другое';
+        if (types.indexOf(cat) === -1) types.push(cat);
+    });
+    types.forEach(function(type) {
+        const btn = document.createElement('button');
+        btn.className = 'cat-tab' + (type === currentCategory ? ' active' : '');
+        btn.textContent = type;
+        btn.onclick = function() {
+            currentCategory = type;
+            buildCategoryTabs();
+            renderMenu();
+        };
+        tabsContainer.appendChild(btn);
+    });
+}
+
+function renderMenu() {
+    const container = document.getElementById('menu-container');
+    container.innerHTML = '';
+    const items = allMenuItems.filter(function(item) {
+        return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
+    });
+    if (items.length === 0) {
+        container.innerHTML = '<div class="muted">В этой категории пока пусто 🍳</div>';
+        return;
+    }
+    items.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.className = 'menu-photo';
+            img.src = item.photo;
+            img.alt = item.name;
+            div.appendChild(img);
+        } else {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            emoji.textContent = item.emoji || '🍽';
+            div.appendChild(emoji);
+        }
+        const nameEl = document.createElement('h3');
+        nameEl.textContent = item.name;
+        const descEl = document.createElement('p');
+        descEl.className = 'desc';
+        descEl.textContent = item.description || '';
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'В корзину';
+        btn.onclick = function() { addToCart(item.name, 1); };
+        div.appendChild(nameEl);
+        div.appendChild(descEl);
+        div.appendChild(btn);
+        container.appendChild(div);
+    });
+}
+
+// ---------- Фото (сжатие) ----------
+function compressImage(file, maxSize, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            const scale = Math.min(1, maxSize / Math.max(w, h));
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/jpeg', 0.6));
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function previewItemPhoto(input) {
+    const preview = document.getElementById('photo-preview');
+    pendingPhoto = null;
+    preview.innerHTML = '';
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 500, function(dataURL) {
+        pendingPhoto = dataURL;
+        const img = document.createElement('img');
+        img.src = dataURL;
+        img.style.cssText = 'max-width:120px;border-radius:8px;';
+        preview.appendChild(img);
+    });
+}
+
+// ---------- Корзина ----------
+function addToCart(name, qty) {
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+            cart[i].qty += qty;
+            renderCart();
+            return;
+        }
+    }
+    cart.push({ name: name, qty: qty, note: '' });
+    renderCart();
+}
+
+function addCustomToCart() {
+    const name = document.getElementById('custom-name').value.trim();
+    const note = document.getElementById('custom-note').value.trim();
+    const qty = parseInt(document.getElementById('custom-qty').value, 10) || 1;
+    if (!name) { alert("Напишите, что приготовить 🙂"); return; }
+    cart.push({ name: name, qty: qty, note: note, custom: true });
+    document.getElementById('custom-name').value = '';
+    document.getElementById('custom-note').value = '';
+    document.getElementById('custom-qty').value = 1;
+    renderCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    container.innerHTML = '';
+    if (cart.length === 0) {
+        container.innerHTML = '<div class="muted">Корзина пока пустая 🛒</div>';
+    }
+    cart.forEach(function(item, index) {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        const nameSpan = document.createElement('span');
+        let text = item.name + ' × ' + item.qty;
+        if (item.custom) text += ' (своё блюдо)';
+        if (item.note) text += ' — ' + item.note;
+        nameSpan.textContent = text;
+        const rightSpan = document.createElement('span');
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '✕';
+        delBtn.className = 'del-btn';
+        delBtn.onclick = function() { removeFromCart(index); };
+        rightSpan.appendChild(delBtn);
+        div.appendChild(nameSpan);
+        div.appendChild(rightSpan);
+        container.appendChild(div);
+    });
+}
+
+function checkout() {
+    if (cart.length === 0) { alert("Корзина пуста!"); return; }
+    const customerName = document.getElementById('customer-name').value.trim();
+    if (!customerName) { alert("Напишите ваше имя, чтобы мы знали, чей заказ 🙂"); return; }
+    localStorage.setItem('stolovaya_my_name', customerName);
+    myName = customerName;
+    const comment = document.getElementById('customer-comment').value.trim();
+    const items = cart.map(function(i) {
+        return { name: i.name, qty: i.qty, note: i.note || '' };
+    });
+    const order = {
+        customer: customerName,
+        comment: comment,
+        items: items,
+        mode: orderMode,
+        status: 'Принят',
+        readyTime: '',
+        timestamp: new Date().toLocaleString()
+    };
+    if (cloudMode) {
+        firebase.database().ref('orders').push(order).then(function() {
+            alert("Заказ отправлен! 💛 (" + orderMode + ")\nКогда он будет готов — вы получите уведомление 🔔");
+            cart = [];
+            renderCart();
+            document.getElementById('customer-comment').value = '';
+        }).catch(function(err) {
+            alert("Ошибка отправки: " + err);
+        });
+    } else {
+        alert("Заказ сохранён локально (облако не подключено).");
+        cart = [];
+        renderCart();
+    }
+}
+
+// ---------- Заказы + уведомления ----------
+function renderOrderCard(order, forAdmin) {
+    const div = document.createElement('div');
+    const status = order.status || 'Принят';
+    div.className = 'order-card' + (status === 'Готов к выдаче' ? ' card-ready' : '');
+    const itemsText = (order.items || []).map(function(i) {
+        return i.name + ' × ' + i.qty + (i.note ? ' (' + i.note + ')' : '');
+    }).join(', ');
+    const mode = order.mode || 'В заведении';
+    const modeClass = mode === 'С собой' ? 'mode-takeaway' : 'mode-dinein';
+
+    let html = '<strong>' + (order.customer || 'Гость') + '</strong> · ' + (order.timestamp || '') +
+        ' <span class="mode-tag ' + modeClass + '">' + mode + '</span><br>' +
+        '<strong>Блюда: </strong>' + itemsText + '<br>' +
+        '<strong>Статус: </strong><span class="status-tag st-' + status + '">' + status + '</span>';
+    if (order.readyTime) html += '<br><strong>⏰ Будет готов: </strong><span class="ready-time">' + order.readyTime + '</span>';
+    if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
+    div.innerHTML = html;
+
+    if (forAdmin) {
+        const btns = document.createElement('div');
+        btns.className = 'status-btns';
+        STATUS_LIST.forEach(function(st) {
+            const b = document.createElement('button');
+            b.className = 'status-btn st-' + st;
+            b.textContent = st;
+            if (st === status) b.style.outline = '3px solid rgba(0,0,0,0.3)';
+            b.onclick = function() { markStatus(order._key, st); };
+            btns.appendChild(b);
+        });
+        div.appendChild(btns);
+
+        const readyRow = document.createElement('div');
+        readyRow.className = 'ready-row';
+        const timeInput = document.createElement('input');
+        timeInput.type = 'time';
+        timeInput.value = order.readyTime || '';
+        const timeBtn = document.createElement('button');
+        timeBtn.className = 'btn btn-success btn-small';
+        timeBtn.textContent = '⏰ Указать время готовности';
+        timeBtn.onclick = function() {
+            if (timeInput.value && cloudMode) {
+                firebase.database().ref('orders/' + order._key + '/readyTime').set(timeInput.value);
+            }
+        };
+        readyRow.appendChild(timeInput);
+        readyRow.appendChild(timeBtn);
+        div.appendChild(readyRow);
+    }
+    return div;
+}
+
+function startOrdersListener() {
+    if (!cloudMode) {
+        document.getElementById('admin-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        document.getElementById('my-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    let firstLoad = true;
+    firebase.database().ref('orders').on('value', function(snapshot) {
+        allOrders = snapshot.val() || {};
+
+        if (firstLoad) {
+            Object.keys(allOrders).forEach(function(k) {
+                knownOrders[k] = allOrders[k].status || 'Принят';
+            });
+            firstLoad = false;
+        } else {
+            Object.keys(allOrders).forEach(function(k) {
+                const order = allOrders[k];
+                const status = order.status || 'Принят';
+                const prevStatus = knownOrders[k];
+
+                if (prevStatus === undefined && isAdminLoggedIn) {
+                    beep(2);
+                    showBanner('🔔 Новый заказ от ' + (order.customer || 'Гость') + ': ' +
+                        (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', '),
+                        'new-order');
+                    pushNotification('🔔 Новый заказ!',
+                        (order.customer || 'Гость') + ': ' +
+                        (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', '));
+                }
+
+                if (prevStatus !== undefined && prevStatus !== status && status === 'Готов к выдаче') {
+                    if (!myName || order.customer === myName) {
+                        beep(3);
+                        const ready = order.readyTime ? ' Будет готов в ' + order.readyTime + '!' : ' Забирайте!';
+                        showBanner('✅ Ваш заказ готов к выдаче! ' + ready + ' 💛', 'order-ready');
+                        pushNotification('✅ Заказ готов!',
+                            'Ваш заказ готов к выдаче.' + (order.readyTime ? ' Время: ' + order.readyTime : ''));
+                    }
+                }
+
+                knownOrders[k] = status;
+            });
+        }
+
+        renderMyOrders();
+        renderAdminOrders();
+    });
+}
+
+function sortedOrders() {
+    const list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; });
+    list.reverse();
+    return list;
+}
+
+function renderMyOrders() {
+    const container = document.getElementById('my-orders-container');
+    container.innerHTML = '';
+    const list = sortedOrders();
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет. Загляните в меню 🙂</div>';
+        return;
+    }
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, false));
+    });
+}
+
+function renderAdminOrders() {
+    const container = document.getElementById('admin-orders-container');
+    container.innerHTML = '';
+    const list = sortedOrders();
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, true));
+    });
+}
+
+function markStatus(key, status) {
+    if (cloudMode) firebase.database().ref('orders/' + key + '/status').set(status);
+}
+
+function clearCompleted() {
+    if (!isAdminLoggedIn) return;
+    if (!confirm("Очистить все завершённые заказы?")) return;
+    if (!cloudMode) return;
+    const updates = {};
+    Object.keys(allOrders).forEach(function(k) {
+        if (allOrders[k].status === 'Завершён') updates[k] = null;
+    });
+    firebase.database().ref('orders').update(updates);
+}
+
+// ---------- Админ: управление меню ----------
+function renderAdminMenuList() {
+    const container = document.getElementById('admin-menu-list');
+    if (!container) return;
+    container.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Меню пока пустое.</div>';
+    }
+    allMenuItems.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.src = item.photo;
+            div.appendChild(img);
+        } else {
+            const e = document.createElement('span');
+            e.className = 'a-emoji';
+            e.textContent = item.emoji || '🍽';
+            div.appendChild(e);
+        }
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = item.name;
+        grow.querySelector('span').textContent = (item.category || 'Другое') + (item.description ? ' · ' + item.description : '');
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = 'Удалить';
+        del.onclick = function() {
+            if (confirm("Удалить «" + item.name + "» из меню?")) {
+                firebase.database().ref('menu/' + item._key).remove();
+            }
+        };
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+}
+
+function addMenuItem() {
+    if (!isAdminLoggedIn) return;
+    const name = document.getElementById('item-name').value.trim();
+    const desc = document.getElementById('item-desc').value.trim();
+    const emoji = document.getElementById('item-emoji').value.trim() || '🍽';
+    const category = document.getElementById('item-category').value;
+    const photoUrl = document.getElementById('item-photo-url').value.trim();
+    const photo = pendingPhoto || (photoUrl ? photoUrl : null);
+    if (!name) { alert("Заполните название"); return; }
+    if (cloudMode) {
+        firebase.database().ref('menu').push({
+            name: name, description: desc, emoji: emoji, category: category, photo: photo || ''
+        }).then(function() {
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-desc').value = '';
+            document.getElementById('item-photo-url').value = '';
+            document.getElementById('item-photo').value = '';
+            document.getElementById('photo-preview').innerHTML = '';
+            pendingPhoto = null;
+        });
+    }
+}
+
+// ---------- Админ: вход ----------
+function loginAdmin() {
+    const pass = document.getElementById('admin-password').value;
+    if (pass === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+        renderAdminMenuList();
+        renderBlocksAdmin();
+        renderThemeGrid();
+        if (settings.cover) {
+            document.getElementById('cover-preview').src = settings.cover;
+            document.getElementById('cover-preview').style.display = 'block';
+        }
+        const w = document.getElementById('edit-welcome');
+        w.value = settings.welcome || '';
+        requestNotificationPermission();
+    } else {
+        alert("Неверный пароль");
+    }
+}
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    document.getElementById('admin-login').style.display = 'block';
+    document.getElementById('admin-content').style.display = 'none';
+}
+
+// ---------- Запуск ----------
+if (myName) document.getElementById('customer-name').value = myName;
+checkNotificationPermission();
+renderCart();
+loadMenu();
+startOrdersListener();
+startSettingsListener();
+</script>
+</body>
+</html>
