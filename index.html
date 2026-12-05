@@ -8,17 +8,21 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 <style>
 :root {
-    --primary: #e67e22;
-    --primary-dark: #cf6a15;
+    --primary: #c0392b;
+    --primary-dark: #a03024;
     --success: #27ae60;
     --danger: #e74c3c;
-    --bg: #fdf6ec;
-    --text: #4a3b2a;
+    --bg: #f4f9f6;
+    --text: #3a2a2a;
     --card: #ffffff;
     --muted: #8a7a64;
-    --header-grad: linear-gradient(135deg, #ffe3c2, #ffd0a8);
-    --header-title: #8a4b10;
-    --header-sub: #a06a30;
+    --header-grad: linear-gradient(135deg, #0b3826, #1d5c40);
+    --header-title: #ffe9a8;
+    --header-sub: #bfe6cf;
+}
+body[data-theme="warm"] {
+    --primary: #e67e22; --primary-dark: #cf6a15; --bg: #fdf6ec; --text: #4a3b2a;
+    --header-grad: linear-gradient(135deg, #ffe3c2, #ffd0a8); --header-title: #8a4b10; --header-sub: #a06a30;
 }
 body[data-theme="green"] {
     --primary: #27ae60; --primary-dark: #1e8b4d; --bg: #f0faf2; --text: #2a4a33;
@@ -37,15 +41,10 @@ body[data-theme="dark"] {
     --card: #2d3a45; --muted: #9aa8b2;
     --header-grad: linear-gradient(135deg, #3a2a1a, #4a3520); --header-title: #ffd0a8; --header-sub: #d4a878;
 }
-body[data-theme="newyear"] {
-    --primary: #c0392b; --primary-dark: #a03024; --bg: #f4f9f6; --text: #3a2a2a;
-    --header-grad: linear-gradient(135deg, #0b3826, #1d5c40); --header-title: #ffe9a8; --header-sub: #bfe6cf;
-    --card: #ffffff;
-}
 * { box-sizing: border-box; }
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg); color: var(--text); margin: 0; padding: 0;
+    background-color: var(--bg); color: var(--text); margin: 0; padding: 0 0 70px 0;
 }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 header {
@@ -55,11 +54,7 @@ header {
     margin-bottom: 15px; text-align: center;
     position: relative; overflow: hidden;
 }
-header.cover-on {
-    background-size: cover;
-    background-position: center;
-    color: white;
-}
+header.cover-on { background-size: cover; background-position: center; color: white; }
 header.cover-on h1, header.cover-on p { color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 .header-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .site-avatar {
@@ -72,28 +67,18 @@ header h1 { margin: 0 0 6px 0; }
 .tinsel-title {
     background: linear-gradient(90deg, #ff5252, #ffd740, #69f0ae, #ffd740, #ff5252);
     background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 4s linear infinite;
-    text-shadow: none;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shimmer 4s linear infinite;
 }
 header.cover-on .tinsel-title {
     background: linear-gradient(90deg, #ff8a80, #ffe082, #a5ffc0, #ffe082, #ff8a80);
     background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
+    -webkit-background-clip: text; background-clip: text;
     animation: shimmer 4s linear infinite;
 }
-@keyframes shimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
-}
+@keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
 header p { margin: 0; color: var(--header-sub); }
-.garland {
-    display: flex; justify-content: center; align-items: flex-start;
-    gap: 18px; margin-top: 12px; height: 26px;
-}
+.garland { display: flex; justify-content: center; align-items: flex-start; gap: 18px; margin-top: 12px; height: 26px; }
 .bulb {
     width: 14px; height: 14px; border-radius: 50%;
     box-shadow: 0 0 8px currentColor;
@@ -118,10 +103,8 @@ header p { margin: 0; color: var(--header-sub); }
 .snowflake {
     position: absolute; top: -40px; color: #ffffff;
     text-shadow: 0 0 3px rgba(160,190,255,0.6);
-    animation-name: fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    user-select: none;
+    animation-name: fall; animation-timing-function: linear;
+    animation-iteration-count: infinite; user-select: none;
 }
 @keyframes fall {
     0% { transform: translate(0, -40px) rotate(0deg); }
@@ -135,12 +118,17 @@ header p { margin: 0; color: var(--header-sub); }
 .sync-banner.connected { background: #e2f7e8; border-color: #b6e6c5; color: #1e7a44; }
 .notif-banner {
     display: none;
-    padding: 12px 16px; border-radius: 10px; margin-bottom: 15px;
-    font-weight: 600; font-size: 15px; text-align: center;
+    padding: 14px 16px; border-radius: 10px; margin-bottom: 15px;
+    font-weight: 600; font-size: 15px; text-align: left;
     animation: pulse 1s ease-in-out infinite;
     position: relative; z-index: 500;
 }
 .notif-banner.show { display: block; }
+.notif-banner .n-text { display: inline; }
+.notif-close {
+    float: right; background: none; border: none; color: inherit;
+    cursor: pointer; font-size: 18px; font-weight: 700; padding: 0 4px;
+}
 .notif-banner.new-order { background: #fff3d6; border: 2px solid #f39c12; color: #8a5a00; }
 .notif-banner.order-ready { background: #e2f7e8; border: 2px solid #27ae60; color: #1e7a44; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
@@ -189,10 +177,7 @@ nav button.active { background: var(--primary); color: white; }
     background: var(--card); padding: 16px; border-radius: 12px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; flex-direction: column;
 }
-.menu-photo {
-    width: 100%; height: 150px; object-fit: cover;
-    border-radius: 10px; margin-bottom: 8px;
-}
+.menu-photo { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
 .menu-item .emoji { font-size: 40px; margin-bottom: 6px; }
 .menu-item h3 { margin: 0 0 4px 0; color: var(--primary-dark); }
 .menu-item .desc { color: var(--muted); font-size: 14px; margin: 0 0 10px 0; }
@@ -206,12 +191,31 @@ nav button.active { background: var(--primary); color: white; }
 .del-btn { color: var(--danger); background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 8px; }
 .mode-row { display: flex; gap: 10px; margin: 12px 0; }
 .mode-row button { flex: 1; }
+.cart-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 550;
+    background: var(--primary); color: white;
+    padding: 12px 16px; display: none;
+    align-items: center; justify-content: space-between;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.25);
+    max-width: none;
+}
+.cart-bar.show { display: flex; }
+.cart-bar .cb-info { font-weight: 600; font-size: 15px; }
+.cart-bar button {
+    background: white; color: var(--primary); border: none;
+    padding: 10px 18px; border-radius: 10px; font-weight: 700;
+    font-size: 15px; cursor: pointer;
+}
 .order-card {
     background: var(--card); padding: 15px; border-radius: 10px;
     border-left: 5px solid var(--primary); margin-bottom: 10px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
 .order-card.card-ready { border-left-color: var(--success); }
+.code-tag {
+    display: inline-block; background: #2c3e50; color: #ffd740;
+    padding: 2px 10px; border-radius: 8px; font-weight: 700; font-size: 14px;
+}
 .mode-tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; color: white; }
 .mode-dinein { background: var(--primary); }
 .mode-takeaway { background: #f39c12; }
@@ -220,11 +224,12 @@ nav button.active { background: var(--primary); color: white; }
 .st-Готовится { background: #f39c12; }
 .st-Готов { background: #27ae60; }
 .st-Завершён { background: #95a5a6; }
-.status-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.status-btn {
-    padding: 6px 12px; border: none; border-radius: 8px;
-    cursor: pointer; font-size: 13px; font-weight: 600; color: white;
+.item-line {
+    background: rgba(0,0,0,0.05); border-left: 3px solid var(--primary);
+    border-radius: 6px; padding: 6px 10px; margin: 5px 0; font-size: 14px;
 }
+.status-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.status-btn { padding: 6px 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: white; }
 .ready-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
 .ready-row input { padding: 6px; border: 1px solid rgba(0,0,0,0.2); border-radius: 6px; background: var(--card); color: var(--text); }
 .ready-time { font-weight: 700; color: var(--success); }
@@ -245,14 +250,19 @@ nav button.active { background: var(--primary); color: white; }
 .theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width: 100%; border-radius: 10px; margin-top: 8px; display: none; }
-.drink-modal {
+.drink-modal, .suggest-modal {
     display: none; position: fixed; inset: 0; z-index: 600;
     background: rgba(0,0,0,0.5);
     align-items: center; justify-content: center;
 }
-.drink-modal.open { display: flex; }
-.drink-modal .card { max-width: 340px; width: 92%; margin: 0; max-height: 90vh; overflow-y: auto; }
-.drink-modal .btn { width: 100%; margin-bottom: 8px; }
+.drink-modal.open, .suggest-modal.open { display: flex; }
+.drink-modal .card, .suggest-modal .card { max-width: 340px; width: 92%; margin: 0; max-height: 90vh; overflow-y: auto; }
+.drink-modal .btn, .suggest-modal .btn { width: 100%; margin-bottom: 8px; }
+.suggest-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px; border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px; margin-bottom: 6px; font-size: 14px;
+}
 .check-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 15px; }
 .check-row input { width: auto; }
 .muted { color: var(--muted); text-align: center; padding: 15px 0; }
@@ -312,7 +322,7 @@ footer { text-align: center; color: var(--muted); padding: 20px 0; }
             <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
         </div>
 
-        <div class="card">
+        <div class="card" id="cart-card">
             <h2>🛒 Ваш заказ <span class="muted" style="padding:0;font-size:14px;">· всё бесплатно 💛</span></h2>
             <div id="cart-items"></div>
             <div class="form-group" style="margin-top:12px;">
@@ -394,6 +404,8 @@ footer { text-align: center; color: var(--muted); padding: 20px 0; }
                         <option value="Первые блюда">Первые блюда</option>
                         <option value="Вторые блюда">Вторые блюда</option>
                         <option value="Салаты">Салаты</option>
+                        <option value="Закуски">Закуски</option>
+                        <option value="Соусы">Соусы</option>
                         <option value="Завтраки">Завтраки</option>
                         <option value="Десерты">Десерты</option>
                         <option value="Напитки">Напитки</option>
@@ -454,6 +466,7 @@ footer { text-align: center; color: var(--muted); padding: 20px 0; }
         </div>
     </div>
 
+    <!-- ОКНО НАСТРОЙКИ НАПИТКА -->
     <div id="drink-modal" class="drink-modal">
         <div class="card">
             <h2 id="drink-modal-title">☕ Настройки напитка</h2>
@@ -508,7 +521,23 @@ footer { text-align: center; color: var(--muted); padding: 20px 0; }
         </div>
     </div>
 
+    <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
+    <div id="suggest-modal" class="suggest-modal">
+        <div class="card">
+            <h2 id="suggest-title">🍽 Что добавить?</h2>
+            <div id="suggest-list"></div>
+            <button class="btn btn-outline" onclick="closeSuggestModal()">Нет, спасибо ✋</button>
+            <button class="btn btn-success" onclick="closeSuggestModal(); goToCart();">Перейти к корзине 🛒</button>
+        </div>
+    </div>
+
     <footer>❄️ Столовая Дома · готовим с любовью · С Новым годом! 🎄</footer>
+</div>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ КОРЗИНЫ -->
+<div id="cart-bar" class="cart-bar">
+    <span class="cb-info">🛒 В корзине: <span id="cart-bar-count">0</span></span>
+    <button onclick="goToCart()">Перейти к корзине</button>
 </div>
 <script>
 // ================== НАСТРОЙКИ ==================
@@ -535,6 +564,8 @@ const THEMES = {
     dark:    { name: 'Тёмная',       color: '#2d3a45' }
 };
 const STATUS_LIST = ['Принят', 'Готовится', 'Готов к выдаче', 'Завершён'];
+const MAIN_CATEGORIES = ['Первые блюда', 'Вторые блюда'];
+const SIDE_CATEGORIES = ['Закуски', 'Соусы'];
 
 let cart = [];
 let orderMode = 'В заведении';
@@ -546,6 +577,7 @@ let allOrders = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
+let suggestPendingFor = null;
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -576,12 +608,24 @@ function beep(times) {
 }
 
 function showBanner(text, cls) {
-    notifBanner.textContent = text;
+    notifBanner.innerHTML = '';
+    const txt = document.createElement('span');
+    txt.className = 'n-text';
+    txt.textContent = text;
+    const close = document.createElement('button');
+    close.className = 'notif-close';
+    close.textContent = '✕';
+    close.onclick = function() { hideBanner(); };
+    notifBanner.appendChild(txt);
+    notifBanner.appendChild(close);
     notifBanner.className = 'notif-banner show ' + cls;
     if (bannerTimer) clearTimeout(bannerTimer);
-    bannerTimer = setTimeout(function() {
-        notifBanner.className = 'notif-banner';
-    }, 15000);
+    bannerTimer = setTimeout(hideBanner, 30000);
+}
+
+function hideBanner() {
+    notifBanner.className = 'notif-banner';
+    if (bannerTimer) { clearTimeout(bannerTimer); bannerTimer = null; }
 }
 
 function pushNotification(title, body) {
@@ -656,7 +700,13 @@ function showTab(name) {
         document.getElementById('page-' + t).classList.toggle('active', t === name);
         document.getElementById('tab-' + t).classList.toggle('active', t === name);
     });
-    if (name === 'menu') notifBanner.className = 'notif-banner';
+    if (name === 'menu') hideBanner();
+}
+
+function goToCart() {
+    showTab('menu');
+    const card = document.getElementById('cart-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function setMode(mode) {
@@ -917,19 +967,78 @@ function renderMenu() {
         descEl.textContent = item.description || '';
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
-        btn.textContent = (item.category === 'Напитки') ? 'Выбрать ☕' : 'В корзину';
-        btn.onclick = function() {
-            if (item.category === 'Напитки') {
-                openDrinkModal(item.name);
-            } else {
+        const cat = item.category || 'Другое';
+        if (cat === 'Напитки') {
+            btn.textContent = 'Выбрать ☕';
+            btn.onclick = function() { openDrinkModal(item.name); };
+        } else if (MAIN_CATEGORIES.indexOf(cat) !== -1) {
+            btn.textContent = 'В корзину + 🍞';
+            btn.onclick = function() {
                 addToCart(item.name, 1, '');
-            }
-        };
+                openSuggestModal(item.name);
+            };
+        } else {
+            btn.textContent = 'В корзину';
+            btn.onclick = function() { addToCart(item.name, 1, ''); };
+        }
         div.appendChild(nameEl);
         div.appendChild(descEl);
         div.appendChild(btn);
         container.appendChild(div);
     });
+}
+
+// ---------- Окно «Что добавить к блюду?» ----------
+function openSuggestModal(forName) {
+    suggestPendingFor = forName;
+    document.getElementById('suggest-title').textContent = '🍽 Что добавить к «' + forName + '»?';
+    const list = document.getElementById('suggest-list');
+    list.innerHTML = '';
+    const extras = allMenuItems.filter(function(it) {
+        return SIDE_CATEGORIES.indexOf(it.category || 'Другое') !== -1;
+    });
+    if (extras.length === 0) {
+        // Если закусок и соусов пока нет в меню — предлагаем базовый хлеб
+        const row = document.createElement('div');
+        row.className = 'suggest-item';
+        const name = document.createElement('span');
+        name.textContent = '🍞 Хлеб';
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary btn-small';
+        btn.textContent = '+ Добавить';
+        btn.onclick = function() {
+            addToCart('Хлеб', 1, '');
+            btn.textContent = '✓ Добавлено';
+            btn.disabled = true;
+        };
+        row.appendChild(name);
+        row.appendChild(btn);
+        list.appendChild(row);
+    } else {
+        extras.forEach(function(it) {
+            const row = document.createElement('div');
+            row.className = 'suggest-item';
+            const name = document.createElement('span');
+            name.textContent = (it.emoji ? it.emoji + ' ' : '') + it.name;
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-primary btn-small';
+            btn.textContent = '+ Добавить';
+            btn.onclick = function() {
+                addToCart(it.name, 1, '');
+                btn.textContent = '✓ Добавлено';
+                btn.disabled = true;
+            };
+            row.appendChild(name);
+            row.appendChild(btn);
+            list.appendChild(row);
+        });
+    }
+    document.getElementById('suggest-modal').classList.add('open');
+}
+
+function closeSuggestModal() {
+    document.getElementById('suggest-modal').classList.remove('open');
+    suggestPendingFor = null;
 }
 
 // ---------- Окно настроек напитка ----------
@@ -1069,6 +1178,10 @@ function renderCart() {
         div.appendChild(rightSpan);
         container.appendChild(div);
     });
+    const bar = document.getElementById('cart-bar');
+    const count = cart.reduce(function(sum, i) { return sum + i.qty; }, 0);
+    document.getElementById('cart-bar-count').textContent = count;
+    bar.classList.toggle('show', cart.length > 0);
 }
 
 function checkout() {
@@ -1081,7 +1194,9 @@ function checkout() {
     const items = cart.map(function(i) {
         return { name: i.name, qty: i.qty, note: i.note || '' };
     });
+    const orderCode = 'F' + (100 + Math.floor(Math.random() * 900));
     const order = {
+        code: orderCode,
         customer: customerName,
         comment: comment,
         items: items,
@@ -1092,7 +1207,7 @@ function checkout() {
     };
     if (cloudMode) {
         firebase.database().ref('orders').push(order).then(function() {
-            alert("Заказ отправлен! 💛 (" + orderMode + ")\nКогда он будет готов — вы получите уведомление 🔔");
+            alert("Заказ " + orderCode + " отправлен! 💛 (" + orderMode + ")\nКогда он будет готов — вы получите уведомление 🔔");
             cart = [];
             renderCart();
             document.getElementById('customer-comment').value = '';
@@ -1100,7 +1215,7 @@ function checkout() {
             alert("Ошибка отправки: " + err);
         });
     } else {
-        alert("Заказ сохранён локально (облако не подключено).");
+        alert("Заказ " + orderCode + " сохранён локально (облако не подключено).");
         cart = [];
         renderCart();
     }
@@ -1111,19 +1226,24 @@ function renderOrderCard(order, forAdmin) {
     const div = document.createElement('div');
     const status = order.status || 'Принят';
     div.className = 'order-card' + (status === 'Готов к выдаче' ? ' card-ready' : '');
-    const itemsText = (order.items || []).map(function(i) {
-        return i.name + ' × ' + i.qty + (i.note ? ' (' + i.note + ')' : '');
-    }).join(', ');
     const mode = order.mode || 'В заведении';
     const modeClass = mode === 'С собой' ? 'mode-takeaway' : 'mode-dinein';
 
-    let html = '<strong>' + (order.customer || 'Гость') + '</strong> · ' + (order.timestamp || '') +
+    let html = '<span class="code-tag">Заказ ' + (order.code || 'F—') + '</span> ' +
+        '<strong>' + (order.customer || 'Гость') + '</strong> · ' + (order.timestamp || '') +
         ' <span class="mode-tag ' + modeClass + '">' + mode + '</span><br>' +
-        '<strong>Блюда: </strong>' + itemsText + '<br>' +
         '<strong>Статус: </strong><span class="status-tag st-' + status + '">' + status + '</span>';
     if (order.readyTime) html += '<br><strong>⏰ Будет готов: </strong><span class="ready-time">' + order.readyTime + '</span>';
     if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
     div.innerHTML = html;
+
+    // Каждая позиция — отдельной выделенной строкой
+    (order.items || []).forEach(function(i) {
+        const line = document.createElement('div');
+        line.className = 'item-line';
+        line.textContent = '🍽 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
+        div.appendChild(line);
+    });
 
     if (forAdmin) {
         const btns = document.createElement('div');
@@ -1178,23 +1298,22 @@ function startOrdersListener() {
                 const order = allOrders[k];
                 const status = order.status || 'Принят';
                 const prevStatus = knownOrders[k];
+                const code = order.code || 'F—';
 
                 if (prevStatus === undefined && isAdminLoggedIn) {
                     beep(2);
-                    showBanner('🔔 Новый заказ от ' + (order.customer || 'Гость') + ': ' +
-                        (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', '),
-                        'new-order');
-                    pushNotification('🔔 Новый заказ!',
-                        (order.customer || 'Гость') + ': ' +
-                        (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', '));
+                    const list = (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', ');
+                    showBanner('🔔 Новый заказ ' + code + ' от ' + (order.customer || 'Гость') + ': ' + list, 'new-order');
+                    pushNotification('🔔 Новый заказ ' + code + '!',
+                        (order.customer || 'Гость') + ': ' + list);
                 }
 
                 if (prevStatus !== undefined && prevStatus !== status && status === 'Готов к выдаче') {
                     if (!myName || order.customer === myName) {
                         beep(3);
-                        const ready = order.readyTime ? ' Будет готов в ' + order.readyTime + '!' : ' Забирайте!';
-                        showBanner('✅ Ваш заказ готов к выдаче! ' + ready + ' 💛', 'order-ready');
-                        pushNotification('✅ Заказ готов!',
+                        const ready = order.readyTime ? ' Будет готов в ' + order.readyTime + '.' : ' Забирайте!';
+                        showBanner('✅ Заказ ' + code + ' готов к выдаче!' + ready + ' 💛', 'order-ready');
+                        pushNotification('✅ Заказ ' + code + ' готов!',
                             'Ваш заказ готов к выдаче.' + (order.readyTime ? ' Время: ' + order.readyTime : ''));
                     }
                 }
