@@ -297,10 +297,11 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .shop-status-btns .btn { flex: 1; min-width: 130px; font-size: 13px; padding: 10px 8px; }
 
 .combo-check-list { max-height: 260px; overflow-y: auto; border: 1px solid rgba(80,35,20,0.12); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
-.admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; }
+.admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; flex-wrap:wrap; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
 .admin-item .a-emoji { font-size:34px; width:48px; text-align:center; }
-.admin-item .grow { flex:1; }
+.admin-item .grow { flex:1; min-width:140px; }
+.admin-item .a-btns { display:flex; gap:6px; }
 .block-card { background:#FAF3E8; border:2px dashed var(--accent); border-radius:16px; padding:14px; margin-bottom:12px; }
 .block-card h3 { margin:0 0 6px 0; color: var(--primary-dark); }
 .block-card p { margin:0; color:var(--text); }
@@ -309,16 +310,16 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
-.drink-modal, .suggest-modal, .portion-modal, .combo-modal {
+.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(30,10,0,0.6);
     align-items:center; justify-content:center;
 }
-.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open { display:flex; }
-.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card {
+.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open, .edit-modal.open { display:flex; }
+.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card, .edit-modal .card {
     max-width:400px; width:92%; margin:0; max-height:90vh; overflow-y:auto;
 }
-.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn { width:100%; margin-bottom:8px; }
+.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn, .edit-modal .btn { width:100%; margin-bottom:8px; }
 .portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
 .portion-btn {
     flex:1; padding:14px 6px; border:2px solid rgba(80,35,20,0.15);
@@ -335,6 +336,10 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .check-row input { width:auto; }
 .combo-section-title { font-weight: 800; margin: 8px 0 4px; color: var(--primary-dark); }
 .combo-section-title.extras { color: var(--accent); }
+.edit-photo-preview {
+    max-width: 150px; max-height: 110px; object-fit: cover;
+    border-radius: 12px; display: none; margin-top: 8px;
+}
 .muted { color: var(--muted); text-align:center; padding:15px 0; }
 footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 600; }
 </style>
@@ -683,6 +688,48 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         </div>
     </div>
 
+    <!-- ОКНО РЕДАКТИРОВАНИЯ БЛЮДА -->
+    <div id="edit-modal" class="edit-modal">
+        <div class="card">
+            <h2>✎ Редактирование блюда</h2>
+            <div class="form-group">
+                <label>Название блюда</label>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <input type="text" id="edit-desc">
+            </div>
+            <div class="form-group">
+                <label>Эмодзи (если фото нет)</label>
+                <input type="text" id="edit-emoji">
+            </div>
+            <div class="form-group">
+                <label>Категория</label>
+                <select id="edit-category">
+                    <option value="Первые блюда">Первые блюда</option>
+                    <option value="Вторые блюда">Вторые блюда</option>
+                    <option value="Салаты">Салаты</option>
+                    <option value="Закуски">Закуски</option>
+                    <option value="Соусы">Соусы</option>
+                    <option value="Завтраки">Завтраки</option>
+                    <option value="Десерты">Десерты</option>
+                    <option value="Напитки">Напитки</option>
+                    <option value="Выпечка">Выпечка</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Текущее фото</label>
+                <img id="edit-photo-preview" class="edit-photo-preview" alt="">
+                <input type="file" id="edit-photo" accept="image/*" onchange="previewEditPhoto(this)" style="margin-top:8px;">
+                <input type="text" id="edit-photo-url" placeholder="…или ссылка на картинку (https://...)" style="margin-top:8px;">
+                <button class="btn btn-danger btn-small" style="margin-top:8px;" onclick="removeEditPhoto()">Убрать фото</button>
+            </div>
+            <button class="btn btn-success" onclick="saveEdit()">Сохранить изменения ✅</button>
+            <button class="btn btn-outline" onclick="closeEditModal()">Отмена</button>
+        </div>
+    </div>
+
     <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
     <div id="suggest-modal" class="suggest-modal">
         <div class="card">
@@ -746,6 +793,9 @@ let drinkPendingName = null;
 let portionPendingName = null;
 let suggestPendingFor = null;
 let comboPendingKey = null;
+let editingKey = null;
+let editNewPhoto = null;
+let editRemovePhotoFlag = false;
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -1273,7 +1323,6 @@ function renderMenu() {
     container.innerHTML = '';
     const hasCombos = Object.keys(allCombos).length > 0;
 
-    // Карточки комбо
     if (hasCombos && (currentCategory === 'Всё' || currentCategory === 'Комбо')) {
         Object.keys(allCombos).forEach(function(k) {
             const c = allCombos[k];
@@ -1307,7 +1356,6 @@ function renderMenu() {
         });
     }
 
-    // Обычные блюда
     if (currentCategory !== 'Комбо') {
         const items = allMenuItems.filter(function(item) {
             return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
@@ -1370,7 +1418,6 @@ function openComboModal(key) {
 
     const comboKeys = Object.keys(c.items || {});
 
-    // Состав комбо — отмечено, можно снять
     comboKeys.forEach(function(ik) {
         const it = allMenuItems.find(function(m) { return m._key === ik; });
         if (!it) return;
@@ -1390,7 +1437,6 @@ function openComboModal(key) {
         inList.appendChild(row);
     });
 
-    // Остальные блюда — можно добавить
     allMenuItems.forEach(function(it) {
         if (comboKeys.indexOf(it._key) !== -1) return;
         const row = document.createElement('div');
@@ -1565,6 +1611,86 @@ function confirmDrink() {
         addToCart(drinkPendingName, 1, note);
     }
     closeDrinkModal();
+}
+
+// ---------- Окно редактирования блюда ----------
+function openEditModal(key) {
+    const item = allMenuItems.find(function(m) { return m._key === key; });
+    if (!item) return;
+    editingKey = key;
+    editNewPhoto = null;
+    editRemovePhotoFlag = false;
+    document.getElementById('edit-name').value = item.name || '';
+    document.getElementById('edit-desc').value = item.description || '';
+    document.getElementById('edit-emoji').value = item.emoji || '🍲';
+    document.getElementById('edit-category').value = item.category || 'Другое';
+    document.getElementById('edit-photo').value = '';
+    document.getElementById('edit-photo-url').value = '';
+    const prev = document.getElementById('edit-photo-preview');
+    if (item.photo) {
+        prev.src = item.photo;
+        prev.style.display = 'block';
+    } else {
+        prev.src = '';
+        prev.style.display = 'none';
+    }
+    document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeEditModal() {
+    document.getElementById('edit-modal').classList.remove('open');
+    editingKey = null;
+    editNewPhoto = null;
+    editRemovePhotoFlag = false;
+}
+
+function previewEditPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 500, function(dataURL) {
+        editNewPhoto = dataURL;
+        editRemovePhotoFlag = false;
+        const prev = document.getElementById('edit-photo-preview');
+        prev.src = dataURL;
+        prev.style.display = 'block';
+    });
+}
+
+function removeEditPhoto() {
+    editRemovePhotoFlag = true;
+    editNewPhoto = null;
+    document.getElementById('edit-photo').value = '';
+    document.getElementById('edit-photo-url').value = '';
+    const prev = document.getElementById('edit-photo-preview');
+    prev.src = '';
+    prev.style.display = 'none';
+}
+
+function saveEdit() {
+    if (!editingKey) return;
+    const name = document.getElementById('edit-name').value.trim();
+    if (!name) { alert("Заполните название 🙂"); return; }
+    const desc = document.getElementById('edit-desc').value.trim();
+    const emoji = document.getElementById('edit-emoji').value.trim() || '🍲';
+    const category = document.getElementById('edit-category').value;
+    const urlVal = document.getElementById('edit-photo-url').value.trim();
+
+    const updates = { name: name, description: desc, emoji: emoji, category: category };
+    if (editRemovePhotoFlag) {
+        updates.photo = '';
+    } else if (editNewPhoto) {
+        updates.photo = editNewPhoto;
+    } else if (urlVal) {
+        updates.photo = urlVal;
+    }
+
+    if (cloudMode) {
+        firebase.database().ref('menu/' + editingKey).update(updates).then(function() {
+            alert("Блюдо обновлено ✅");
+            closeEditModal();
+        }).catch(function(err) {
+            alert("Ошибка сохранения: " + err);
+        });
+    }
 }
 
 // ---------- Фото ----------
@@ -1867,7 +1993,7 @@ function clearCompleted() {
     firebase.database().ref('orders').update(updates);
 }
 
-// ---------- Админ: управление меню ----------
+// ---------- Админ: список блюд с редактированием и удалением ----------
 function renderAdminMenuList() {
     const container = document.getElementById('admin-menu-list');
     if (!container) return;
@@ -1881,6 +2007,7 @@ function renderAdminMenuList() {
         if (item.photo) {
             const img = document.createElement('img');
             img.src = item.photo;
+            img.alt = item.name;
             div.appendChild(img);
         } else {
             const e = document.createElement('span');
@@ -1893,16 +2020,25 @@ function renderAdminMenuList() {
         grow.innerHTML = '<strong></strong><br><span></span>';
         grow.querySelector('strong').textContent = item.name;
         grow.querySelector('span').textContent = (item.category || 'Другое') + (item.description ? ' · ' + item.description : '');
+        const btns = document.createElement('div');
+        btns.className = 'a-btns';
+        const edit = document.createElement('button');
+        edit.className = 'btn btn-outline btn-small';
+        edit.textContent = '✎ Изменить';
+        edit.onclick = function() { openEditModal(item._key); };
         const del = document.createElement('button');
         del.className = 'btn btn-danger btn-small';
-        del.textContent = 'Удалить';
+        del.textContent = '🗑';
+        del.title = 'Удалить';
         del.onclick = function() {
             if (confirm("Удалить «" + item.name + "» из меню?")) {
                 firebase.database().ref('menu/' + item._key).remove();
             }
         };
+        btns.appendChild(edit);
+        btns.appendChild(del);
         div.appendChild(grow);
-        div.appendChild(del);
+        div.appendChild(btns);
         container.appendChild(div);
     });
 }
@@ -1972,92 +2108,6 @@ loadMenu();
 loadCombos();
 startOrdersListener();
 startSettingsListener();
-</script>
-</body>
-</html>
-<script>
-// ... [Предыдущий код]
-
-// НОВАЯ ФУНКЦИЯ РЕДАКТИРОВАНИЯ БЛЮД
-function editMenuItem(key) {
-    if (!isAdminLoggedIn) return;
-    
-    const item = allMenuItems.find(i => i._key === key);
-    if (!item) return;
-    
-    document.getElementById('item-name').value = item.name;
-    document.getElementById('item-desc').value = item.description || '';
-    document.getElementById('item-emoji').value = item.emoji || '🍲';
-    document.getElementById('item-category').value = item.category || 'Другое';
-    
-    // Очищаем старое фото
-    document.getElementById('photo-preview').innerHTML = '';
-    pendingPhoto = null;
-    
-    // Кнопка сохранения изменений
-    const saveBtn = document.createElement('button');
-    saveBtn.className = 'btn btn-primary';
-    saveBtn.textContent = 'Сохранить изменения';
-    saveBtn.onclick = function() {
-        const name = document.getElementById('item-name').value.trim();
-        const desc = document.getElementById('item-desc').value.trim();
-        const emoji = document.getElementById('item-emoji').value.trim() || '🍲';
-        const category = document.getElementById('item-category').value;
-        const photo = pendingPhoto || (item.photo || '');
-        
-        if (!name) { alert("Заполните название"); return; }
-        
-        if (cloudMode) {
-            firebase.database().ref('menu/' + key).update({
-                name: name,
-                description: desc,
-                emoji: emoji,
-                category: category,
-                photo: photo
-            }).then(() => {
-                alert("Блюдо обновлено!");
-                renderAdminMenuList();
-                renderMenu();
-            });
-        }
-    };
-    
-    // Добавляем кнопку под форму
-    const form = document.querySelector('.form-group');
-    form.parentNode.insertBefore(saveBtn, form.nextSibling);
-}
-
-// ИЗМЕНЕНИЯ В ADMIN-MENU-LIST
-function renderAdminMenuList() {
-    const container = document.getElementById('admin-menu-list');
-    if (!container) return;
-    container.innerHTML = '';
-    
-    if (allMenuItems.length === 0) {
-        container.innerHTML = '<div class="muted" style="padding:5px 0;">Меню пока пустое.</div>';
-        return;
-    }
-    
-    allMenuItems.forEach(function(item) {
-        const div = document.createElement('div');
-        div.className = 'admin-item';
-        
-        // [Предыдущий код отображения блюда]
-        
-        // Добавляем кнопку редактирования
-        const editBtn = document.createElement('button');
-        editBtn.className = 'btn btn-outline btn-small';
-        editBtn.textContent = 'Редактировать';
-        editBtn.onclick = function() {
-            editMenuItem(item._key);
-        };
-        
-        div.appendChild(editBtn);
-        container.appendChild(div);
-    });
-}
-
-// ... [Остальной код]
 </script>
 </body>
 </html>
