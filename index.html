@@ -185,6 +185,9 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .btn-outline.active { background: var(--primary); color: white; }
 .btn-small { padding: 7px 14px; font-size: 12px; border-radius: 999px; }
 
+/* ---------- Раскладка меню: сайдбар + сетка ---------- */
+.menu-layout { display: block; }
+.cat-sidebar { display: none; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; }
 .menu-item {
     background: var(--card); padding: 14px; border-radius: 20px;
@@ -210,6 +213,30 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
     color: var(--text); box-shadow: 0 2px 5px rgba(80,35,20,0.1);
 }
 .cat-tab.active { background: var(--primary); color: white; box-shadow: 0 3px 8px rgba(214,35,0,0.3); }
+
+/* Десктоп: колонка категорий слева, как в БК */
+@media (min-width: 1000px) {
+    .menu-layout { display: flex; gap: 22px; align-items: flex-start; }
+    .cat-tabs { display: none; }
+    .cat-sidebar {
+        display: flex; flex-direction: column; gap: 4px;
+        width: 240px; flex-shrink: 0;
+        position: sticky; top: 20px;
+        max-height: 82vh; overflow-y: auto;
+        background: var(--card); border-radius: 18px;
+        padding: 10px; box-shadow: 0 3px 10px rgba(80,35,20,0.1);
+    }
+    .sidebar-btn {
+        display: flex; align-items: center; gap: 12px;
+        padding: 11px 14px; border: none; background: transparent;
+        border-radius: 12px; cursor: pointer; text-align: left;
+        font-size: 15px; font-weight: 700; color: var(--text); font-family: inherit;
+    }
+    .sidebar-btn:hover { background: rgba(214,35,0,0.06); }
+    .sidebar-btn.active { background: #FAF3E8; font-weight: 900; box-shadow: inset 0 0 0 2px rgba(214,35,0,0.25); }
+    .sidebar-btn .sb-emoji { font-size: 22px; width: 30px; text-align: center; }
+    .menu-col { flex: 1; min-width: 0; }
+}
 
 .cart-item {
     display:flex; justify-content:space-between; align-items:center;
@@ -387,6 +414,19 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <div id="blocks-container"></div>
 
         <div class="card">
+            <h2>🍽 Меню</h2>
+            <div class="menu-layout">
+                <aside class="cat-sidebar" id="cat-sidebar"></aside>
+                <div class="menu-col">
+                    <div class="cat-tabs" id="cat-tabs"></div>
+                    <div class="menu-grid" id="menu-container">
+                        <div class="muted">Загрузка меню...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
             <h2>✍️ Заказать своё блюдо</h2>
             <p>Хочешь что-то особенное? Напиши, что приготовить!</p>
             <div class="form-group">
@@ -402,14 +442,6 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <input type="number" id="custom-qty" value="1" min="1">
             </div>
             <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
-        </div>
-
-        <div class="card">
-            <h2>🍽 Меню</h2>
-            <div class="cat-tabs" id="cat-tabs"></div>
-            <div class="menu-grid" id="menu-container">
-                <div class="muted">Загрузка меню...</div>
-            </div>
         </div>
     </div>
 
@@ -778,6 +810,11 @@ const THEMES = {
 const STATUS_LIST = ['Принят', 'Готовится', 'Готов к выдаче', 'Завершён'];
 const MAIN_CATEGORIES = ['Первые блюда', 'Вторые блюда'];
 const SIDE_CATEGORIES = ['Закуски', 'Соусы'];
+const CATEGORY_ICONS = {
+    'Первые блюда': '🍲', 'Вторые блюда': '🍛', 'Салаты': '🥗', 'Закуски': '🥖',
+    'Соусы': '🥫', 'Завтраки': '🍳', 'Десерты': '🍰', 'Напитки': '🥤',
+    'Выпечка': '🥐', 'Комбо': '🎁', 'Всё': '🍽', 'Другое': '🍽'
+};
 
 let cart = [];
 let orderMode = 'В заведении';
@@ -1296,26 +1333,55 @@ function renderAdminComboList() {
     });
 }
 
-function buildCategoryTabs() {
-    const tabsContainer = document.getElementById('cat-tabs');
-    tabsContainer.innerHTML = '';
+// ---------- Категории: таблички + сайдбар ----------
+function getCategoryList() {
     const types = ['Всё'];
     if (Object.keys(allCombos).length > 0) types.push('Комбо');
     allMenuItems.forEach(function(item) {
         const cat = item.category || 'Другое';
         if (types.indexOf(cat) === -1) types.push(cat);
     });
+    return types;
+}
+
+function buildCategoryTabs() {
+    const types = getCategoryList();
+
+    const tabsContainer = document.getElementById('cat-tabs');
+    tabsContainer.innerHTML = '';
     types.forEach(function(type) {
         const btn = document.createElement('button');
         btn.className = 'cat-tab' + (type === currentCategory ? ' active' : '');
-        btn.textContent = type;
-        btn.onclick = function() {
-            currentCategory = type;
-            buildCategoryTabs();
-            renderMenu();
-        };
+        btn.textContent = (CATEGORY_ICONS[type] || '🍽') + ' ' + type;
+        btn.onclick = function() { selectCategory(type); };
         tabsContainer.appendChild(btn);
     });
+
+    const sidebar = document.getElementById('cat-sidebar');
+    sidebar.innerHTML = '';
+    types.forEach(function(type) {
+        const btn = document.createElement('button');
+        btn.className = 'sidebar-btn' + (type === currentCategory ? ' active' : '');
+        const emoji = document.createElement('span');
+        emoji.className = 'sb-emoji';
+        emoji.textContent = CATEGORY_ICONS[type] || '🍽';
+        const name = document.createElement('span');
+        name.textContent = type;
+        btn.appendChild(emoji);
+        btn.appendChild(name);
+        btn.onclick = function() { selectCategory(type); };
+        sidebar.appendChild(btn);
+    });
+}
+
+function selectCategory(type) {
+    currentCategory = type;
+    buildCategoryTabs();
+    renderMenu();
+    const grid = document.getElementById('menu-container');
+    if (grid && window.innerWidth >= 1000) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 }
 
 function renderMenu() {
