@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔥 Столовая Дома</title>
+<title>🍲 Столовая Дома</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 <style>
@@ -54,7 +54,6 @@ body {
 }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
-/* ---------- Шапка ---------- */
 header {
     background: var(--header-grad);
     padding: 30px 20px 24px; border-radius: 0 0 28px 28px;
@@ -73,7 +72,7 @@ header.cover-on h1, header.cover-on p { color: white; text-shadow: 0 2px 6px rgb
 }
 header h1 {
     margin: 0 0 6px 0; color: var(--header-title);
-    font-size: 30px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 900;
+    font-size: 30px; letter-spacing: 0.5px; font-weight: 900;
 }
 .tinsel-title { color: var(--header-title); }
 body[data-theme="newyear"] .tinsel-title {
@@ -85,12 +84,6 @@ body[data-theme="newyear"] .tinsel-title {
 header.cover-on .tinsel-title { color: white; }
 @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
 header p { margin: 0; color: var(--header-sub); font-weight: 600; }
-.flame-tag {
-    display: inline-block; margin-top: 10px;
-    background: rgba(255,255,255,0.16); color: #fff;
-    padding: 5px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase;
-}
 .garland { display: flex; justify-content: center; gap: 18px; margin-top: 12px; height: 26px; }
 .bulb { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 8px currentColor; animation: twinkle 2.2s ease-in-out infinite; }
 .bulb:nth-child(1) { background:#ff5252; color:#ff5252; }
@@ -103,7 +96,6 @@ header p { margin: 0; color: var(--header-sub); font-weight: 600; }
 .bulb:nth-child(8) { background:#40c4ff; color:#40c4ff; animation-delay:.2s; }
 @keyframes twinkle { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.35; transform:scale(0.8); } }
 
-/* ---------- Снег ---------- */
 .snowfall { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:400; overflow:hidden; }
 .snowflake {
     position:absolute; top:-40px; color:#fff;
@@ -113,7 +105,6 @@ header p { margin: 0; color: var(--header-sub); font-weight: 600; }
 }
 @keyframes fall { 0% { transform: translate(0,-40px) rotate(0deg); } 100% { transform: translate(var(--drift,0px),105vh) rotate(360deg); } }
 
-/* ---------- Плашки ---------- */
 .sync-banner {
     background: var(--card); border: 1px solid rgba(0,0,0,0.08);
     padding: 10px 14px; border-radius: 999px; font-size: 14px;
@@ -141,18 +132,15 @@ header p { margin: 0; color: var(--header-sub); font-weight: 600; }
     background: var(--primary); color: white; cursor: pointer; font-weight: 700;
 }
 
-/* ---------- Навигация ---------- */
 nav { display: flex; gap: 10px; margin-bottom: 22px; position: relative; z-index: 500; }
 nav button {
     flex: 1; padding: 14px; border: none;
     background: var(--card); color: var(--text);
     border-radius: 999px; font-size: 15px; font-weight: 800; cursor: pointer;
     box-shadow: 0 2px 6px rgba(80,35,20,0.12);
-    text-transform: uppercase; letter-spacing: 0.3px;
 }
 nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(214,35,0,0.35); }
 
-/* ---------- Карточки ---------- */
 .card {
     background: var(--card); padding: 22px; border-radius: 20px;
     box-shadow: 0 3px 10px rgba(80,35,20,0.1); margin-bottom: 20px;
@@ -174,7 +162,6 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .btn {
     padding: 13px 22px; border: none; border-radius: 999px; cursor: pointer;
     color: white; font-size: 15px; font-weight: 800; letter-spacing: 0.3px;
-    text-transform: uppercase;
 }
 .btn-primary { background: var(--primary); box-shadow: 0 3px 8px rgba(214,35,0,0.3); }
 .btn-primary:hover { background: var(--primary-dark); }
@@ -184,7 +171,6 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .btn-outline.active { background: var(--primary); color: white; }
 .btn-small { padding: 7px 14px; font-size: 12px; border-radius: 999px; }
 
-/* ---------- Меню ---------- */
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; }
 .menu-item {
     background: var(--card); padding: 14px; border-radius: 20px;
@@ -202,7 +188,6 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 }
 .cat-tab.active { background: var(--primary); color: white; box-shadow: 0 3px 8px rgba(214,35,0,0.3); }
 
-/* ---------- Корзина ---------- */
 .cart-item {
     display:flex; justify-content:space-between; align-items:center;
     padding:12px 0; border-bottom:1px dashed rgba(80,35,20,0.2); font-weight:600;
@@ -222,7 +207,7 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .cart-bar .cb-go {
     background: white; color: var(--primary); border: none;
     padding: 12px 26px; border-radius: 999px; font-weight: 800;
-    font-size: 14px; cursor: pointer; text-transform: uppercase;
+    font-size: 14px; cursor: pointer;
     display: flex; align-items: center; gap: 8px;
 }
 .cart-bar .cb-badge {
@@ -239,7 +224,6 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
     font-weight: 900; font-size: 16px; border-top: 2px solid rgba(80,35,20,0.15); margin-top: 6px;
 }
 
-/* ---------- Заказы ---------- */
 .order-card {
     background: var(--card); padding: 16px; border-radius: 16px;
     border-left: 6px solid var(--primary); margin-bottom: 12px;
@@ -263,12 +247,23 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
     border-radius: 10px; padding: 8px 12px; margin: 6px 0; font-size: 14px; font-weight: 600;
 }
 .status-btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.status-btn { padding:8px 16px; border:none; border-radius:999px; cursor:pointer; font-size:12px; font-weight:800; color:white; text-transform:uppercase; }
+.status-btn { padding:8px 16px; border:none; border-radius:999px; cursor:pointer; font-size:12px; font-weight:800; color:white; }
 .ready-row { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
 .ready-row input { padding:8px; border:1px solid rgba(80,35,20,0.2); border-radius:10px; background:var(--card); color:var(--text); }
 .ready-time { font-weight:800; color: var(--success); }
 
-/* ---------- Админ ---------- */
+/* ---------- Вкладки админки ---------- */
+.admin-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.admin-tab-btn {
+    flex: 1; padding: 12px; border: none;
+    background: #FAF3E8; color: var(--text);
+    border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(80,35,20,0.08);
+}
+.admin-tab-btn.active { background: var(--primary); color: white; box-shadow: 0 3px 8px rgba(214,35,0,0.3); }
+.admin-sec { display: none; }
+.admin-sec.active { display: block; }
+
 .admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
 .admin-item .a-emoji { font-size:34px; width:48px; text-align:center; }
@@ -281,15 +276,21 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
-/* ---------- Окна ---------- */
-.drink-modal, .suggest-modal {
+.drink-modal, .suggest-modal, .portion-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(30,10,0,0.6);
     align-items:center; justify-content:center;
 }
-.drink-modal.open, .suggest-modal.open { display:flex; }
-.drink-modal .card, .suggest-modal .card { max-width:360px; width:92%; margin:0; max-height:90vh; overflow-y:auto; }
-.drink-modal .btn, .suggest-modal .btn { width:100%; margin-bottom:8px; }
+.drink-modal.open, .suggest-modal.open, .portion-modal.open { display:flex; }
+.drink-modal .card, .suggest-modal .card, .portion-modal .card { max-width:360px; width:92%; margin:0; max-height:90vh; overflow-y:auto; }
+.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn { width:100%; margin-bottom:8px; }
+.portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
+.portion-btn {
+    flex:1; padding:14px 6px; border:2px solid rgba(80,35,20,0.15);
+    background: var(--card); color: var(--text);
+    border-radius: 14px; cursor:pointer; font-weight:800; font-size:14px;
+}
+.portion-btn:hover { border-color: var(--primary); color: var(--primary); }
 .suggest-item {
     display:flex; justify-content:space-between; align-items:center;
     padding:9px 12px; border:1px solid rgba(80,35,20,0.12);
@@ -306,13 +307,12 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
 <div class="container">
     <header id="site-header">
         <div class="header-row">
-            <span id="site-avatar" class="site-avatar">🍔</span>
+            <span id="site-avatar" class="site-avatar">🍲</span>
             <div>
-                <h1>🔥 <span id="site-title" class="tinsel-title">Столовая Дома</span></h1>
-                <p id="site-welcome">Готовим с огоньком! Выбирайте блюда — всё свежее и с любовью 💛</p>
+                <h1>🍲 <span id="site-title" class="tinsel-title">Столовая Дома</span></h1>
+                <p id="site-welcome">Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛</p>
             </div>
         </div>
-        <div class="flame-tag">🔥 flame grilled · с огоньком</div>
         <div class="garland" id="garland">
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
             <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -339,7 +339,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <div id="blocks-container"></div>
 
         <div class="card">
-            <h2>✍️ Свой бургер… то есть блюдо</h2>
+            <h2>✍️ Заказать своё блюдо</h2>
             <p>Хочешь что-то особенное? Напиши, что приготовить!</p>
             <div class="form-group">
                 <label>Название блюда</label>
@@ -390,7 +390,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                     <button id="mode-takeaway" class="btn btn-outline" onclick="setMode('С собой')">🥡 С собой</button>
                 </div>
             </div>
-            <button class="btn btn-success" style="width:100%;" onclick="checkout()">Оформить заказ ✅</button>
+            <button class="btn btn-success" style="width:100%;" onclick="checkout()">Отправить заказ ✅</button>
         </div>
     </div>
 
@@ -417,93 +417,115 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
             <div class="card">
                 <h2>⚙️ Панель администратора</h2>
 
-                <h3>📦 Заказы</h3>
-                <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
-                <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
-
-                <h3 style="margin-top:25px;">📖 Управление меню</h3>
-                <div id="admin-menu-list"></div>
-                <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:15px 0;">
-                <div class="form-group">
-                    <label>Название блюда</label>
-                    <input type="text" id="item-name" placeholder="Например: Воппер по-домашнему">
-                </div>
-                <div class="form-group">
-                    <label>Описание</label>
-                    <input type="text" id="item-desc" placeholder="Например: сочная котлета на гриле">
-                </div>
-                <div class="form-group">
-                    <label>Фото блюда</label>
-                    <input type="file" id="item-photo" accept="image/*" onchange="previewItemPhoto(this)">
-                    <div id="photo-preview" style="margin-top:8px;"></div>
-                    <input type="text" id="item-photo-url" placeholder="…или вставьте ссылку на картинку (https://...)">
-                </div>
-                <div class="form-group">
-                    <label>Эмодзи (если фото нет)</label>
-                    <input type="text" id="item-emoji" placeholder="🍔">
-                </div>
-                <div class="form-group">
-                    <label>Категория</label>
-                    <select id="item-category">
-                        <option value="Первые блюда">Первые блюда</option>
-                        <option value="Вторые блюда">Вторые блюда</option>
-                        <option value="Салаты">Салаты</option>
-                        <option value="Закуски">Закуски</option>
-                        <option value="Соусы">Соусы</option>
-                        <option value="Завтраки">Завтраки</option>
-                        <option value="Десерты">Десерты</option>
-                        <option value="Напитки">Напитки</option>
-                        <option value="Выпечка">Выпечка</option>
-                    </select>
-                </div>
-                <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
-
-                <h3 style="margin-top:25px;">🖼 Обложка сайта</h3>
-                <p class="muted" style="padding:0;">Картинка-фон шапки. Видна всем гостям.</p>
-                <div class="form-group">
-                    <label>Загрузить с компьютера</label>
-                    <input type="file" id="site-cover-input" accept="image/*" onchange="uploadCover(this)">
-                </div>
-                <div class="form-group">
-                    <label>…или ссылка на картинку</label>
-                    <input type="text" id="cover-url" placeholder="https://...">
-                    <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveCoverUrl()">Поставить обложку по ссылке</button>
-                </div>
-                <img id="cover-preview" class="cover-preview" alt="">
-                <button class="btn btn-small btn-danger" style="margin-top:8px;" onclick="removeCover()">Убрать обложку</button>
-
-                <h3 style="margin-top:25px;">🎨 Тема сайта</h3>
-                <p class="muted" style="padding:0;">Выбранная тема увидят все гости сайта.</p>
-                <div class="theme-grid" id="theme-grid"></div>
-
-                <h3 style="margin-top:25px;">🖼 Аватарка и приветствие</h3>
-                <div class="form-group">
-                    <label>Аватарка сайта (кружок в шапке)</label>
-                    <input type="file" id="site-avatar-input" accept="image/*" onchange="uploadAvatar(this)">
-                    <button class="btn btn-small btn-danger" onclick="removeAvatar()" style="margin-top:6px;">Убрать аватарку</button>
-                </div>
-                <div class="form-group">
-                    <label>Приветствие в шапке</label>
-                    <input type="text" id="edit-welcome" placeholder="Текст приветствия">
-                    <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveWelcome()">Сохранить приветствие</button>
+                <div class="admin-tabs">
+                    <button id="atab-orders" class="admin-tab-btn active" onclick="showAdminTab('orders')">📦 Заказы</button>
+                    <button id="atab-menu" class="admin-tab-btn" onclick="showAdminTab('menu')">📖 Меню</button>
+                    <button id="atab-design" class="admin-tab-btn" onclick="showAdminTab('design')">🎨 Оформление</button>
                 </div>
 
-                <h3 style="margin-top:25px;">📌 Свои карточки (объявления)</h3>
-                <p class="muted" style="padding:0;">Появятся на странице меню — добавляйте что угодно и когда угодно.</p>
-                <div id="admin-blocks-list"></div>
-                <div class="form-group">
-                    <label>Эмодзи</label>
-                    <input type="text" id="block-emoji" placeholder="📌">
+                <!-- ЗАКАЗЫ -->
+                <div id="admin-sec-orders" class="admin-sec active">
+                    <h3>📦 Заказы</h3>
+                    <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
+                    <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
                 </div>
-                <div class="form-group">
-                    <label>Заголовок</label>
-                    <input type="text" id="block-title" placeholder="Например: Блюдо дня!">
+
+                <!-- МЕНЮ -->
+                <div id="admin-sec-menu" class="admin-sec">
+                    <h3>📖 Меню</h3>
+                    <div id="admin-menu-list"></div>
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:15px 0;">
+                    <h4 style="margin:0 0 10px 0;">Добавить блюдо</h4>
+                    <div class="form-group">
+                        <label>Название блюда</label>
+                        <input type="text" id="item-name" placeholder="Например: Борщ">
+                    </div>
+                    <div class="form-group">
+                        <label>Описание</label>
+                        <input type="text" id="item-desc" placeholder="Например: с пампушками и сметаной">
+                    </div>
+                    <div class="form-group">
+                        <label>Фото блюда</label>
+                        <input type="file" id="item-photo" accept="image/*" onchange="previewItemPhoto(this)">
+                        <div id="photo-preview" style="margin-top:8px;"></div>
+                        <input type="text" id="item-photo-url" placeholder="…или вставьте ссылку на картинку (https://...)">
+                    </div>
+                    <div class="form-group">
+                        <label>Эмодзи (если фото нет)</label>
+                        <input type="text" id="item-emoji" placeholder="🍲">
+                    </div>
+                    <div class="form-group">
+                        <label>Категория</label>
+                        <select id="item-category">
+                            <option value="Первые блюда">Первые блюда</option>
+                            <option value="Вторые блюда">Вторые блюда</option>
+                            <option value="Салаты">Салаты</option>
+                            <option value="Закуски">Закуски</option>
+                            <option value="Соусы">Соусы</option>
+                            <option value="Завтраки">Завтраки</option>
+                            <option value="Десерты">Десерты</option>
+                            <option value="Напитки">Напитки</option>
+                            <option value="Выпечка">Выпечка</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
                 </div>
-                <div class="form-group">
-                    <label>Текст</label>
-                    <textarea id="block-text" rows="2" placeholder="Например: сегодня печём пирожки с капустой 🥟"></textarea>
+
+                <!-- ОФОРМЛЕНИЕ -->
+                <div id="admin-sec-design" class="admin-sec">
+                    <h3>🖼 Обложка сайта</h3>
+                    <p class="muted" style="padding:0;">Картинка-фон шапки. Видна всем гостям.</p>
+                    <div class="form-group">
+                        <label>Загрузить с компьютера</label>
+                        <input type="file" id="site-cover-input" accept="image/*" onchange="uploadCover(this)">
+                    </div>
+                    <div class="form-group">
+                        <label>…или ссылка на картинку</label>
+                        <input type="text" id="cover-url" placeholder="https://...">
+                        <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveCoverUrl()">Поставить обложку по ссылке</button>
+                    </div>
+                    <img id="cover-preview" class="cover-preview" alt="">
+                    <button class="btn btn-small btn-danger" style="margin-top:8px;" onclick="removeCover()">Убрать обложку</button>
+
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
+
+                    <h3>🎨 Тема сайта</h3>
+                    <p class="muted" style="padding:0;">Выбранную тему увидят все гости сайта.</p>
+                    <div class="theme-grid" id="theme-grid"></div>
+
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
+
+                    <h3>🖼 Аватарка и приветствие</h3>
+                    <div class="form-group">
+                        <label>Аватарка сайта (кружок в шапке)</label>
+                        <input type="file" id="site-avatar-input" accept="image/*" onchange="uploadAvatar(this)">
+                        <button class="btn btn-small btn-danger" onclick="removeAvatar()" style="margin-top:6px;">Убрать аватарку</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Приветствие в шапке</label>
+                        <input type="text" id="edit-welcome" placeholder="Текст приветствия">
+                        <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveWelcome()">Сохранить приветствие</button>
+                    </div>
+
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
+
+                    <h3>📌 Свои карточки (объявления)</h3>
+                    <p class="muted" style="padding:0;">Появятся на странице меню — добавляйте что угодно и когда угодно.</p>
+                    <div id="admin-blocks-list"></div>
+                    <div class="form-group">
+                        <label>Эмодзи</label>
+                        <input type="text" id="block-emoji" placeholder="📌">
+                    </div>
+                    <div class="form-group">
+                        <label>Заголовок</label>
+                        <input type="text" id="block-title" placeholder="Например: Блюдо дня!">
+                    </div>
+                    <div class="form-group">
+                        <label>Текст</label>
+                        <textarea id="block-text" rows="2" placeholder="Например: сегодня печём пирожки с капустой 🥟"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="addBlock()">Добавить карточку ➕</button>
                 </div>
-                <button class="btn btn-primary" onclick="addBlock()">Добавить карточку ➕</button>
 
                 <p style="margin-top:15px;"><button class="btn btn-outline" onclick="logoutAdmin()">Выйти из админки</button></p>
             </div>
@@ -514,6 +536,14 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
     <div id="drink-modal" class="drink-modal">
         <div class="card">
             <h2 id="drink-modal-title">☕ Настройки напитка</h2>
+            <div class="form-group">
+                <label>🥤 Размер кружки</label>
+                <select id="opt-cup">
+                    <option>Маленькая кружка</option>
+                    <option selected>Средняя кружка</option>
+                    <option>Большая кружка</option>
+                </select>
+            </div>
             <div class="form-group">
                 <label>🧊 Лёд</label>
                 <select id="opt-ice">
@@ -531,17 +561,6 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                     <option>3 ложки сахара</option>
                     <option>4 ложки сахара</option>
                     <option>5 ложек сахара</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>☕ Кофе</label>
-                <select id="opt-coffee">
-                    <option>Без кофе</option>
-                    <option>1 ложка кофе</option>
-                    <option selected>2 ложки кофе</option>
-                    <option>3 ложки кофе</option>
-                    <option>4 ложки кофе</option>
-                    <option>5 ложек кофе</option>
                 </select>
             </div>
             <div class="form-group" id="milk-group" style="display:none;">
@@ -565,17 +584,31 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         </div>
     </div>
 
+    <!-- ОКНО ВЫБОРА ПОРЦИИ -->
+    <div id="portion-modal" class="portion-modal">
+        <div class="card">
+            <h2 id="portion-modal-title">🍲 Порция</h2>
+            <p class="muted" style="padding:0;">Выберите размер порции:</p>
+            <div class="portion-btns">
+                <button class="portion-btn" onclick="confirmPortion('Маленькая порция')">🥣 Маленькая</button>
+                <button class="portion-btn" onclick="confirmPortion('Средняя порция')">🍲 Средняя</button>
+                <button class="portion-btn" onclick="confirmPortion('Большая порция')">🍛 Большая</button>
+            </div>
+            <button class="btn btn-outline" onclick="closePortionModal()">Отмена</button>
+        </div>
+    </div>
+
     <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
     <div id="suggest-modal" class="suggest-modal">
         <div class="card">
-            <h2 id="suggest-title">🍽 Апгрейдить заказ?</h2>
+            <h2 id="suggest-title">🍽 Что добавить?</h2>
             <div id="suggest-list"></div>
             <button class="btn btn-outline" onclick="closeSuggestModal()">Нет, спасибо ✋</button>
             <button class="btn btn-success" onclick="closeSuggestModal(); goToCart();">Перейти к корзине 🛒</button>
         </div>
     </div>
 
-    <footer>🔥 Столовая Дома · готовим с огоньком · С Новым годом! 🎄</footer>
+    <footer>🍲 Столовая Дома · готовим с любовью 💛</footer>
 </div>
 
 <!-- НИЖНЯЯ КНОПКА КОРЗИНЫ -->
@@ -600,7 +633,7 @@ const firebaseConfig = {
 };
 
 const THEMES = {
-    bk:      { name: '🔥 Фирменная',  color: '#D62300' },
+    bk:      { name: '🔴 Красная',    color: '#D62300' },
     warm:    { name: 'Оранжевая',     color: '#FF8732' },
     green:   { name: 'Зелёная',       color: '#2E7D32' },
     blue:    { name: 'Синяя',         color: '#1565C0' },
@@ -622,6 +655,7 @@ let allOrders = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
+let portionPendingName = null;
 let suggestPendingFor = null;
 
 // ---------- Уведомления ----------
@@ -750,6 +784,13 @@ function showTab(name) {
     if (name !== 'cart') window.scrollTo(0, 0);
 }
 
+function showAdminTab(name) {
+    ['orders', 'menu', 'design'].forEach(function(t) {
+        document.getElementById('admin-sec-' + t).classList.toggle('active', t === name);
+        document.getElementById('atab-' + t).classList.toggle('active', t === name);
+    });
+}
+
 function goToCart() {
     showTab('cart');
 }
@@ -768,7 +809,7 @@ function startSettingsListener() {
         applyTheme(settings.theme || 'bk');
         applyAvatar(settings.avatar);
         applyCover(settings.cover);
-        document.getElementById('site-welcome').textContent = settings.welcome || 'Готовим с огоньком! Выбирайте блюда — всё свежее и с любовью 💛';
+        document.getElementById('site-welcome').textContent = settings.welcome || 'Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛';
         if (isAdminLoggedIn) {
             const w = document.getElementById('edit-welcome');
             if (w && !w.value) w.value = settings.welcome || '';
@@ -809,7 +850,7 @@ function applyAvatar(avatar) {
         img.style.width = '64px'; img.style.height = '64px';
         el.appendChild(img);
     } else {
-        el.textContent = '🍔';
+        el.textContent = '🍲';
     }
 }
 
@@ -1002,7 +1043,7 @@ function renderMenu() {
         } else {
             const emoji = document.createElement('div');
             emoji.className = 'emoji';
-            emoji.textContent = item.emoji || '🍔';
+            emoji.textContent = item.emoji || '🍲';
             div.appendChild(emoji);
         }
         const nameEl = document.createElement('h3');
@@ -1017,11 +1058,8 @@ function renderMenu() {
             btn.textContent = 'Выбрать ☕';
             btn.onclick = function() { openDrinkModal(item.name); };
         } else if (MAIN_CATEGORIES.indexOf(cat) !== -1) {
-            btn.textContent = 'В корзину + 🍞';
-            btn.onclick = function() {
-                addToCart(item.name, 1, '');
-                openSuggestModal(item.name);
-            };
+            btn.textContent = 'Выбрать порцию 🍲';
+            btn.onclick = function() { openPortionModal(item.name); };
         } else {
             btn.textContent = 'В корзину';
             btn.onclick = function() { addToCart(item.name, 1, ''); };
@@ -1031,6 +1069,26 @@ function renderMenu() {
         div.appendChild(btn);
         container.appendChild(div);
     });
+}
+
+// ---------- Окно выбора порции ----------
+function openPortionModal(name) {
+    portionPendingName = name;
+    document.getElementById('portion-modal-title').textContent = '🍲 ' + name;
+    document.getElementById('portion-modal').classList.add('open');
+}
+
+function closePortionModal() {
+    document.getElementById('portion-modal').classList.remove('open');
+    portionPendingName = null;
+}
+
+function confirmPortion(size) {
+    if (portionPendingName) {
+        addToCart(portionPendingName, 1, size);
+        openSuggestModal(portionPendingName);
+    }
+    closePortionModal();
 }
 
 // ---------- Окно «Что добавить к блюду?» ----------
@@ -1089,9 +1147,9 @@ function closeSuggestModal() {
 function openDrinkModal(name) {
     drinkPendingName = name;
     document.getElementById('drink-modal-title').textContent = '☕ ' + name;
+    document.getElementById('opt-cup').value = 'Средняя кружка';
     document.getElementById('opt-ice').value = 'Немного льда';
     document.getElementById('opt-sugar').value = '2 ложки сахара';
-    document.getElementById('opt-coffee').value = '2 ложки кофе';
     const isTea = /чай/i.test(name);
     document.getElementById('milk-group').style.display = isTea ? 'block' : 'none';
     document.getElementById('tea-group').style.display = isTea ? 'block' : 'none';
@@ -1108,10 +1166,10 @@ function closeDrinkModal() {
 }
 
 function confirmDrink() {
+    const cup = document.getElementById('opt-cup').value;
     const ice = document.getElementById('opt-ice').value;
     const sugar = document.getElementById('opt-sugar').value;
-    const coffee = document.getElementById('opt-coffee').value;
-    let note = 'лёд: ' + ice + ', ' + sugar + ', ' + coffee;
+    let note = cup + ', лёд: ' + ice + ', ' + sugar;
     const milkVisible = document.getElementById('milk-group').style.display !== 'none';
     if (milkVisible) {
         note += ', молоко: ' + document.getElementById('opt-milk').value;
@@ -1202,7 +1260,7 @@ function renderCart() {
     const container = document.getElementById('cart-items');
     container.innerHTML = '';
     if (cart.length === 0) {
-        container.innerHTML = '<div class="muted">Корзина пуста. Загляните в меню и выберите блюда 🍔</div>';
+        container.innerHTML = '<div class="muted">Корзина пуста. Загляните в меню и выберите блюда 🍲</div>';
     }
     cart.forEach(function(item, index) {
         const div = document.createElement('div');
@@ -1259,7 +1317,7 @@ function checkout() {
     };
     if (cloudMode) {
         firebase.database().ref('orders').push(order).then(function() {
-            alert("Заказ " + orderCode + " оформлен! 🔥 (" + orderMode + ")\nКогда он будет готов — вы получите уведомление 🔔");
+            alert("Заказ " + orderCode + " отправлен! 💛 (" + orderMode + ")\nКогда он будет готов — вы получите уведомление 🔔");
             cart = [];
             renderCart();
             document.getElementById('customer-comment').value = '';
@@ -1294,7 +1352,7 @@ function renderOrderCard(order, forAdmin) {
     (order.items || []).forEach(function(i) {
         const line = document.createElement('div');
         line.className = 'item-line';
-        line.textContent = '🍔 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
+        line.textContent = '🍲 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
         div.appendChild(line);
     });
 
@@ -1356,8 +1414,8 @@ function startOrdersListener() {
                 if (prevStatus === undefined && isAdminLoggedIn) {
                     beep(2);
                     const list = (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', ');
-                    showBanner('🔥 Новый заказ ' + code + ' от ' + (order.customer || 'Гость') + ': ' + list, 'new-order');
-                    pushNotification('🔥 Новый заказ ' + code + '!',
+                    showBanner('🔔 Новый заказ ' + code + ' от ' + (order.customer || 'Гость') + ': ' + list, 'new-order');
+                    pushNotification('🔔 Новый заказ ' + code + '!',
                         (order.customer || 'Гость') + ': ' + list);
                 }
 
@@ -1445,7 +1503,7 @@ function renderAdminMenuList() {
         } else {
             const e = document.createElement('span');
             e.className = 'a-emoji';
-            e.textContent = item.emoji || '🍔';
+            e.textContent = item.emoji || '🍲';
             div.appendChild(e);
         }
         const grow = document.createElement('div');
@@ -1471,7 +1529,7 @@ function addMenuItem() {
     if (!isAdminLoggedIn) return;
     const name = document.getElementById('item-name').value.trim();
     const desc = document.getElementById('item-desc').value.trim();
-    const emoji = document.getElementById('item-emoji').value.trim() || '🍔';
+    const emoji = document.getElementById('item-emoji').value.trim() || '🍲';
     const category = document.getElementById('item-category').value;
     const photoUrl = document.getElementById('item-photo-url').value.trim();
     const photo = pendingPhoto || (photoUrl ? photoUrl : null);
@@ -1497,6 +1555,7 @@ function loginAdmin() {
         isAdminLoggedIn = true;
         document.getElementById('admin-login').style.display = 'none';
         document.getElementById('admin-content').style.display = 'block';
+        showAdminTab('orders');
         renderAdminMenuList();
         renderBlocksAdmin();
         renderThemeGrid();
