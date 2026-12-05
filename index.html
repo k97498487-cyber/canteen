@@ -194,6 +194,15 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .menu-item .emoji { font-size: 44px; margin-bottom: 6px; }
 .menu-item h3 { margin: 0 0 4px 0; color: var(--text); font-weight: 900; }
 .menu-item .desc { color: var(--muted); font-size: 14px; margin: 0 0 12px 0; }
+.menu-item.combo-card {
+    border: 2px dashed var(--accent);
+    background: linear-gradient(160deg, #FFF6EC, #FDEBDC);
+}
+.combo-badge {
+    display: inline-block; background: var(--accent); color: white;
+    padding: 3px 12px; border-radius: 999px; font-size: 12px;
+    font-weight: 800; margin-bottom: 6px; align-self: flex-start;
+}
 .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .cat-tab {
     padding: 9px 18px; border: none; border-radius: 999px;
@@ -266,7 +275,6 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .ready-row input { padding:8px; border:1px solid rgba(80,35,20,0.2); border-radius:10px; background:var(--card); color:var(--text); }
 .ready-time { font-weight:800; color: var(--success); }
 
-/* ---------- Вкладки админки ---------- */
 .admin-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
 .admin-tab-btn {
     flex: 1; padding: 12px; border: none;
@@ -285,10 +293,10 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .shop-status-box .ss-title { font-weight: 800; margin-bottom: 6px; }
 .shop-status-open { color: #1B5E20; }
 .shop-status-closed { color: #B01E00; }
-.shop-status-auto { color: #7A5A00; }
 .shop-status-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .shop-status-btns .btn { flex: 1; min-width: 130px; font-size: 13px; padding: 10px 8px; }
 
+.combo-check-list { max-height: 260px; overflow-y: auto; border: 1px solid rgba(80,35,20,0.12); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
 .admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
 .admin-item .a-emoji { font-size:34px; width:48px; text-align:center; }
@@ -301,14 +309,16 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
-.drink-modal, .suggest-modal, .portion-modal {
+.drink-modal, .suggest-modal, .portion-modal, .combo-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(30,10,0,0.6);
     align-items:center; justify-content:center;
 }
-.drink-modal.open, .suggest-modal.open, .portion-modal.open { display:flex; }
-.drink-modal .card, .suggest-modal .card, .portion-modal .card { max-width:360px; width:92%; margin:0; max-height:90vh; overflow-y:auto; }
-.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn { width:100%; margin-bottom:8px; }
+.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open { display:flex; }
+.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card {
+    max-width:400px; width:92%; margin:0; max-height:90vh; overflow-y:auto;
+}
+.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn { width:100%; margin-bottom:8px; }
 .portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
 .portion-btn {
     flex:1; padding:14px 6px; border:2px solid rgba(80,35,20,0.15);
@@ -323,6 +333,8 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 }
 .check-row { display:flex; align-items:center; gap:8px; padding:4px 0; font-size:15px; }
 .check-row input { width:auto; }
+.combo-section-title { font-weight: 800; margin: 8px 0 4px; color: var(--primary-dark); }
+.combo-section-title.extras { color: var(--accent); }
 .muted { color: var(--muted); text-align:center; padding:15px 0; }
 footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 600; }
 </style>
@@ -458,7 +470,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <div id="admin-sec-orders" class="admin-sec active">
                     <div class="shop-status-box">
                         <div class="ss-title">🚪 Режим работы заведения</div>
-                        <div id="shop-status-text" class="shop-status-auto">Часы работы: с 9:00 до 22:00</div>
+                        <div id="shop-status-text" class="ss-title">🕘 Открыто по часам работы (9:00 – 22:00)</div>
                         <div class="shop-status-btns">
                             <button class="btn btn-outline" onclick="setShopState('auto')">🕘 По часам</button>
                             <button class="btn btn-success" onclick="setShopState('open')">✅ Открыть сейчас</button>
@@ -510,6 +522,25 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                         </select>
                     </div>
                     <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
+
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
+
+                    <h3>🎁 Комбо</h3>
+                    <p class="muted" style="padding:0;">Соберите набор из блюд меню — гость сможет убрать что-то или добавить.</p>
+                    <div id="admin-combo-list"></div>
+                    <div class="form-group">
+                        <label>Название комбо</label>
+                        <input type="text" id="combo-name" placeholder="Например: Обеденный набор">
+                    </div>
+                    <div class="form-group">
+                        <label>Эмодзи комбо</label>
+                        <input type="text" id="combo-emoji" placeholder="🎁">
+                    </div>
+                    <div class="form-group">
+                        <label>Отметьте блюда в составе комбо</label>
+                        <div id="combo-items-picker" class="combo-check-list"><div class="muted" style="padding:5px 0;">Загрузка меню...</div></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="addCombo()">Создать комбо 🎁</button>
                 </div>
 
                 <!-- ОФОРМЛЕНИЕ -->
@@ -639,6 +670,19 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         </div>
     </div>
 
+    <!-- ОКНО КОМБО -->
+    <div id="combo-modal" class="combo-modal">
+        <div class="card">
+            <h2 id="combo-modal-title">🎁 Комбо</h2>
+            <div class="combo-section-title">Состав комбо (снимите галочку, чтобы убрать)</div>
+            <div id="combo-in-list" class="combo-check-list"></div>
+            <div class="combo-section-title extras">Добавить к комбо (по желанию)</div>
+            <div id="combo-extras-list" class="combo-check-list"></div>
+            <button class="btn btn-primary" onclick="confirmCombo()">Добавить в заказ 🍽️</button>
+            <button class="btn btn-outline" onclick="closeComboModal()">Отмена</button>
+        </div>
+    </div>
+
     <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
     <div id="suggest-modal" class="suggest-modal">
         <div class="card">
@@ -662,8 +706,8 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
 const ADMIN_PASSWORD = "020513";
 const FIREBASE_API_KEY = "AIzaSyCiius0mBxuEgge1IoL66Xy3C-nQUR6wso";
 const FIREBASE_APP_ID = "1:1044408967212:web:f8dbaae62185cc957dea9";
-const OPEN_HOUR = 9;   // начало работы
-const CLOSE_HOUR = 22; // конец работы
+const OPEN_HOUR = 9;
+const CLOSE_HOUR = 22;
 
 const firebaseConfig = {
     apiKey: FIREBASE_API_KEY,
@@ -695,11 +739,13 @@ let cloudMode = false;
 let allMenuItems = [];
 let currentCategory = 'Всё';
 let allOrders = {};
+let allCombos = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
 let portionPendingName = null;
 let suggestPendingFor = null;
+let comboPendingKey = null;
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -828,7 +874,6 @@ function setShopState(state) {
     });
 }
 
-// Проверка каждый час — если время вышло за график, статус обновится сам
 setInterval(updateShopStatus, 60 * 1000);
 
 // ---------- Снегопад ----------
@@ -881,6 +926,10 @@ function showAdminTab(name) {
         document.getElementById('admin-sec-' + t).classList.toggle('active', t === name);
         document.getElementById('atab-' + t).classList.toggle('active', t === name);
     });
+    if (name === 'menu') {
+        renderComboPicker();
+        renderAdminComboList();
+    }
 }
 
 function goToCart() {
@@ -1092,7 +1141,108 @@ function loadMenu() {
         }
         buildCategoryTabs();
         renderMenu();
-        if (isAdminLoggedIn) renderAdminMenuList();
+        if (isAdminLoggedIn) {
+            renderAdminMenuList();
+            renderComboPicker();
+        }
+    });
+}
+
+// ---------- Комбо ----------
+function loadCombos() {
+    if (!cloudMode) return;
+    firebase.database().ref('combos').on('value', function(snapshot) {
+        allCombos = snapshot.val() || {};
+        buildCategoryTabs();
+        renderMenu();
+        if (isAdminLoggedIn) renderAdminComboList();
+    });
+}
+
+function renderComboPicker() {
+    const picker = document.getElementById('combo-items-picker');
+    if (!picker) return;
+    picker.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        picker.innerHTML = '<div class="muted" style="padding:5px 0;">Сначала добавьте блюда в меню.</div>';
+        return;
+    }
+    allMenuItems.forEach(function(item) {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.itemKey = item._key;
+        const lb = document.createElement('label');
+        lb.style.cssText = 'margin:0;font-weight:400;';
+        lb.textContent = (item.emoji ? item.emoji + ' ' : '') + item.name + ' (' + (item.category || 'Другое') + ')';
+        row.appendChild(cb);
+        row.appendChild(lb);
+        picker.appendChild(row);
+    });
+}
+
+function addCombo() {
+    if (!isAdminLoggedIn) return;
+    const name = document.getElementById('combo-name').value.trim();
+    const emoji = document.getElementById('combo-emoji').value.trim() || '🎁';
+    const picked = [];
+    document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
+        if (cb.checked) picked.push(cb.dataset.itemKey);
+    });
+    if (!name) { alert("Напишите название комбо 🙂"); return; }
+    if (picked.length < 2) { alert("В комбо должно быть хотя бы два блюда 🙂"); return; }
+    if (cloudMode) {
+        const itemsObj = {};
+        picked.forEach(function(k) { itemsObj[k] = true; });
+        firebase.database().ref('combos').push({ name: name, emoji: emoji, items: itemsObj }).then(function() {
+            document.getElementById('combo-name').value = '';
+            document.getElementById('combo-emoji').value = '';
+            document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
+                cb.checked = false;
+            });
+        });
+    }
+}
+
+function removeCombo(key) {
+    if (cloudMode) firebase.database().ref('combos/' + key).remove();
+}
+
+function renderAdminComboList() {
+    const container = document.getElementById('admin-combo-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const keys = Object.keys(allCombos);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет комбо.</div>';
+    }
+    keys.forEach(function(k) {
+        const c = allCombos[k];
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        const e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = c.emoji || '🎁';
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = c.name;
+        const names = Object.keys(c.items || {}).map(function(ik) {
+            const it = allMenuItems.find(function(m) { return m._key === ik; });
+            return it ? it.name : '';
+        }).filter(Boolean);
+        grow.querySelector('span').textContent = names.join(' + ') || '(состав пуст)';
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = 'Удалить';
+        del.onclick = function() {
+            if (confirm("Удалить комбо «" + c.name + "»?")) removeCombo(k);
+        };
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
     });
 }
 
@@ -1100,6 +1250,7 @@ function buildCategoryTabs() {
     const tabsContainer = document.getElementById('cat-tabs');
     tabsContainer.innerHTML = '';
     const types = ['Всё'];
+    if (Object.keys(allCombos).length > 0) types.push('Комбо');
     allMenuItems.forEach(function(item) {
         const cat = item.category || 'Другое';
         if (types.indexOf(cat) === -1) types.push(cat);
@@ -1120,51 +1271,181 @@ function buildCategoryTabs() {
 function renderMenu() {
     const container = document.getElementById('menu-container');
     container.innerHTML = '';
-    const items = allMenuItems.filter(function(item) {
-        return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
-    });
-    if (items.length === 0) {
-        container.innerHTML = '<div class="muted">В этой категории пока пусто 🍳</div>';
-        return;
-    }
-    items.forEach(function(item) {
-        const div = document.createElement('div');
-        div.className = 'menu-item';
-        if (item.photo) {
-            const img = document.createElement('img');
-            img.className = 'menu-photo';
-            img.src = item.photo;
-            img.alt = item.name;
-            div.appendChild(img);
-        } else {
+    const hasCombos = Object.keys(allCombos).length > 0;
+
+    // Карточки комбо
+    if (hasCombos && (currentCategory === 'Всё' || currentCategory === 'Комбо')) {
+        Object.keys(allCombos).forEach(function(k) {
+            const c = allCombos[k];
+            const div = document.createElement('div');
+            div.className = 'menu-item combo-card';
             const emoji = document.createElement('div');
             emoji.className = 'emoji';
-            emoji.textContent = item.emoji || '🍲';
+            emoji.textContent = c.emoji || '🎁';
+            const badge = document.createElement('span');
+            badge.className = 'combo-badge';
+            badge.textContent = 'КОМБО';
+            const nameEl = document.createElement('h3');
+            nameEl.textContent = c.name;
+            const names = Object.keys(c.items || {}).map(function(ik) {
+                const it = allMenuItems.find(function(m) { return m._key === ik; });
+                return it ? (it.emoji ? it.emoji + ' ' : '') + it.name : '';
+            }).filter(Boolean);
+            const descEl = document.createElement('p');
+            descEl.className = 'desc';
+            descEl.textContent = names.join(' + ');
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-primary';
+            btn.textContent = 'Выбрать 🎁';
+            btn.onclick = function() { openComboModal(k); };
             div.appendChild(emoji);
+            div.appendChild(badge);
+            div.appendChild(nameEl);
+            div.appendChild(descEl);
+            div.appendChild(btn);
+            container.appendChild(div);
+        });
+    }
+
+    // Обычные блюда
+    if (currentCategory !== 'Комбо') {
+        const items = allMenuItems.filter(function(item) {
+            return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
+        });
+        if (items.length === 0 && !hasCombos) {
+            container.innerHTML = '<div class="muted">В этой категории пока пусто 🍳</div>';
         }
-        const nameEl = document.createElement('h3');
-        nameEl.textContent = item.name;
-        const descEl = document.createElement('p');
-        descEl.className = 'desc';
-        descEl.textContent = item.description || '';
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-primary';
-        const cat = item.category || 'Другое';
-        if (cat === 'Напитки') {
-            btn.textContent = 'Выбрать ☕';
-            btn.onclick = function() { openDrinkModal(item.name); };
-        } else if (MAIN_CATEGORIES.indexOf(cat) !== -1) {
-            btn.textContent = 'Выбрать порцию 🍲';
-            btn.onclick = function() { openPortionModal(item.name); };
-        } else {
-            btn.textContent = 'В корзину';
-            btn.onclick = function() { addToCart(item.name, 1, ''); };
-        }
-        div.appendChild(nameEl);
-        div.appendChild(descEl);
-        div.appendChild(btn);
-        container.appendChild(div);
+        items.forEach(function(item) {
+            const div = document.createElement('div');
+            div.className = 'menu-item';
+            if (item.photo) {
+                const img = document.createElement('img');
+                img.className = 'menu-photo';
+                img.src = item.photo;
+                img.alt = item.name;
+                div.appendChild(img);
+            } else {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = item.emoji || '🍲';
+                div.appendChild(emoji);
+            }
+            const nameEl = document.createElement('h3');
+            nameEl.textContent = item.name;
+            const descEl = document.createElement('p');
+            descEl.className = 'desc';
+            descEl.textContent = item.description || '';
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-primary';
+            const cat = item.category || 'Другое';
+            if (cat === 'Напитки') {
+                btn.textContent = 'Выбрать ☕';
+                btn.onclick = function() { openDrinkModal(item.name); };
+            } else if (MAIN_CATEGORIES.indexOf(cat) !== -1) {
+                btn.textContent = 'Выбрать порцию 🍲';
+                btn.onclick = function() { openPortionModal(item.name); };
+            } else {
+                btn.textContent = 'В корзину';
+                btn.onclick = function() { addToCart(item.name, 1, ''); };
+            }
+            div.appendChild(nameEl);
+            div.appendChild(descEl);
+            div.appendChild(btn);
+            container.appendChild(div);
+        });
+    }
+}
+
+// ---------- Окно комбо ----------
+function openComboModal(key) {
+    comboPendingKey = key;
+    const c = allCombos[key];
+    if (!c) return;
+    document.getElementById('combo-modal-title').textContent = (c.emoji ? c.emoji + ' ' : '🎁 ') + c.name;
+
+    const inList = document.getElementById('combo-in-list');
+    const extrasList = document.getElementById('combo-extras-list');
+    inList.innerHTML = '';
+    extrasList.innerHTML = '';
+
+    const comboKeys = Object.keys(c.items || {});
+
+    // Состав комбо — отмечено, можно снять
+    comboKeys.forEach(function(ik) {
+        const it = allMenuItems.find(function(m) { return m._key === ik; });
+        if (!it) return;
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = true;
+        cb.dataset.itemKey = ik;
+        cb.id = 'ci-' + ik;
+        const lb = document.createElement('label');
+        lb.htmlFor = 'ci-' + ik;
+        lb.style.cssText = 'margin:0;font-weight:400;';
+        lb.textContent = (it.emoji ? it.emoji + ' ' : '') + it.name;
+        row.appendChild(cb);
+        row.appendChild(lb);
+        inList.appendChild(row);
     });
+
+    // Остальные блюда — можно добавить
+    allMenuItems.forEach(function(it) {
+        if (comboKeys.indexOf(it._key) !== -1) return;
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.itemKey = it._key;
+        cb.id = 'ce-' + it._key;
+        const lb = document.createElement('label');
+        lb.htmlFor = 'ce-' + it._key;
+        lb.style.cssText = 'margin:0;font-weight:400;';
+        lb.textContent = (it.emoji ? it.emoji + ' ' : '') + it.name;
+        row.appendChild(cb);
+        row.appendChild(lb);
+        extrasList.appendChild(row);
+    });
+
+    if (allMenuItems.length === comboKeys.length) {
+        extrasList.innerHTML = '<div class="muted" style="padding:5px 0;">В меню больше нет блюд — всё уже в комбо.</div>';
+    }
+
+    document.getElementById('combo-modal').classList.add('open');
+}
+
+function closeComboModal() {
+    document.getElementById('combo-modal').classList.remove('open');
+    comboPendingKey = null;
+}
+
+function confirmCombo() {
+    const c = allCombos[comboPendingKey];
+    if (!c) { closeComboModal(); return; }
+    let added = 0;
+    document.querySelectorAll('#combo-in-list input[type="checkbox"]').forEach(function(cb) {
+        if (cb.checked) {
+            const it = allMenuItems.find(function(m) { return m._key === cb.dataset.itemKey; });
+            if (it) {
+                addToCart(it.name, 1, 'из комбо «' + c.name + '»');
+                added++;
+            }
+        }
+    });
+    document.querySelectorAll('#combo-extras-list input[type="checkbox"]').forEach(function(cb) {
+        if (cb.checked) {
+            const it = allMenuItems.find(function(m) { return m._key === cb.dataset.itemKey; });
+            if (it) {
+                addToCart(it.name, 1, 'добавка к комбо «' + c.name + '»');
+                added++;
+            }
+        }
+    });
+    closeComboModal();
+    if (added > 0) {
+        alert("Комбо добавлено в заказ: " + added + " поз. 🎁");
+    }
 }
 
 // ---------- Окно выбора порции ----------
@@ -1660,6 +1941,8 @@ function loginAdmin() {
         renderAdminMenuList();
         renderBlocksAdmin();
         renderThemeGrid();
+        renderComboPicker();
+        renderAdminComboList();
         updateShopStatus();
         if (settings.cover) {
             document.getElementById('cover-preview').src = settings.cover;
@@ -1686,6 +1969,7 @@ checkNotificationPermission();
 updateShopStatus();
 renderCart();
 loadMenu();
+loadCombos();
 startOrdersListener();
 startSettingsListener();
 </script>
