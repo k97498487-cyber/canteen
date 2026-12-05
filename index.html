@@ -1975,3 +1975,89 @@ startSettingsListener();
 </script>
 </body>
 </html>
+<script>
+// ... [Предыдущий код]
+
+// НОВАЯ ФУНКЦИЯ РЕДАКТИРОВАНИЯ БЛЮД
+function editMenuItem(key) {
+    if (!isAdminLoggedIn) return;
+    
+    const item = allMenuItems.find(i => i._key === key);
+    if (!item) return;
+    
+    document.getElementById('item-name').value = item.name;
+    document.getElementById('item-desc').value = item.description || '';
+    document.getElementById('item-emoji').value = item.emoji || '🍲';
+    document.getElementById('item-category').value = item.category || 'Другое';
+    
+    // Очищаем старое фото
+    document.getElementById('photo-preview').innerHTML = '';
+    pendingPhoto = null;
+    
+    // Кнопка сохранения изменений
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'btn btn-primary';
+    saveBtn.textContent = 'Сохранить изменения';
+    saveBtn.onclick = function() {
+        const name = document.getElementById('item-name').value.trim();
+        const desc = document.getElementById('item-desc').value.trim();
+        const emoji = document.getElementById('item-emoji').value.trim() || '🍲';
+        const category = document.getElementById('item-category').value;
+        const photo = pendingPhoto || (item.photo || '');
+        
+        if (!name) { alert("Заполните название"); return; }
+        
+        if (cloudMode) {
+            firebase.database().ref('menu/' + key).update({
+                name: name,
+                description: desc,
+                emoji: emoji,
+                category: category,
+                photo: photo
+            }).then(() => {
+                alert("Блюдо обновлено!");
+                renderAdminMenuList();
+                renderMenu();
+            });
+        }
+    };
+    
+    // Добавляем кнопку под форму
+    const form = document.querySelector('.form-group');
+    form.parentNode.insertBefore(saveBtn, form.nextSibling);
+}
+
+// ИЗМЕНЕНИЯ В ADMIN-MENU-LIST
+function renderAdminMenuList() {
+    const container = document.getElementById('admin-menu-list');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    if (allMenuItems.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Меню пока пустое.</div>';
+        return;
+    }
+    
+    allMenuItems.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        
+        // [Предыдущий код отображения блюда]
+        
+        // Добавляем кнопку редактирования
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn btn-outline btn-small';
+        editBtn.textContent = 'Редактировать';
+        editBtn.onclick = function() {
+            editMenuItem(item._key);
+        };
+        
+        div.appendChild(editBtn);
+        container.appendChild(div);
+    });
+}
+
+// ... [Остальной код]
+</script>
+</body>
+</html>
