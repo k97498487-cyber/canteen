@@ -144,6 +144,7 @@ header p { margin: 0; color: var(--header-sub); font-weight: 600; }
 .notif-permission button {
     margin-left: 8px; padding: 5px 14px; border: none; border-radius: 999px;
     background: var(--primary); color: white; cursor: pointer; font-weight: 700;
+    font-family: inherit;
 }
 
 nav { display: flex; gap: 10px; margin-bottom: 22px; position: relative; z-index: 500; }
@@ -155,6 +156,7 @@ nav button {
     font-family: inherit;
 }
 nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(214,35,0,0.35); }
+nav button.nav-user { flex: 0 0 auto; padding: 14px 20px; }
 
 .card {
     background: var(--card); padding: 22px; border-radius: 20px;
@@ -186,6 +188,37 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .btn-outline { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
 .btn-outline.active { background: var(--primary); color: white; }
 .btn-small { padding: 7px 14px; font-size: 12px; border-radius: 999px; }
+
+/* ---------- Отзывы ---------- */
+.rating-summary { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.rating-big { font-size: 44px; font-weight: 900; color: var(--primary-dark); line-height: 1; }
+.rating-stars { font-size: 26px; letter-spacing: 2px; color: #FFB300; }
+.rating-count { color: var(--muted); font-size: 14px; font-weight: 600; }
+.review-item {
+    background: #FAF3E8; border-radius: 16px; padding: 14px;
+    margin-bottom: 10px; border: 1px solid rgba(80,35,20,0.08);
+}
+.review-item .rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.review-item .rv-name { font-weight: 800; }
+.review-item .rv-stars { color: #FFB300; font-size: 16px; letter-spacing: 1px; }
+.review-item .rv-date { color: var(--muted); font-size: 12px; }
+.review-item .rv-text { margin: 6px 0 0 0; font-size: 14px; }
+.review-item .rv-photo {
+    max-width: 160px; max-height: 120px; object-fit: cover;
+    border-radius: 12px; margin-top: 8px; display: block;
+}
+.star-row { display: flex; gap: 6px; margin: 6px 0 4px; }
+.star-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 34px; color: #D8CBBB; padding: 2px;
+    transition: transform 0.1s, color 0.1s;
+}
+.star-btn.active { color: #FFB300; }
+.star-btn:hover { transform: scale(1.15); }
+.review-photo-preview {
+    max-width: 150px; max-height: 110px; object-fit: cover;
+    border-radius: 12px; display: none; margin-top: 8px;
+}
 
 /* ---------- Раскладка меню ---------- */
 .menu-layout { display: block; }
@@ -232,83 +265,38 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 
 @media (min-width: 1000px) {
     body { padding: 0 0 76px 0; }
-    .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0 24px;
-    }
+    .container { max-width: 100%; margin: 0; padding: 0 24px; }
     header {
         margin: 0 -24px 20px -24px;
-        padding-left: 60px;
-        padding-right: 60px;
+        padding-left: 60px; padding-right: 60px;
         border-radius: 0 0 32px 32px;
     }
-    .menu-layout {
-        display: flex;
-        gap: 24px;
-        align-items: flex-start;
-    }
+    .menu-layout { display: flex; gap: 24px; align-items: flex-start; }
     .cat-tabs { display: none; }
     .cat-sidebar {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        width: 280px;
-        flex-shrink: 0;
-        position: sticky;
-        top: 20px;
-        max-height: calc(100vh - 40px);
-        overflow-y: auto;
-        background: var(--card);
-        border-radius: 18px;
-        padding: 12px;
+        display: flex; flex-direction: column; gap: 4px;
+        width: 280px; flex-shrink: 0;
+        position: sticky; top: 20px;
+        max-height: calc(100vh - 40px); overflow-y: auto;
+        background: var(--card); border-radius: 18px; padding: 12px;
         box-shadow: 0 4px 16px rgba(80,35,20,0.12);
         border: 1px solid rgba(80,35,20,0.08);
     }
     .sidebar-btn {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 16px;
-        border: none;
-        background: transparent;
-        border-radius: 14px;
-        cursor: pointer;
-        text-align: left;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text);
-        font-family: inherit;
+        display: flex; align-items: center; gap: 14px;
+        padding: 12px 16px; border: none; background: transparent;
+        border-radius: 14px; cursor: pointer; text-align: left;
+        font-size: 16px; font-weight: 700; color: var(--text); font-family: inherit;
     }
     .sidebar-btn:hover { background: rgba(214,35,0,0.06); }
-    .sidebar-btn.active {
-        background: #FAF3E8;
-        font-weight: 900;
-        box-shadow: inset 0 0 0 2px rgba(214,35,0,0.25);
-    }
-    .sidebar-btn .sb-emoji {
-        font-size: 24px;
-        width: 32px;
-        text-align: center;
-    }
+    .sidebar-btn.active { background: #FAF3E8; font-weight: 900; box-shadow: inset 0 0 0 2px rgba(214,35,0,0.25); }
+    .sidebar-btn .sb-emoji { font-size: 24px; width: 32px; text-align: center; }
     .menu-col { flex: 1; min-width: 0; }
-    .menu-grid {
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 24px;
-        padding: 0;
-    }
-    .menu-item {
-        padding: 20px;
-        box-shadow: 0 4px 16px rgba(80,35,20,0.12);
-    }
+    .menu-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; padding: 0; }
+    .menu-item { padding: 20px; box-shadow: 0 4px 16px rgba(80,35,20,0.12); }
     .menu-photo {
-        width: 100%;
-        height: auto;
-        max-height: 240px;
-        object-fit: contain;
-        border-radius: 16px;
-        margin-bottom: 16px;
-        background: #FAF3E8;
+        width: 100%; height: auto; max-height: 240px;
+        object-fit: contain; border-radius: 16px; margin-bottom: 16px; background: #FAF3E8;
     }
     .menu-item h3 { font-size: 20px; }
     .menu-item .desc { font-size: 15px; }
@@ -402,6 +390,12 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .shop-status-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .shop-status-btns .btn { flex: 1; min-width: 130px; font-size: 13px; padding: 10px 8px; }
 
+.blacklist-box {
+    background: #FDECEA; border: 2px solid var(--danger);
+    border-radius: 16px; padding: 14px; margin-bottom: 14px;
+}
+.blacklist-box .bl-title { font-weight: 800; color: #B01E00; margin-bottom: 8px; }
+
 .combo-check-list { max-height: 260px; overflow-y: auto; border: 1px solid rgba(80,35,20,0.12); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
 .admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; flex-wrap:wrap; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
@@ -417,16 +411,18 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
-.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal {
+.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal, .review-modal, .reviews-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(30,10,0,0.6);
     align-items:center; justify-content:center;
 }
-.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open, .edit-modal.open { display:flex; }
-.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card, .edit-modal .card {
+.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open, .edit-modal.open, .review-modal.open, .reviews-modal.open { display:flex; }
+.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card, .edit-modal .card,
+.review-modal .card, .reviews-modal .card {
     max-width:420px; width:92%; margin:0; max-height:90vh; overflow-y:auto;
 }
-.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn, .edit-modal .btn { width:100%; margin-bottom:8px; }
+.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn, .edit-modal .btn,
+.review-modal .btn, .reviews-modal .btn { width:100%; margin-bottom:8px; }
 .portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
 .portion-btn {
     flex:1; padding:14px 6px; border:2px solid rgba(80,35,20,0.15);
@@ -456,10 +452,8 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
     padding:10px 12px; margin:10px 0;
 }
 .combo-sides .side-title { font-weight:800; font-size:13px; margin-bottom:4px; color: var(--primary-dark); }
-.edit-photo-preview {
-    max-width: 150px; max-height: 110px; object-fit: cover;
-    border-radius: 12px; display: none; margin-top: 8px;
-}
+.auth-tabs { display:flex; gap:8px; margin-bottom:14px; }
+.auth-tabs button { flex:1; }
 .muted { color: var(--muted); text-align:center; padding:15px 0; }
 footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 600; }
 </style>
@@ -500,6 +494,7 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <button id="tab-menu" class="active" onclick="showTab('menu')">🍽 Меню</button>
         <button id="tab-orders" onclick="showTab('orders')">📋 Мои заказы</button>
         <button id="tab-admin" onclick="showTab('admin')">🔐 Админ</button>
+        <button id="tab-user" class="nav-user" onclick="showTab('user')">👤 Войти</button>
     </nav>
 
     <!-- МЕНЮ -->
@@ -536,6 +531,19 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
             </div>
             <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
         </div>
+
+        <!-- ОТЗЫВЫ -->
+        <div class="card" id="reviews-card">
+            <h2>⭐ Отзывы</h2>
+            <div class="rating-summary">
+                <div class="rating-big" id="rating-big">—</div>
+                <div>
+                    <div class="rating-stars" id="rating-stars"></div>
+                    <div class="rating-count" id="rating-count">Пока нет отзывов</div>
+                </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openReviewsList()">Посмотреть все отзывы 💬</button>
+        </div>
     </div>
 
     <!-- КОРЗИНА -->
@@ -549,8 +557,8 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <span id="cart-total">0</span>
             </div>
             <div class="form-group" style="margin-top:12px;">
-                <label>Ваше имя</label>
-                <input type="text" id="customer-name" placeholder="Кто заказывает?" value="">
+                <label>Заказ от имени</label>
+                <input type="text" id="customer-name" placeholder="Имя подставится автоматически" value="" readonly style="opacity:0.7;">
             </div>
             <div class="form-group">
                 <label>Комментарий (когда подать, пожелания)</label>
@@ -572,6 +580,55 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <div class="card">
             <h2>📋 Мои заказы</h2>
             <div id="my-orders-container"><div class="muted">Загрузка заказов...</div></div>
+        </div>
+    </div>
+
+    <!-- ВХОД / РЕГИСТРАЦИЯ -->
+    <div id="page-user" class="page">
+        <div id="auth-logged-out" class="card">
+            <div class="auth-tabs">
+                <button id="auth-tab-login" class="btn btn-outline active" onclick="switchAuthTab('login')">Вход</button>
+                <button id="auth-tab-register" class="btn btn-outline" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+
+            <div id="auth-login">
+                <h2>👋 Вход</h2>
+                <p>Войдите, чтобы заказывать блюда. Регистрация — один раз.</p>
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="login-username" placeholder="Придуманный логин">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="login-password" placeholder="Ваш пароль">
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Войти ✅</button>
+            </div>
+
+            <div id="auth-register" style="display:none;">
+                <h2>📝 Регистрация</h2>
+                <p>Зарегистрируйтесь один раз — вход сохранится на этом устройстве.</p>
+                <div class="form-group">
+                    <label>Имя (как к вам обращаться)</label>
+                    <input type="text" id="register-name" placeholder="Например: Мама или Саша">
+                </div>
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="register-username" placeholder="Придумайте логин">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="register-password" placeholder="Придумайте пароль">
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Зарегистрироваться 📝</button>
+            </div>
+        </div>
+
+        <div id="auth-logged-in" class="card" style="display:none;">
+            <h2>👤 Ваш профиль</h2>
+            <p id="profile-info"></p>
+            <p class="muted" style="padding:5px 0;">Вы вошли — заказывайте прямо из меню!</p>
+            <button class="btn btn-outline" style="width:100%;" onclick="logoutUser()">Выйти из аккаунта</button>
         </div>
     </div>
 
@@ -611,6 +668,14 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                     <h3>📦 Заказы</h3>
                     <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
                     <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
+
+                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
+
+                    <div class="blacklist-box">
+                        <div class="bl-title">⛔ Чёрный список</div>
+                        <p class="muted" style="padding:0 0 8px 0;">Забаненный человек не сможет войти и заказать. Добавить — кнопкой «В ЧС» у заказа.</p>
+                        <div id="blacklist-list"><div class="muted" style="padding:5px 0;">Пусто — все гости хорошие 🙂</div></div>
+                    </div>
                 </div>
 
                 <!-- МЕНЮ -->
@@ -847,13 +912,52 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
             </div>
             <div class="form-group">
                 <label>Текущее фото</label>
-                <img id="edit-photo-preview" class="edit-photo-preview" alt="">
+                <img id="edit-photo-preview" class="review-photo-preview" alt="">
                 <input type="file" id="edit-photo" accept="image/*" onchange="previewEditPhoto(this)" style="margin-top:8px;">
                 <input type="text" id="edit-photo-url" placeholder="…или ссылка на картинку (https://...)" style="margin-top:8px;">
                 <button class="btn btn-danger btn-small" style="margin-top:8px;" onclick="removeEditPhoto()">Убрать фото</button>
             </div>
             <button class="btn btn-success" onclick="saveEdit()">Сохранить изменения ✅</button>
             <button class="btn btn-outline" onclick="closeEditModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ОЦЕНКИ ЗАКАЗА -->
+    <div id="review-modal" class="review-modal">
+        <div class="card">
+            <h2 id="review-title">⭐ Оценить заказ</h2>
+            <div class="form-group">
+                <label>Ваша оценка</label>
+                <div class="star-row" id="review-stars"></div>
+                <div class="rating-count" id="review-star-hint">Выберите звёзды</div>
+            </div>
+            <div class="form-group">
+                <label>Комментарий (не обязательно)</label>
+                <textarea id="review-text" rows="3" placeholder="Что понравилось? Что можно улучшить?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Фото (не обязательно)</label>
+                <input type="file" id="review-photo" accept="image/*" onchange="previewReviewPhoto(this)">
+                <img id="review-photo-preview" class="review-photo-preview" alt="">
+            </div>
+            <button class="btn btn-success" onclick="submitReview()">Отправить отзыв ✅</button>
+            <button class="btn btn-outline" onclick="closeReviewModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ВСЕХ ОТЗЫВОВ -->
+    <div id="reviews-modal" class="reviews-modal">
+        <div class="card">
+            <h2>💬 Все отзывы</h2>
+            <div class="rating-summary" style="margin-bottom:14px;">
+                <div class="rating-big" id="reviews-modal-big">—</div>
+                <div>
+                    <div class="rating-stars" id="reviews-modal-stars"></div>
+                    <div class="rating-count" id="reviews-modal-count"></div>
+                </div>
+            </div>
+            <div id="reviews-list"></div>
+            <button class="btn btn-outline" onclick="closeReviewsList()">Закрыть</button>
         </div>
     </div>
 
@@ -919,6 +1023,8 @@ let allMenuItems = [];
 let currentCategory = 'Всё';
 let allOrders = {};
 let allCombos = {};
+let allReviews = {};
+let allUsers = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
@@ -928,6 +1034,115 @@ let comboPendingKey = null;
 let editingKey = null;
 let editNewPhoto = null;
 let editRemovePhotoFlag = false;
+let reviewOrderKey = null;
+let reviewRating = 0;
+let reviewPhotoData = null;
+
+// ---------- Аккаунт ----------
+let currentUser = null; // { username, name }
+function loadSession() {
+    try {
+        const raw = localStorage.getItem('stolovaya_user');
+        if (raw) currentUser = JSON.parse(raw);
+    } catch (e) { currentUser = null; }
+}
+function saveSession() {
+    if (currentUser) localStorage.setItem('stolovaya_user', JSON.stringify(currentUser));
+    else localStorage.removeItem('stolovaya_user');
+}
+function isBanned(username) {
+    const u = allUsers[username];
+    return !!(u && u.banned);
+}
+function updateAuthUI() {
+    const tab = document.getElementById('tab-user');
+    const loggedOut = document.getElementById('auth-logged-out');
+    const loggedIn = document.getElementById('auth-logged-in');
+    const nameInput = document.getElementById('customer-name');
+    if (currentUser) {
+        tab.textContent = '👤 ' + currentUser.name;
+        loggedOut.style.display = 'none';
+        loggedIn.style.display = 'block';
+        document.getElementById('profile-info').innerHTML = 'Вы вошли как <strong></strong> (логин: <span></span>)';
+        document.getElementById('profile-info').querySelector('strong').textContent = currentUser.name;
+        document.getElementById('profile-info').querySelector('span').textContent = currentUser.username;
+        nameInput.value = currentUser.name;
+    } else {
+        tab.textContent = '👤 Войти';
+        loggedOut.style.display = 'block';
+        loggedIn.style.display = 'none';
+        nameInput.value = '';
+    }
+}
+function switchAuthTab(which) {
+    document.getElementById('auth-login').style.display = which === 'login' ? 'block' : 'none';
+    document.getElementById('auth-register').style.display = which === 'register' ? 'block' : 'none';
+    document.getElementById('auth-tab-login').classList.toggle('active', which === 'login');
+    document.getElementById('auth-tab-register').classList.toggle('active', which === 'register');
+}
+function registerUser() {
+    const name = document.getElementById('register-name').value.trim();
+    const username = document.getElementById('register-username').value.trim();
+    const password = document.getElementById('register-password').value;
+    if (!name || !username || !password) { alert("Заполните все поля 🙂"); return; }
+    if (username.length < 3) { alert("Логин должен быть не короче 3 символов"); return; }
+    if (password.length < 3) { alert("Пароль должен быть не короче 3 символов"); return; }
+    if (!cloudMode) { alert("Облако не подключено — регистрация недоступна"); return; }
+    const key = firebase.database().ref('users').push().key;
+    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
+    firebase.database().ref('users/' + safeKey).once('value').then(function(snap) {
+        if (snap.exists()) {
+            alert("Такой логин уже занят — придумайте другой 🙂");
+            return;
+        }
+        return firebase.database().ref('users/' + safeKey).set({
+            username: username,
+            name: name,
+            password: password,
+            banned: null,
+            createdAt: new Date().toLocaleString()
+        }).then(function() {
+            currentUser = { username: username, name: name, key: safeKey };
+            saveSession();
+            updateAuthUI();
+            showTab('menu');
+            alert("Регистрация готова! Добро пожаловать, " + name + " 💛");
+        });
+    }).catch(function(err) {
+        alert("Ошибка регистрации: " + err);
+    });
+}
+function loginUser() {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    if (!username || !password) { alert("Заполните логин и пароль 🙂"); return; }
+    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
+    const u = allUsers[safeKey];
+    if (!u) { alert("Такого логина нет. Зарегистрируйтесь 🙂"); return; }
+    if (u.banned) { alert("⛔ Этот аккаунт в чёрном списке. Вход невозможен."); return; }
+    if (u.password !== password) { alert("Неверный пароль 🙈"); return; }
+    currentUser = { username: u.username || username, name: u.name || username, key: safeKey };
+    saveSession();
+    updateAuthUI();
+    showTab('menu');
+}
+function logoutUser() {
+    currentUser = null;
+    saveSession();
+    updateAuthUI();
+    renderCart();
+    showTab('menu');
+}
+function checkSessionBan() {
+    if (currentUser && isBanned(currentUser.key)) {
+        alert("⛔ Ваш аккаунт в чёрном списке. Вход прекращён.");
+        currentUser = null;
+        saveSession();
+        updateAuthUI();
+        cart = [];
+        renderCart();
+    }
+}
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -1064,6 +1279,54 @@ function toggleStock(key, soldOut) {
     firebase.database().ref('menu/' + key + '/soldOut').set(soldOut ? true : null);
 }
 
+// ---------- Чёрный список ----------
+function banUserByUsername(username, displayName) {
+    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
+    if (!cloudMode) return;
+    firebase.database().ref('users/' + safeKey + '/banned').set(true).then(function() {
+        alert(username + ' добавлен(а) в чёрный список ⛔');
+    }).catch(function(err) {
+        alert("Ошибка: " + err);
+    });
+}
+function unbanUser(safeKey, username) {
+    if (!cloudMode) return;
+    firebase.database().ref('users/' + safeKey + '/banned').remove();
+}
+function renderBlacklist() {
+    const container = document.getElementById('blacklist-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const bannedKeys = Object.keys(allUsers).filter(function(k) { return allUsers[k].banned; });
+    if (bannedKeys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пусто — все гости хорошие 🙂</div>';
+        return;
+    }
+    bannedKeys.forEach(function(k) {
+        const u = allUsers[k];
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        const e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = '⛔';
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = u.name || u.username;
+        grow.querySelector('span').textContent = 'логин: ' + (u.username || '');
+        const del = document.createElement('button');
+        del.className = 'btn btn-success btn-small';
+        del.textContent = '✅ Убрать из ЧС';
+        del.onclick = function() {
+            if (confirm("Вернуть доступ для «" + (u.name || u.username) + "»?")) unbanUser(k);
+        };
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+}
+
 // ---------- Снегопад ----------
 function startSnow() {
     const container = document.getElementById('snowfall');
@@ -1097,9 +1360,19 @@ if (configReady) {
     } catch (e) { console.error("Ошибка Firebase:", e); }
 }
 
+// ---------- Пользователи ----------
+function startUsersListener() {
+    if (!cloudMode) return;
+    firebase.database().ref('users').on('value', function(snap) {
+        allUsers = snap.val() || {};
+        checkSessionBan();
+        if (isAdminLoggedIn) renderBlacklist();
+    });
+}
+
 // ---------- Вкладки ----------
 function showTab(name) {
-    ['menu', 'cart', 'orders', 'admin'].forEach(function(t) {
+    ['menu', 'cart', 'orders', 'user', 'admin'].forEach(function(t) {
         document.getElementById('page-' + t).classList.toggle('active', t === name);
         const tabBtn = document.getElementById('tab-' + t);
         if (tabBtn) tabBtn.classList.toggle('active', t === name);
@@ -1605,7 +1878,6 @@ function makeComboBlock(item, checked, comboName, isExtra) {
     row.appendChild(lb);
     block.appendChild(row);
 
-    // Для напитков — кружка, лёд и сахар
     if ((item.category || '') === 'Напитки') {
         const opts = document.createElement('div');
         opts.className = 'combo-drink-opts';
@@ -1655,7 +1927,6 @@ function openComboModal(key) {
 
     const comboKeys = Object.keys(c.items || {});
 
-    // Состав комбо
     const inTitle = document.createElement('div');
     inTitle.className = 'combo-section-title';
     inTitle.textContent = 'Состав комбо (снимите галочку, чтобы убрать)';
@@ -1667,7 +1938,6 @@ function openComboModal(key) {
         body.appendChild(makeComboBlock(it, true, c.name, false));
     });
 
-    // Хлеб и соусы, если в комбо есть первое или второе
     const hasMain = comboKeys.some(function(ik) {
         const it = allMenuItems.find(function(m) { return m._key === ik; });
         return it && MAIN_CATEGORIES.indexOf(it.category || 'Другое') !== -1;
@@ -1716,7 +1986,6 @@ function openComboModal(key) {
         body.appendChild(sidesBox);
     }
 
-    // Добавить к комбо
     const extrasTitle = document.createElement('div');
     extrasTitle.className = 'combo-section-title extras';
     extrasTitle.textContent = 'Добавить к комбо (по желанию)';
@@ -1980,6 +2249,216 @@ function saveEdit() {
     }
 }
 
+// ---------- Отзывы ----------
+function starsText(n) {
+    let s = '';
+    for (let i = 0; i < 5; i++) s += (i < n ? '★' : '☆');
+    return s;
+}
+
+function loadReviews() {
+    if (!cloudMode) return;
+    firebase.database().ref('reviews').on('value', function(snapshot) {
+        allReviews = snapshot.val() || {};
+        renderReviewsSummary();
+        if (document.getElementById('reviews-modal').classList.contains('open')) {
+            renderReviewsList();
+        }
+    });
+}
+
+function averageRating() {
+    const keys = Object.keys(allReviews);
+    if (keys.length === 0) return null;
+    let sum = 0;
+    keys.forEach(function(k) { sum += (allReviews[k].rating || 0); });
+    return sum / keys.length;
+}
+
+function renderReviewsSummary() {
+    const avg = averageRating();
+    const count = Object.keys(allReviews).length;
+    const big = document.getElementById('rating-big');
+    const stars = document.getElementById('rating-stars');
+    const cnt = document.getElementById('rating-count');
+    if (avg === null) {
+        big.textContent = '—';
+        stars.textContent = '';
+        cnt.textContent = 'Пока нет отзывов';
+    } else {
+        big.textContent = avg.toFixed(1);
+        stars.textContent = starsText(Math.round(avg));
+        cnt.textContent = count === 1 ? '1 отзыв' : count + ' отзывов';
+    }
+}
+
+function openReviewsList() {
+    const avg = averageRating();
+    const count = Object.keys(allReviews).length;
+    document.getElementById('reviews-modal-big').textContent = avg === null ? '—' : avg.toFixed(1);
+    document.getElementById('reviews-modal-stars').textContent = avg === null ? '' : starsText(Math.round(avg));
+    document.getElementById('reviews-modal-count').textContent = avg === null
+        ? 'Будьте первым — оцените завершённый заказ!'
+        : (count === 1 ? '1 отзыв' : count + ' отзывов');
+    renderReviewsList();
+    document.getElementById('reviews-modal').classList.add('open');
+}
+
+function closeReviewsList() {
+    document.getElementById('reviews-modal').classList.remove('open');
+}
+
+function deleteReview(key) {
+    if (!isAdminLoggedIn) return;
+    if (!confirm("Удалить этот отзыв?")) return;
+    if (cloudMode) firebase.database().ref('reviews/' + key).remove();
+}
+
+function renderReviewsList() {
+    const container = document.getElementById('reviews-list');
+    container.innerHTML = '';
+    const keys = Object.keys(allReviews);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted">Пока нет отзывов. Завершите заказ и оцените его 🙂</div>';
+        return;
+    }
+    keys.reverse().forEach(function(k) {
+        const r = allReviews[k];
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        const head = document.createElement('div');
+        head.className = 'rv-head';
+        const name = document.createElement('span');
+        name.className = 'rv-name';
+        name.textContent = r.customer || 'Гость';
+        const st = document.createElement('span');
+        st.className = 'rv-stars';
+        st.textContent = starsText(r.rating || 0);
+        const dt = document.createElement('span');
+        dt.className = 'rv-date';
+        dt.textContent = r.timestamp || '';
+        head.appendChild(name);
+        head.appendChild(st);
+        head.appendChild(dt);
+        if (r.orderCode) {
+            const oc = document.createElement('span');
+            oc.className = 'rv-date';
+            oc.textContent = '· заказ ' + r.orderCode;
+            head.appendChild(oc);
+        }
+        if (isAdminLoggedIn) {
+            const delBtn = document.createElement('button');
+            delBtn.className = 'btn btn-danger btn-small';
+            delBtn.textContent = '🗑 Удалить';
+            delBtn.style.marginLeft = 'auto';
+            delBtn.onclick = function() { deleteReview(k); };
+            head.appendChild(delBtn);
+        }
+        div.appendChild(head);
+        if (r.text) {
+            const p = document.createElement('p');
+            p.className = 'rv-text';
+            p.textContent = r.text;
+            div.appendChild(p);
+        }
+        if (r.photo) {
+            const img = document.createElement('img');
+            img.className = 'rv-photo';
+            img.src = r.photo;
+            img.alt = 'Фото к отзыву';
+            div.appendChild(img);
+        }
+        container.appendChild(div);
+    });
+}
+
+function openReviewModal(orderKey) {
+    const order = allOrders[orderKey];
+    if (!order) return;
+    reviewOrderKey = orderKey;
+    reviewRating = 0;
+    reviewPhotoData = null;
+    document.getElementById('review-title').textContent = '⭐ Оценить заказ ' + (order.code || '');
+    document.getElementById('review-text').value = '';
+    document.getElementById('review-photo').value = '';
+    const prev = document.getElementById('review-photo-preview');
+    prev.src = '';
+    prev.style.display = 'none';
+    renderReviewStars(0);
+    document.getElementById('review-modal').classList.add('open');
+}
+
+function closeReviewModal() {
+    document.getElementById('review-modal').classList.remove('open');
+    reviewOrderKey = null;
+    reviewRating = 0;
+    reviewPhotoData = null;
+}
+
+function renderReviewStars(selected) {
+    const row = document.getElementById('review-stars');
+    row.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+        const s = document.createElement('button');
+        s.className = 'star-btn' + (i <= selected ? ' active' : '');
+        s.textContent = '★';
+        s.title = i + (i === 1 ? ' звезда' : i < 5 ? ' звезды' : ' звёзд');
+        s.onclick = function() {
+            reviewRating = i;
+            renderReviewStars(i);
+            document.getElementById('review-star-hint').textContent =
+                i === 5 ? 'Превосходно! 💛' :
+                i === 4 ? 'Очень хорошо!' :
+                i === 3 ? 'Нормально' :
+                i === 2 ? 'Так себе' : 'Не понравилось';
+        };
+        row.appendChild(s);
+    }
+    if (selected === 0) {
+        document.getElementById('review-star-hint').textContent = 'Выберите звёзды';
+    }
+}
+
+function previewReviewPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 500, function(dataURL) {
+        reviewPhotoData = dataURL;
+        const prev = document.getElementById('review-photo-preview');
+        prev.src = dataURL;
+        prev.style.display = 'block';
+    });
+}
+
+function submitReview() {
+    if (!reviewOrderKey) return;
+    const order = allOrders[reviewOrderKey];
+    if (!order) { closeReviewModal(); return; }
+    if (!reviewRating) { alert("Поставьте звёзды 🙂"); return; }
+    const text = document.getElementById('review-text').value.trim();
+    const review = {
+        orderCode: order.code || '',
+        customer: order.customer || (currentUser ? currentUser.name : 'Гость'),
+        rating: reviewRating,
+        text: text,
+        photo: reviewPhotoData || '',
+        timestamp: new Date().toLocaleString()
+    };
+    const markRated = function() {
+        if (cloudMode) {
+            firebase.database().ref('orders/' + reviewOrderKey + '/rated').set(true);
+        }
+        closeReviewModal();
+        alert("Спасибо за отзыв! 💛");
+    };
+    if (cloudMode) {
+        firebase.database().ref('reviews').push(review).then(markRated).catch(function(err) {
+            alert("Ошибка отправки: " + err);
+        });
+    } else {
+        markRated();
+    }
+}
+
 // ---------- Фото ----------
 function compressImage(file, maxSize, callback) {
     const reader = new FileReader();
@@ -2086,14 +2565,21 @@ function renderCart() {
 }
 
 function checkout() {
+    if (!currentUser) {
+        alert("Сначала войдите или зарегистрируйтесь 👤");
+        showTab('user');
+        return;
+    }
     if (!isShopOpen()) {
         alert("Столовая сейчас закрыта 🚪\nЗаказы принимаются с 9:00 до 22:00. Загляните позже!");
         return;
     }
     if (cart.length === 0) { alert("Корзина пуста!"); return; }
-    const customerName = document.getElementById('customer-name').value.trim();
-    if (!customerName) { alert("Напишите ваше имя, чтобы мы знали, чей заказ 🙂"); return; }
-    localStorage.setItem('stolovaya_my_name', customerName);
+    if (isBanned(currentUser.key)) {
+        alert("⛔ Ваш аккаунт в чёрном списке. Заказ невозможен.");
+        return;
+    }
+    const customerName = currentUser.name;
     myName = customerName;
     const comment = document.getElementById('customer-comment').value.trim();
     const items = cart.map(function(i) {
@@ -2103,6 +2589,7 @@ function checkout() {
     const order = {
         code: orderCode,
         customer: customerName,
+        username: currentUser.username || '',
         comment: comment,
         items: items,
         mode: orderMode,
@@ -2144,12 +2631,41 @@ function renderOrderCard(order, forAdmin) {
     if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
     div.innerHTML = html;
 
+    if (forAdmin && order.username) {
+        const banBtn = document.createElement('button');
+        banBtn.className = 'btn btn-danger btn-small';
+        banBtn.style.marginTop = '6px';
+        banBtn.textContent = '⛔ В чёрный список';
+        banBtn.onclick = function() {
+            if (confirm("Добавить «" + (order.customer || '') + "» в чёрный список? Тот больше не сможет войти.")) {
+                banUserByUsername(order.username, order.customer);
+            }
+        };
+        div.appendChild(banBtn);
+    }
+
     (order.items || []).forEach(function(i) {
         const line = document.createElement('div');
         line.className = 'item-line';
         line.textContent = '🍲 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
         div.appendChild(line);
     });
+
+    if (!forAdmin && status === 'Завершён' && !order.rated) {
+        const rateBtn = document.createElement('button');
+        rateBtn.className = 'btn btn-outline btn-small';
+        rateBtn.style.marginTop = '10px';
+        rateBtn.textContent = '⭐ Оценить заказ';
+        rateBtn.onclick = function() { openReviewModal(order._key); };
+        div.appendChild(rateBtn);
+    }
+    if (!forAdmin && order.rated) {
+        const rated = document.createElement('div');
+        rated.className = 'rating-count';
+        rated.style.marginTop = '8px';
+        rated.textContent = '✅ Вы уже оценили этот заказ';
+        div.appendChild(rated);
+    }
 
     if (forAdmin) {
         const btns = document.createElement('div');
@@ -2242,9 +2758,12 @@ function sortedOrders() {
 function renderMyOrders() {
     const container = document.getElementById('my-orders-container');
     container.innerHTML = '';
-    const list = sortedOrders();
+    let list = sortedOrders();
+    if (currentUser && !isAdminLoggedIn) {
+        list = list.filter(function(o) { return o.customer === currentUser.name; });
+    }
     if (list.length === 0) {
-        container.innerHTML = '<div class="muted">Заказов пока нет. Загляните в меню 🙂</div>';
+        container.innerHTML = '<div class="muted">' + (currentUser ? 'Ваших заказов пока нет. Загляните в меню 🙂' : 'Войдите, чтобы видеть свои заказы 👤') + '</div>';
         return;
     }
     list.forEach(function(order) {
@@ -2263,6 +2782,7 @@ function renderAdminOrders() {
     list.forEach(function(order) {
         container.appendChild(renderOrderCard(order, true));
     });
+    renderBlacklist();
 }
 
 function markStatus(key, status) {
@@ -2377,6 +2897,7 @@ function loginAdmin() {
         renderThemeGrid();
         renderComboPicker();
         renderAdminComboList();
+        renderBlacklist();
         updateShopStatus();
         if (settings.cover) {
             document.getElementById('cover-preview').src = settings.cover;
@@ -2398,14 +2919,19 @@ function logoutAdmin() {
 
 // ---------- Запуск ----------
 startSnow();
-if (myName) document.getElementById('customer-name').value = myName;
+loadSession();
+if (myName && !currentUser) document.getElementById('customer-name').value = myName;
 checkNotificationPermission();
+updateAuthUI();
 updateShopStatus();
 renderCart();
+renderReviewsSummary();
 loadMenu();
 loadCombos();
+loadReviews();
 startOrdersListener();
 startSettingsListener();
+startUsersListener();
 </script>
 </body>
 </html>
