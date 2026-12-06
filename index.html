@@ -1039,7 +1039,7 @@ let reviewRating = 0;
 let reviewPhotoData = null;
 
 // ---------- Аккаунт ----------
-let currentUser = null; // { username, name }
+let currentUser = null;
 function loadSession() {
     try {
         const raw = localStorage.getItem('stolovaya_user');
@@ -1088,7 +1088,6 @@ function registerUser() {
     if (username.length < 3) { alert("Логин должен быть не короче 3 символов"); return; }
     if (password.length < 3) { alert("Пароль должен быть не короче 3 символов"); return; }
     if (!cloudMode) { alert("Облако не подключено — регистрация недоступна"); return; }
-    const key = firebase.database().ref('users').push().key;
     const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
     firebase.database().ref('users/' + safeKey).once('value').then(function(snap) {
         if (snap.exists()) {
@@ -1284,7 +1283,7 @@ function banUserByUsername(username, displayName) {
     const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
     if (!cloudMode) return;
     firebase.database().ref('users/' + safeKey + '/banned').set(true).then(function() {
-        alert(username + ' добавлен(а) в чёрный список ⛔');
+        alert(displayName + ' добавлен(а) в чёрный список ⛔');
     }).catch(function(err) {
         alert("Ошибка: " + err);
     });
@@ -2585,7 +2584,7 @@ function checkout() {
     const items = cart.map(function(i) {
         return { name: i.name, qty: i.qty, note: i.note || '' };
     });
-    const orderCode = 'F' + (100 + Math.floor(Math.random() * 900));
+    const orderCode = 'F' + (1 + Math.floor(Math.random() * 10));
     const order = {
         code: orderCode,
         customer: customerName,
