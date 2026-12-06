@@ -187,6 +187,39 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .btn-outline.active { background: var(--primary); color: white; }
 .btn-small { padding: 7px 14px; font-size: 12px; border-radius: 999px; }
 
+/* ---------- Отзывы ---------- */
+.rating-summary { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.rating-big {
+    font-size: 44px; font-weight: 900; color: var(--primary-dark); line-height: 1;
+}
+.rating-stars { font-size: 26px; letter-spacing: 2px; color: #FFB300; }
+.rating-count { color: var(--muted); font-size: 14px; font-weight: 600; }
+.review-item {
+    background: #FAF3E8; border-radius: 16px; padding: 14px;
+    margin-bottom: 10px; border: 1px solid rgba(80,35,20,0.08);
+}
+.review-item .rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.review-item .rv-name { font-weight: 800; }
+.review-item .rv-stars { color: #FFB300; font-size: 16px; letter-spacing: 1px; }
+.review-item .rv-date { color: var(--muted); font-size: 12px; }
+.review-item .rv-text { margin: 6px 0 0 0; font-size: 14px; }
+.review-item .rv-photo {
+    max-width: 160px; max-height: 120px; object-fit: cover;
+    border-radius: 12px; margin-top: 8px; display: block;
+}
+.star-row { display: flex; gap: 6px; margin: 6px 0 4px; }
+.star-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 34px; color: #D8CBBB; padding: 2px;
+    transition: transform 0.1s, color 0.1s;
+}
+.star-btn.active { color: #FFB300; }
+.star-btn:hover { transform: scale(1.15); }
+.review-photo-preview {
+    max-width: 130px; max-height: 100px; object-fit: cover;
+    border-radius: 12px; display: none; margin-top: 8px;
+}
+
 /* ---------- Раскладка меню ---------- */
 .menu-layout { display: block; }
 .cat-sidebar { display: none; }
@@ -417,16 +450,18 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .theme-btn.active { border-color: var(--text); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
-.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal {
+.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal, .review-modal, .reviews-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(30,10,0,0.6);
     align-items:center; justify-content:center;
 }
-.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open, .edit-modal.open { display:flex; }
-.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card, .edit-modal .card {
+.drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open, .edit-modal.open, .review-modal.open, .reviews-modal.open { display:flex; }
+.drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card, .edit-modal .card,
+.review-modal .card, .reviews-modal .card {
     max-width:420px; width:92%; margin:0; max-height:90vh; overflow-y:auto;
 }
-.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn, .edit-modal .btn { width:100%; margin-bottom:8px; }
+.drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn, .edit-modal .btn,
+.review-modal .btn, .reviews-modal .btn { width:100%; margin-bottom:8px; }
 .portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
 .portion-btn {
     flex:1; padding:14px 6px; border:2px solid rgba(80,35,20,0.15);
@@ -456,7 +491,7 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
     padding:10px 12px; margin:10px 0;
 }
 .combo-sides .side-title { font-weight:800; font-size:13px; margin-bottom:4px; color: var(--primary-dark); }
-.edit-photo-preview {
+.edit-photo-preview, .review-photo-prev {
     max-width: 150px; max-height: 110px; object-fit: cover;
     border-radius: 12px; display: none; margin-top: 8px;
 }
@@ -535,6 +570,19 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <input type="number" id="custom-qty" value="1" min="1">
             </div>
             <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
+        </div>
+
+        <!-- ОТЗЫВЫ ВНИЗУ -->
+        <div class="card" id="reviews-card">
+            <h2>⭐ Отзывы</h2>
+            <div class="rating-summary">
+                <div class="rating-big" id="rating-big">—</div>
+                <div>
+                    <div class="rating-stars" id="rating-stars"></div>
+                    <div class="rating-count" id="rating-count">Пока нет отзывов</div>
+                </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openReviewsList()">Посмотреть все отзывы 💬</button>
         </div>
     </div>
 
@@ -857,6 +905,45 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         </div>
     </div>
 
+    <!-- ОКНО ОЦЕНКИ ЗАКАЗА -->
+    <div id="review-modal" class="review-modal">
+        <div class="card">
+            <h2 id="review-title">⭐ Оценить заказ</h2>
+            <div class="form-group">
+                <label>Ваша оценка</label>
+                <div class="star-row" id="review-stars"></div>
+                <div class="rating-count" id="review-star-hint">Выберите звёзды</div>
+            </div>
+            <div class="form-group">
+                <label>Комментарий (не обязательно)</label>
+                <textarea id="review-text" rows="3" placeholder="Что понравилось? Что можно улучшить?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Фото (не обязательно)</label>
+                <input type="file" id="review-photo" accept="image/*" onchange="previewReviewPhoto(this)">
+                <img id="review-photo-preview" class="review-photo-prev" alt="">
+            </div>
+            <button class="btn btn-success" onclick="submitReview()">Отправить отзыв ✅</button>
+            <button class="btn btn-outline" onclick="closeReviewModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ВСЕХ ОТЗЫВОВ -->
+    <div id="reviews-modal" class="reviews-modal">
+        <div class="card">
+            <h2>💬 Все отзывы</h2>
+            <div class="rating-summary" style="margin-bottom:14px;">
+                <div class="rating-big" id="reviews-modal-big">—</div>
+                <div>
+                    <div class="rating-stars" id="reviews-modal-stars"></div>
+                    <div class="rating-count" id="reviews-modal-count"></div>
+                </div>
+            </div>
+            <div id="reviews-list"></div>
+            <button class="btn btn-outline" onclick="closeReviewsList()">Закрыть</button>
+        </div>
+    </div>
+
     <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
     <div id="suggest-modal" class="suggest-modal">
         <div class="card">
@@ -919,6 +1006,7 @@ let allMenuItems = [];
 let currentCategory = 'Всё';
 let allOrders = {};
 let allCombos = {};
+let allReviews = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
@@ -928,6 +1016,9 @@ let comboPendingKey = null;
 let editingKey = null;
 let editNewPhoto = null;
 let editRemovePhotoFlag = false;
+let reviewOrderKey = null;
+let reviewRating = 0;
+let reviewPhotoData = null;
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -1605,7 +1696,6 @@ function makeComboBlock(item, checked, comboName, isExtra) {
     row.appendChild(lb);
     block.appendChild(row);
 
-    // Для напитков — кружка, лёд и сахар
     if ((item.category || '') === 'Напитки') {
         const opts = document.createElement('div');
         opts.className = 'combo-drink-opts';
@@ -1655,7 +1745,6 @@ function openComboModal(key) {
 
     const comboKeys = Object.keys(c.items || {});
 
-    // Состав комбо
     const inTitle = document.createElement('div');
     inTitle.className = 'combo-section-title';
     inTitle.textContent = 'Состав комбо (снимите галочку, чтобы убрать)';
@@ -1667,7 +1756,6 @@ function openComboModal(key) {
         body.appendChild(makeComboBlock(it, true, c.name, false));
     });
 
-    // Хлеб и соусы, если в комбо есть первое или второе
     const hasMain = comboKeys.some(function(ik) {
         const it = allMenuItems.find(function(m) { return m._key === ik; });
         return it && MAIN_CATEGORIES.indexOf(it.category || 'Другое') !== -1;
@@ -1716,7 +1804,6 @@ function openComboModal(key) {
         body.appendChild(sidesBox);
     }
 
-    // Добавить к комбо
     const extrasTitle = document.createElement('div');
     extrasTitle.className = 'combo-section-title extras';
     extrasTitle.textContent = 'Добавить к комбо (по желанию)';
@@ -1980,6 +2067,202 @@ function saveEdit() {
     }
 }
 
+// ---------- Отзывы ----------
+function starsText(n) {
+    let s = '';
+    for (let i = 0; i < 5; i++) s += (i < n ? '★' : '☆');
+    return s;
+}
+
+function loadReviews() {
+    if (!cloudMode) return;
+    firebase.database().ref('reviews').on('value', function(snapshot) {
+        allReviews = snapshot.val() || {};
+        renderReviewsSummary();
+        if (document.getElementById('reviews-modal').classList.contains('open')) {
+            renderReviewsList();
+        }
+    });
+}
+
+function averageRating() {
+    const keys = Object.keys(allReviews);
+    if (keys.length === 0) return null;
+    let sum = 0;
+    keys.forEach(function(k) { sum += (allReviews[k].rating || 0); });
+    return sum / keys.length;
+}
+
+function renderReviewsSummary() {
+    const avg = averageRating();
+    const count = Object.keys(allReviews).length;
+    const big = document.getElementById('rating-big');
+    const stars = document.getElementById('rating-stars');
+    const cnt = document.getElementById('rating-count');
+    if (avg === null) {
+        big.textContent = '—';
+        stars.textContent = '';
+        cnt.textContent = 'Пока нет отзывов';
+    } else {
+        big.textContent = avg.toFixed(1);
+        stars.textContent = starsText(Math.round(avg));
+        cnt.textContent = count === 1 ? '1 отзыв' : count + ' отзывов';
+    }
+}
+
+function openReviewsList() {
+    const avg = averageRating();
+    const count = Object.keys(allReviews).length;
+    document.getElementById('reviews-modal-big').textContent = avg === null ? '—' : avg.toFixed(1);
+    document.getElementById('reviews-modal-stars').textContent = avg === null ? '' : starsText(Math.round(avg));
+    document.getElementById('reviews-modal-count').textContent = avg === null
+        ? 'Будьте первым — оцените завершённый заказ!'
+        : (count === 1 ? '1 отзыв' : count + ' отзывов');
+    renderReviewsList();
+    document.getElementById('reviews-modal').classList.add('open');
+}
+
+function closeReviewsList() {
+    document.getElementById('reviews-modal').classList.remove('open');
+}
+
+function renderReviewsList() {
+    const container = document.getElementById('reviews-list');
+    container.innerHTML = '';
+    const keys = Object.keys(allReviews);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted">Пока нет отзывов. Завершите заказ и оцените его 🙂</div>';
+        return;
+    }
+    keys.reverse().forEach(function(k) {
+        const r = allReviews[k];
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        const head = document.createElement('div');
+        head.className = 'rv-head';
+        const name = document.createElement('span');
+        name.className = 'rv-name';
+        name.textContent = r.customer || 'Гость';
+        const st = document.createElement('span');
+        st.className = 'rv-stars';
+        st.textContent = starsText(r.rating || 0);
+        const dt = document.createElement('span');
+        dt.className = 'rv-date';
+        dt.textContent = r.timestamp || '';
+        head.appendChild(name);
+        head.appendChild(st);
+        head.appendChild(dt);
+        if (r.orderCode) {
+            const oc = document.createElement('span');
+            oc.className = 'rv-date';
+            oc.textContent = '· заказ ' + r.orderCode;
+            head.appendChild(oc);
+        }
+        div.appendChild(head);
+        if (r.text) {
+            const p = document.createElement('p');
+            p.className = 'rv-text';
+            p.textContent = r.text;
+            div.appendChild(p);
+        }
+        if (r.photo) {
+            const img = document.createElement('img');
+            img.className = 'rv-photo';
+            img.src = r.photo;
+            img.alt = 'Фото к отзыву';
+            div.appendChild(img);
+        }
+        container.appendChild(div);
+    });
+}
+
+function openReviewModal(orderKey) {
+    const order = allOrders[orderKey];
+    if (!order) return;
+    reviewOrderKey = orderKey;
+    reviewRating = 0;
+    reviewPhotoData = null;
+    document.getElementById('review-title').textContent = '⭐ Оценить заказ ' + (order.code || '');
+    document.getElementById('review-text').value = '';
+    document.getElementById('review-photo').value = '';
+    const prev = document.getElementById('review-photo-preview');
+    prev.src = '';
+    prev.style.display = 'none';
+    renderReviewStars(0);
+    document.getElementById('review-modal').classList.add('open');
+}
+
+function closeReviewModal() {
+    document.getElementById('review-modal').classList.remove('open');
+    reviewOrderKey = null;
+    reviewRating = 0;
+    reviewPhotoData = null;
+}
+
+function renderReviewStars(selected) {
+    const row = document.getElementById('review-stars');
+    row.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+        const s = document.createElement('button');
+        s.className = 'star-btn' + (i <= selected ? ' active' : '');
+        s.textContent = '★';
+        s.title = i + (i === 1 ? ' звезда' : i < 5 ? ' звезды' : ' звёзд');
+        s.onclick = function() {
+            reviewRating = i;
+            renderReviewStars(i);
+            document.getElementById('review-star-hint').textContent =
+                i === 5 ? 'Превосходно! 💛' :
+                i === 4 ? 'Очень хорошо!' :
+                i === 3 ? 'Нормально' :
+                i === 2 ? 'Так себе' : 'Не понравилось';
+        };
+        row.appendChild(s);
+    }
+    if (selected === 0) {
+        document.getElementById('review-star-hint').textContent = 'Выберите звёзды';
+    }
+}
+
+function previewReviewPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 500, function(dataURL) {
+        reviewPhotoData = dataURL;
+        const prev = document.getElementById('review-photo-preview');
+        prev.src = dataURL;
+        prev.style.display = 'block';
+    });
+}
+
+function submitReview() {
+    if (!reviewOrderKey) return;
+    const order = allOrders[reviewOrderKey];
+    if (!order) { closeReviewModal(); return; }
+    if (!reviewRating) { alert("Поставьте звёзды 🙂"); return; }
+    const text = document.getElementById('review-text').value.trim();
+    const review = {
+        orderCode: order.code || '',
+        customer: order.customer || myName || 'Гость',
+        rating: reviewRating,
+        text: text,
+        photo: reviewPhotoData || '',
+        timestamp: new Date().toLocaleString()
+    };
+    const markRated = function() {
+        if (cloudMode) {
+            firebase.database().ref('orders/' + reviewOrderKey + '/rated').set(true);
+        }
+        closeReviewModal();
+        alert("Спасибо за отзыв! 💛");
+    };
+    if (cloudMode) {
+        firebase.database().ref('reviews').push(review).then(markRated).catch(function(err) {
+            alert("Ошибка отправки: " + err);
+        });
+    } else {
+        markRated();
+    }
+}
+
 // ---------- Фото ----------
 function compressImage(file, maxSize, callback) {
     const reader = new FileReader();
@@ -2150,6 +2433,22 @@ function renderOrderCard(order, forAdmin) {
         line.textContent = '🍲 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
         div.appendChild(line);
     });
+
+    if (!forAdmin && status === 'Завершён' && !order.rated) {
+        const rateBtn = document.createElement('button');
+        rateBtn.className = 'btn btn-outline btn-small';
+        rateBtn.style.marginTop = '10px';
+        rateBtn.textContent = '⭐ Оценить заказ';
+        rateBtn.onclick = function() { openReviewModal(order._key); };
+        div.appendChild(rateBtn);
+    }
+    if (!forAdmin && order.rated) {
+        const rated = document.createElement('div');
+        rated.className = 'rating-count';
+        rated.style.marginTop = '8px';
+        rated.textContent = '✅ Вы уже оценили этот заказ';
+        div.appendChild(rated);
+    }
 
     if (forAdmin) {
         const btns = document.createElement('div');
@@ -2402,8 +2701,10 @@ if (myName) document.getElementById('customer-name').value = myName;
 checkNotificationPermission();
 updateShopStatus();
 renderCart();
+renderReviewsSummary();
 loadMenu();
 loadCombos();
+loadReviews();
 startOrdersListener();
 startSettingsListener();
 </script>
