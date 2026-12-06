@@ -156,7 +156,6 @@ nav button {
     font-family: inherit;
 }
 nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(214,35,0,0.35); }
-nav button.nav-user { flex: 0 0 auto; padding: 14px 20px; }
 
 .card {
     background: var(--card); padding: 22px; border-radius: 20px;
@@ -390,12 +389,6 @@ nav button.nav-user { flex: 0 0 auto; padding: 14px 20px; }
 .shop-status-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .shop-status-btns .btn { flex: 1; min-width: 130px; font-size: 13px; padding: 10px 8px; }
 
-.blacklist-box {
-    background: #FDECEA; border: 2px solid var(--danger);
-    border-radius: 16px; padding: 14px; margin-bottom: 14px;
-}
-.blacklist-box .bl-title { font-weight: 800; color: #B01E00; margin-bottom: 8px; }
-
 .combo-check-list { max-height: 260px; overflow-y: auto; border: 1px solid rgba(80,35,20,0.12); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
 .admin-item { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid rgba(80,35,20,0.12); border-radius:14px; margin-bottom:8px; flex-wrap:wrap; }
 .admin-item img { width:48px; height:48px; border-radius:12px; object-fit:cover; }
@@ -452,8 +445,6 @@ nav button.nav-user { flex: 0 0 auto; padding: 14px 20px; }
     padding:10px 12px; margin:10px 0;
 }
 .combo-sides .side-title { font-weight:800; font-size:13px; margin-bottom:4px; color: var(--primary-dark); }
-.auth-tabs { display:flex; gap:8px; margin-bottom:14px; }
-.auth-tabs button { flex:1; }
 .muted { color: var(--muted); text-align:center; padding:15px 0; }
 footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 600; }
 </style>
@@ -494,7 +485,6 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <button id="tab-menu" class="active" onclick="showTab('menu')">🍽 Меню</button>
         <button id="tab-orders" onclick="showTab('orders')">📋 Мои заказы</button>
         <button id="tab-admin" onclick="showTab('admin')">🔐 Админ</button>
-        <button id="tab-user" class="nav-user" onclick="showTab('user')">👤 Войти</button>
     </nav>
 
     <!-- МЕНЮ -->
@@ -557,8 +547,8 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                 <span id="cart-total">0</span>
             </div>
             <div class="form-group" style="margin-top:12px;">
-                <label>Заказ от имени</label>
-                <input type="text" id="customer-name" placeholder="Имя подставится автоматически" value="" readonly style="opacity:0.7;">
+                <label>Ваше имя</label>
+                <input type="text" id="customer-name" placeholder="Кто заказывает?" value="">
             </div>
             <div class="form-group">
                 <label>Комментарий (когда подать, пожелания)</label>
@@ -580,55 +570,6 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
         <div class="card">
             <h2>📋 Мои заказы</h2>
             <div id="my-orders-container"><div class="muted">Загрузка заказов...</div></div>
-        </div>
-    </div>
-
-    <!-- ВХОД / РЕГИСТРАЦИЯ -->
-    <div id="page-user" class="page">
-        <div id="auth-logged-out" class="card">
-            <div class="auth-tabs">
-                <button id="auth-tab-login" class="btn btn-outline active" onclick="switchAuthTab('login')">Вход</button>
-                <button id="auth-tab-register" class="btn btn-outline" onclick="switchAuthTab('register')">Регистрация</button>
-            </div>
-
-            <div id="auth-login">
-                <h2>👋 Вход</h2>
-                <p>Войдите, чтобы заказывать блюда. Регистрация — один раз.</p>
-                <div class="form-group">
-                    <label>Логин</label>
-                    <input type="text" id="login-username" placeholder="Придуманный логин">
-                </div>
-                <div class="form-group">
-                    <label>Пароль</label>
-                    <input type="password" id="login-password" placeholder="Ваш пароль">
-                </div>
-                <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Войти ✅</button>
-            </div>
-
-            <div id="auth-register" style="display:none;">
-                <h2>📝 Регистрация</h2>
-                <p>Зарегистрируйтесь один раз — вход сохранится на этом устройстве.</p>
-                <div class="form-group">
-                    <label>Имя (как к вам обращаться)</label>
-                    <input type="text" id="register-name" placeholder="Например: Мама или Саша">
-                </div>
-                <div class="form-group">
-                    <label>Логин</label>
-                    <input type="text" id="register-username" placeholder="Придумайте логин">
-                </div>
-                <div class="form-group">
-                    <label>Пароль</label>
-                    <input type="password" id="register-password" placeholder="Придумайте пароль">
-                </div>
-                <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Зарегистрироваться 📝</button>
-            </div>
-        </div>
-
-        <div id="auth-logged-in" class="card" style="display:none;">
-            <h2>👤 Ваш профиль</h2>
-            <p id="profile-info"></p>
-            <p class="muted" style="padding:5px 0;">Вы вошли — заказывайте прямо из меню!</p>
-            <button class="btn btn-outline" style="width:100%;" onclick="logoutUser()">Выйти из аккаунта</button>
         </div>
     </div>
 
@@ -668,14 +609,6 @@ footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 6
                     <h3>📦 Заказы</h3>
                     <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
                     <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
-
-                    <hr style="border:none;border-top:1px solid rgba(80,35,20,0.15);margin:18px 0;">
-
-                    <div class="blacklist-box">
-                        <div class="bl-title">⛔ Чёрный список</div>
-                        <p class="muted" style="padding:0 0 8px 0;">Забаненный человек не сможет войти и заказать. Добавить — кнопкой «В ЧС» у заказа.</p>
-                        <div id="blacklist-list"><div class="muted" style="padding:5px 0;">Пусто — все гости хорошие 🙂</div></div>
-                    </div>
                 </div>
 
                 <!-- МЕНЮ -->
@@ -1024,7 +957,6 @@ let currentCategory = 'Всё';
 let allOrders = {};
 let allCombos = {};
 let allReviews = {};
-let allUsers = {};
 let settings = {};
 let pendingPhoto = null;
 let drinkPendingName = null;
@@ -1037,111 +969,6 @@ let editRemovePhotoFlag = false;
 let reviewOrderKey = null;
 let reviewRating = 0;
 let reviewPhotoData = null;
-
-// ---------- Аккаунт ----------
-let currentUser = null;
-function loadSession() {
-    try {
-        const raw = localStorage.getItem('stolovaya_user');
-        if (raw) currentUser = JSON.parse(raw);
-    } catch (e) { currentUser = null; }
-}
-function saveSession() {
-    if (currentUser) localStorage.setItem('stolovaya_user', JSON.stringify(currentUser));
-    else localStorage.removeItem('stolovaya_user');
-}
-function isBanned(username) {
-    const u = allUsers[username];
-    return !!(u && u.banned);
-}
-function updateAuthUI() {
-    const tab = document.getElementById('tab-user');
-    const loggedOut = document.getElementById('auth-logged-out');
-    const loggedIn = document.getElementById('auth-logged-in');
-    const nameInput = document.getElementById('customer-name');
-    if (currentUser) {
-        tab.textContent = '👤 ' + currentUser.name;
-        loggedOut.style.display = 'none';
-        loggedIn.style.display = 'block';
-        document.getElementById('profile-info').innerHTML = 'Вы вошли как <strong></strong> (логин: <span></span>)';
-        document.getElementById('profile-info').querySelector('strong').textContent = currentUser.name;
-        document.getElementById('profile-info').querySelector('span').textContent = currentUser.username;
-        nameInput.value = currentUser.name;
-    } else {
-        tab.textContent = '👤 Войти';
-        loggedOut.style.display = 'block';
-        loggedIn.style.display = 'none';
-        nameInput.value = '';
-    }
-}
-function switchAuthTab(which) {
-    document.getElementById('auth-login').style.display = which === 'login' ? 'block' : 'none';
-    document.getElementById('auth-register').style.display = which === 'register' ? 'block' : 'none';
-    document.getElementById('auth-tab-login').classList.toggle('active', which === 'login');
-    document.getElementById('auth-tab-register').classList.toggle('active', which === 'register');
-}
-function registerUser() {
-    const name = document.getElementById('register-name').value.trim();
-    const username = document.getElementById('register-username').value.trim();
-    const password = document.getElementById('register-password').value;
-    if (!name || !username || !password) { alert("Заполните все поля 🙂"); return; }
-    if (username.length < 3) { alert("Логин должен быть не короче 3 символов"); return; }
-    if (password.length < 3) { alert("Пароль должен быть не короче 3 символов"); return; }
-    if (!cloudMode) { alert("Облако не подключено — регистрация недоступна"); return; }
-    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
-    firebase.database().ref('users/' + safeKey).once('value').then(function(snap) {
-        if (snap.exists()) {
-            alert("Такой логин уже занят — придумайте другой 🙂");
-            return;
-        }
-        return firebase.database().ref('users/' + safeKey).set({
-            username: username,
-            name: name,
-            password: password,
-            banned: null,
-            createdAt: new Date().toLocaleString()
-        }).then(function() {
-            currentUser = { username: username, name: name, key: safeKey };
-            saveSession();
-            updateAuthUI();
-            showTab('menu');
-            alert("Регистрация готова! Добро пожаловать, " + name + " 💛");
-        });
-    }).catch(function(err) {
-        alert("Ошибка регистрации: " + err);
-    });
-}
-function loginUser() {
-    const username = document.getElementById('login-username').value.trim();
-    const password = document.getElementById('login-password').value;
-    if (!username || !password) { alert("Заполните логин и пароль 🙂"); return; }
-    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
-    const u = allUsers[safeKey];
-    if (!u) { alert("Такого логина нет. Зарегистрируйтесь 🙂"); return; }
-    if (u.banned) { alert("⛔ Этот аккаунт в чёрном списке. Вход невозможен."); return; }
-    if (u.password !== password) { alert("Неверный пароль 🙈"); return; }
-    currentUser = { username: u.username || username, name: u.name || username, key: safeKey };
-    saveSession();
-    updateAuthUI();
-    showTab('menu');
-}
-function logoutUser() {
-    currentUser = null;
-    saveSession();
-    updateAuthUI();
-    renderCart();
-    showTab('menu');
-}
-function checkSessionBan() {
-    if (currentUser && isBanned(currentUser.key)) {
-        alert("⛔ Ваш аккаунт в чёрном списке. Вход прекращён.");
-        currentUser = null;
-        saveSession();
-        updateAuthUI();
-        cart = [];
-        renderCart();
-    }
-}
 
 // ---------- Уведомления ----------
 let knownOrders = {};
@@ -1278,54 +1105,6 @@ function toggleStock(key, soldOut) {
     firebase.database().ref('menu/' + key + '/soldOut').set(soldOut ? true : null);
 }
 
-// ---------- Чёрный список ----------
-function banUserByUsername(username, displayName) {
-    const safeKey = 'u_' + username.toLowerCase().replace(/[^a-z0-9а-яё_]/gi, '_');
-    if (!cloudMode) return;
-    firebase.database().ref('users/' + safeKey + '/banned').set(true).then(function() {
-        alert(displayName + ' добавлен(а) в чёрный список ⛔');
-    }).catch(function(err) {
-        alert("Ошибка: " + err);
-    });
-}
-function unbanUser(safeKey, username) {
-    if (!cloudMode) return;
-    firebase.database().ref('users/' + safeKey + '/banned').remove();
-}
-function renderBlacklist() {
-    const container = document.getElementById('blacklist-list');
-    if (!container) return;
-    container.innerHTML = '';
-    const bannedKeys = Object.keys(allUsers).filter(function(k) { return allUsers[k].banned; });
-    if (bannedKeys.length === 0) {
-        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пусто — все гости хорошие 🙂</div>';
-        return;
-    }
-    bannedKeys.forEach(function(k) {
-        const u = allUsers[k];
-        const div = document.createElement('div');
-        div.className = 'admin-item';
-        const e = document.createElement('span');
-        e.className = 'a-emoji';
-        e.textContent = '⛔';
-        const grow = document.createElement('div');
-        grow.className = 'grow';
-        grow.innerHTML = '<strong></strong><br><span></span>';
-        grow.querySelector('strong').textContent = u.name || u.username;
-        grow.querySelector('span').textContent = 'логин: ' + (u.username || '');
-        const del = document.createElement('button');
-        del.className = 'btn btn-success btn-small';
-        del.textContent = '✅ Убрать из ЧС';
-        del.onclick = function() {
-            if (confirm("Вернуть доступ для «" + (u.name || u.username) + "»?")) unbanUser(k);
-        };
-        div.appendChild(e);
-        div.appendChild(grow);
-        div.appendChild(del);
-        container.appendChild(div);
-    });
-}
-
 // ---------- Снегопад ----------
 function startSnow() {
     const container = document.getElementById('snowfall');
@@ -1359,19 +1138,9 @@ if (configReady) {
     } catch (e) { console.error("Ошибка Firebase:", e); }
 }
 
-// ---------- Пользователи ----------
-function startUsersListener() {
-    if (!cloudMode) return;
-    firebase.database().ref('users').on('value', function(snap) {
-        allUsers = snap.val() || {};
-        checkSessionBan();
-        if (isAdminLoggedIn) renderBlacklist();
-    });
-}
-
 // ---------- Вкладки ----------
 function showTab(name) {
-    ['menu', 'cart', 'orders', 'user', 'admin'].forEach(function(t) {
+    ['menu', 'cart', 'orders', 'admin'].forEach(function(t) {
         document.getElementById('page-' + t).classList.toggle('active', t === name);
         const tabBtn = document.getElementById('tab-' + t);
         if (tabBtn) tabBtn.classList.toggle('active', t === name);
@@ -2436,7 +2205,7 @@ function submitReview() {
     const text = document.getElementById('review-text').value.trim();
     const review = {
         orderCode: order.code || '',
-        customer: order.customer || (currentUser ? currentUser.name : 'Гость'),
+        customer: order.customer || myName || 'Гость',
         rating: reviewRating,
         text: text,
         photo: reviewPhotoData || '',
@@ -2564,21 +2333,14 @@ function renderCart() {
 }
 
 function checkout() {
-    if (!currentUser) {
-        alert("Сначала войдите или зарегистрируйтесь 👤");
-        showTab('user');
-        return;
-    }
     if (!isShopOpen()) {
         alert("Столовая сейчас закрыта 🚪\nЗаказы принимаются с 9:00 до 22:00. Загляните позже!");
         return;
     }
     if (cart.length === 0) { alert("Корзина пуста!"); return; }
-    if (isBanned(currentUser.key)) {
-        alert("⛔ Ваш аккаунт в чёрном списке. Заказ невозможен.");
-        return;
-    }
-    const customerName = currentUser.name;
+    const customerName = document.getElementById('customer-name').value.trim();
+    if (!customerName) { alert("Напишите ваше имя, чтобы мы знали, чей заказ 🙂"); return; }
+    localStorage.setItem('stolovaya_my_name', customerName);
     myName = customerName;
     const comment = document.getElementById('customer-comment').value.trim();
     const items = cart.map(function(i) {
@@ -2588,7 +2350,6 @@ function checkout() {
     const order = {
         code: orderCode,
         customer: customerName,
-        username: currentUser.username || '',
         comment: comment,
         items: items,
         mode: orderMode,
@@ -2629,19 +2390,6 @@ function renderOrderCard(order, forAdmin) {
     if (order.readyTime) html += '<br><strong>⏰ Будет готов: </strong><span class="ready-time">' + order.readyTime + '</span>';
     if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
     div.innerHTML = html;
-
-    if (forAdmin && order.username) {
-        const banBtn = document.createElement('button');
-        banBtn.className = 'btn btn-danger btn-small';
-        banBtn.style.marginTop = '6px';
-        banBtn.textContent = '⛔ В чёрный список';
-        banBtn.onclick = function() {
-            if (confirm("Добавить «" + (order.customer || '') + "» в чёрный список? Тот больше не сможет войти.")) {
-                banUserByUsername(order.username, order.customer);
-            }
-        };
-        div.appendChild(banBtn);
-    }
 
     (order.items || []).forEach(function(i) {
         const line = document.createElement('div');
@@ -2757,12 +2505,9 @@ function sortedOrders() {
 function renderMyOrders() {
     const container = document.getElementById('my-orders-container');
     container.innerHTML = '';
-    let list = sortedOrders();
-    if (currentUser && !isAdminLoggedIn) {
-        list = list.filter(function(o) { return o.customer === currentUser.name; });
-    }
+    const list = sortedOrders();
     if (list.length === 0) {
-        container.innerHTML = '<div class="muted">' + (currentUser ? 'Ваших заказов пока нет. Загляните в меню 🙂' : 'Войдите, чтобы видеть свои заказы 👤') + '</div>';
+        container.innerHTML = '<div class="muted">Заказов пока нет. Загляните в меню 🙂</div>';
         return;
     }
     list.forEach(function(order) {
@@ -2781,7 +2526,6 @@ function renderAdminOrders() {
     list.forEach(function(order) {
         container.appendChild(renderOrderCard(order, true));
     });
-    renderBlacklist();
 }
 
 function markStatus(key, status) {
@@ -2896,7 +2640,6 @@ function loginAdmin() {
         renderThemeGrid();
         renderComboPicker();
         renderAdminComboList();
-        renderBlacklist();
         updateShopStatus();
         if (settings.cover) {
             document.getElementById('cover-preview').src = settings.cover;
@@ -2918,10 +2661,8 @@ function logoutAdmin() {
 
 // ---------- Запуск ----------
 startSnow();
-loadSession();
-if (myName && !currentUser) document.getElementById('customer-name').value = myName;
+if (myName) document.getElementById('customer-name').value = myName;
 checkNotificationPermission();
-updateAuthUI();
 updateShopStatus();
 renderCart();
 renderReviewsSummary();
@@ -2930,7 +2671,6 @@ loadCombos();
 loadReviews();
 startOrdersListener();
 startSettingsListener();
-startUsersListener();
 </script>
 </body>
 </html>
