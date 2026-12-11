@@ -3257,10 +3257,10 @@ startSettingsListener();
     themeTick();
     patchPush();
     decorateCards();
+    buildRecs();
   }
   tick();
   setInterval(tick, 1000);
-  setInterval(buildRecs, 10 * 60 * 1000);
 })();
 </script>
 
@@ -3409,7 +3409,7 @@ startSettingsListener();
   /* ---- пул блюд и «не повторять недавние» ---- */
   function poolFor(cat) {
     var seen = {}, pool = [];
-    (window.allMenuItems || []).forEach(function (it) {
+    (allMenuItems || []).forEach(function (it) {
       if (it.soldOut) return;
       if (cat && cat !== 'Все блюда' && (it.category || 'Другое') !== cat) return;
       if (seen[it.name]) return;
@@ -3486,7 +3486,7 @@ startSettingsListener();
     var sel = document.getElementById('sp-cat');
     if (!sel) return;
     var cats = {};
-    (window.allMenuItems || []).forEach(function (it) { if (!it.soldOut) cats[it.category || 'Другое'] = 1; });
+    (allMenuItems || []).forEach(function (it) { if (!it.soldOut) cats[it.category || 'Другое'] = 1; });
     var prev = sel.value;
     sel.innerHTML = '';
     var all = document.createElement('option');
