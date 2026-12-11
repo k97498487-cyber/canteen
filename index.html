@@ -2388,7 +2388,7 @@ function checkout() {
     myName = customerName;
     let comment = document.getElementById('customer-comment').value.trim();
 
-    // ДОБАВЛЕНО: доставка — проверка адреса и пометка в заказе
+    // Доставка: проверка адреса и пометка в заказе
     if (orderMode === 'Доставка') {
         const addrEl = document.getElementById('delivery-address');
         const deliveryAddress = addrEl ? addrEl.value.trim() : '';
@@ -2730,7 +2730,6 @@ loadReviews();
 startOrdersListener();
 startSettingsListener();
 </script>
-
 <script>
 /* ============ ДОПОЛНЕНИЕ: звуки, вибрация, анимации, избранное, рекомендации ============ */
 (function () {
@@ -2837,8 +2836,10 @@ startSettingsListener();
       background: var(--card); border-radius: 18px; padding: 12px;
       box-shadow: 0 3px 10px rgba(80,35,20,.1); min-width: 168px; max-width: 210px;
       display: flex; flex-direction: column; position: relative; flex-shrink: 0;
-      animation: sdCardIn .35s ease both;
   }
+  /* фикс мерцания: карточки и картинки рекомендаций не анимируются при перерисовке */
+  .rec-card { animation: none !important; }
+  .rec-card .menu-photo { opacity: 1 !important; animation: none !important; }
   .rec-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
   .rec-card .menu-photo { width: 100%; height: 90px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
   .rec-card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); min-height: 34px; }
@@ -3019,11 +3020,15 @@ startSettingsListener();
       return sb - sa;
     });
     var picks = pool.slice(0, Math.min(4, pool.length));
+
+    /* перерисовываем только если подборка реально изменилась — так картинки не мигают */
+    var sig = picks.map(function (p) { return p.name; }).join('|');
+    if (row.dataset.sig === sig) return;
+    row.dataset.sig = sig;
     row.innerHTML = '';
-    picks.forEach(function (it, idx) {
+    picks.forEach(function (it) {
       var div = document.createElement('div');
       div.className = 'rec-card';
-      div.style.animationDelay = (idx * 0.07) + 's';
       if (it.photo) {
         var img = document.createElement('img'); img.className = 'menu-photo'; img.src = it.photo; img.alt = it.name;
         div.appendChild(img);
@@ -3157,7 +3162,7 @@ startSettingsListener();
     }
   }
 
-  function applyTheme(t) {
+  function applyUserTheme(t) {
     if (t) {
       document.documentElement.classList.add('theme-anim');
       setTimeout(function () { document.documentElement.classList.remove('theme-anim'); }, 450);
@@ -3178,7 +3183,7 @@ startSettingsListener();
     site.className = 'utheme-btn';
     site.setAttribute('data-ut', 'site');
     site.textContent = '🎨 Как на сайте';
-    site.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(null); });
+    site.addEventListener('click', function (e) { e.stopPropagation(); applyUserTheme(null); });
     row.appendChild(site);
     var THEMES2 = [
       { id: 'light',  name: 'Светлая',     c: ['#D62300', '#FFFFFF'] },
@@ -3195,7 +3200,7 @@ startSettingsListener();
       sw.style.background = 'linear-gradient(135deg,' + t.c[0] + ' 0%,' + t.c[1] + ' 100%)';
       b.appendChild(sw);
       b.appendChild(document.createTextNode(t.name));
-      b.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(t.id); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); applyUserTheme(t.id); });
       row.appendChild(b);
     });
     return row;
@@ -3252,11 +3257,626 @@ startSettingsListener();
     themeTick();
     patchPush();
     decorateCards();
-    buildRecs();
   }
   tick();
   setInterval(tick, 1000);
-  setInterval(buildRecs, 60000);
+  setInterval(buildRecs, 10 * 60 * 1000);
+})();
+</script>
+
+<script>
+/* ============ СЮРПРИЗ ДНЯ: рулетка, коробка, колесо удачи ============ */
+(function () {
+
+  /* ---- CSS сюрприза ---- */
+  var CSS = `
+  .surprise-card { text-align: center; }
+  .surprise-card .sp-emo { font-size: 44px; }
+  .surprise-card h2 { margin: 6px 0 4px; }
+  .surprise-card p { margin: 0 0 14px; color: var(--muted); font-weight: 600; }
+
+  .sp-overlay {
+    display: none; position: fixed; inset: 0; z-index: 700;
+    background: rgba(20,8,0,.72);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .sp-overlay.open { display: flex; }
+  .sp-modal {
+    background: var(--card); color: var(--text);
+    border-radius: 22px; padding: 20px; width: 100%; max-width: 420px;
+    max-height: 92vh; overflow-y: auto; text-align: center;
+    animation: spPop .25s ease;
+  }
+  @keyframes spPop { from { opacity:0; transform: scale(.9) translateY(10px);} to { opacity:1; transform:none;} }
+  .sp-modal h2 { margin: 0 0 6px; }
+  .sp-sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; font-weight: 600; }
+  .sp-cat-row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+  .sp-cat-row select { font-family: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(128,128,128,.35); background: var(--card); color: var(--text); }
+  .sp-norepeat { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13px; margin-bottom: 14px; }
+  .sp-methods { display: flex; flex-direction: column; gap: 10px; }
+  .sp-methods .btn { width: 100%; font-size: 16px; }
+  .sp-back { margin-top: 12px; }
+
+  .sp-roulette {
+    min-height: 240px; display: flex; align-items: center; justify-content: center;
+    border-radius: 18px; background: rgba(128,128,128,.08); margin: 10px 0; padding: 14px;
+  }
+  .sp-rl-card { text-align: center; max-width: 240px; }
+  .sp-rl-card img { width: 130px; height: 130px; object-fit: cover; border-radius: 16px; margin-bottom: 8px; }
+  .sp-rl-card .sp-rl-emo { font-size: 74px; line-height: 130px; }
+  .sp-rl-card .sp-rl-name { font-weight: 900; font-size: 17px; }
+  .sp-rl-card.sp-win img, .sp-rl-card.sp-win .sp-rl-emo { animation: spWin .5s ease; }
+  @keyframes spWin { 0% { transform: scale(.7);} 55% { transform: scale(1.18);} 100% { transform: scale(1);} }
+  .sp-rl-card.sp-win .sp-rl-name { color: var(--primary); }
+
+  .sp-box-wrap { min-height: 240px; display: flex; align-items: center; justify-content: center; position: relative; margin: 10px 0; }
+  .sp-box { font-size: 110px; cursor: pointer; user-select: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); transition: transform .3s; }
+  .sp-box:hover { transform: scale(1.05); }
+  .sp-box.shake { animation: spShake .9s ease; }
+  @keyframes spShake {
+    0%,100% { transform: rotate(0); } 10% { transform: rotate(-9deg) scale(1.03); }
+    25% { transform: rotate(8deg); } 40% { transform: rotate(-8deg) scale(1.06); }
+    55% { transform: rotate(7deg); } 70% { transform: rotate(-5deg) scale(1.1); }
+    85% { transform: rotate(3deg); }
+  }
+  .sp-box.opened { animation: spOpen .6s ease forwards; }
+  @keyframes spOpen { 0% { transform: scale(1);} 40% { transform: scale(1.25) rotate(-6deg);} 100% { transform: scale(1.6) translateY(18px); opacity: 0; } }
+  .sp-gift-dish { display: none; text-align: center; animation: spWin .5s ease; }
+  .sp-gift-dish.show { display: block; }
+  .sp-gift-dish img { width: 150px; height: 150px; object-fit: cover; border-radius: 18px; box-shadow: 0 0 34px rgba(255,183,77,.75); }
+  .sp-gift-dish .sp-g-emo { font-size: 84px; filter: drop-shadow(0 0 22px rgba(255,183,77,.85)); }
+  .sp-gift-dish .sp-g-name { font-weight: 900; font-size: 17px; margin-top: 8px; }
+  .sp-particle {
+    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    pointer-events: none; animation: spFly .9s ease-out forwards;
+  }
+  @keyframes spFly {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to { transform: translate(var(--px), var(--py)) scale(.2); opacity: 0; }
+  }
+
+  .sp-wheel-wrap { position: relative; width: 290px; max-width: 84vw; margin: 10px auto; }
+  .sp-wheel-wrap canvas { width: 100%; height: auto; display: block; transition: transform 4.2s cubic-bezier(.12,.72,.16,1); }
+  .sp-wheel-pointer {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; z-index: 2;
+    border-left: 13px solid transparent; border-right: 13px solid transparent;
+    border-top: 24px solid var(--primary);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
+  }
+
+  .sp-result-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; margin: 6px 0; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .sp-result-emo { font-size: 96px; margin: 10px 0; }
+  .sp-result-name { font-size: 22px; font-weight: 900; margin: 4px 0; animation: spWin .5s ease; }
+  .sp-result-desc { color: var(--muted); font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  .sp-res-btns { display: flex; flex-direction: column; gap: 8px; }
+  .sp-res-btns .btn { width: 100%; }
+  .sp-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-box.shake, .sp-box.opened, .sp-rl-card.sp-win img,
+    .sp-rl-card.sp-win .sp-rl-emo, .sp-result-name, .sp-gift-dish { animation: none !important; }
+    .sp-wheel-wrap canvas { transition: none !important; }
+  }
+  `;
+
+  var styleEl = document.createElement('style');
+  styleEl.textContent = CSS;
+  document.head.appendChild(styleEl);
+
+  /* ---- звуки и вибрация (свои, чтобы не зависеть от внутренностей другого скрипта) ---- */
+  var actx = null;
+  function ac() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  document.addEventListener('click', function () { ac(); }, { once: true });
+
+  function tone(f, start, dur, vol) {
+    var ctx = ac(); if (!ctx) return;
+    var t = ctx.currentTime + start;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(vol, 0.001), t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function snd(kind) {
+    try {
+      if (kind === 'tick') tone(700, 0, 0.04, 0.06);
+      if (kind === 'start') { tone(440, 0, 0.1, 0.1); tone(660, 0.1, 0.14, 0.1); }
+      if (kind === 'open') { tone(330, 0, 0.14, 0.12); tone(494, 0.12, 0.18, 0.12); }
+      if (kind === 'win') { tone(523, 0, 0.12, 0.13); tone(659, 0.1, 0.12, 0.13); tone(784, 0.2, 0.16, 0.13); tone(1047, 0.32, 0.26, 0.12); }
+    } catch (e) {}
+  }
+  function vib(p) {
+    try { if ('vibrate' in navigator) navigator.vibrate(p); } catch (e) {}
+  }
+
+  /* ---- избранное (тот же ключ, что в основном доп-скрипте) ---- */
+  function favKey() { return 'sd_fav_' + (localStorage.getItem('stolovaya_my_name') || 'guest'); }
+  function getFavs() { try { return JSON.parse(localStorage.getItem(favKey()) || '[]') || []; } catch (e) { return []; } }
+  function toggleFavName(n) {
+    var a = getFavs(), i = a.indexOf(n);
+    if (i === -1) a.push(n); else a.splice(i, 1);
+    try { localStorage.setItem(favKey(), JSON.stringify(a)); } catch (e) {}
+    return i === -1;
+  }
+
+  /* ---- пул блюд и «не повторять недавние» ---- */
+  function poolFor(cat) {
+    var seen = {}, pool = [];
+    (window.allMenuItems || []).forEach(function (it) {
+      if (it.soldOut) return;
+      if (cat && cat !== 'Все блюда' && (it.category || 'Другое') !== cat) return;
+      if (seen[it.name]) return;
+      seen[it.name] = 1;
+      pool.push(it);
+    });
+    return pool;
+  }
+  function recentList() { try { return JSON.parse(localStorage.getItem('sd_surprise_recent') || '[]') || []; } catch (e) { return []; } }
+  function pushRecent(name) {
+    var a = recentList();
+    a.push(name);
+    while (a.length > 8) a.shift();
+    try { localStorage.setItem('sd_surprise_recent', JSON.stringify(a)); } catch (e) {}
+  }
+  function pickDish(pool) {
+    if (!pool.length) return null;
+    var norepeat = localStorage.getItem('sd_surprise_norepeat') === '1';
+    var cand = pool;
+    if (norepeat) {
+      var recent = recentList();
+      var fresh = pool.filter(function (p) { return recent.indexOf(p.name) === -1; });
+      if (fresh.length) cand = fresh;
+    }
+    return cand[Math.floor(Math.random() * cand.length)];
+  }
+
+  /* ---- блок на главной ---- */
+  function ensureBlock() {
+    if (document.getElementById('surprise-block')) return;
+    var page = document.getElementById('page-menu');
+    if (!page) return;
+    var menuCard = page.querySelector('.card');
+    if (!menuCard) return;
+    var block = document.createElement('div');
+    block.className = 'card surprise-card';
+    block.id = 'surprise-block';
+    block.innerHTML =
+      '<div class="sp-emo">🎁</div>' +
+      '<h2>СЮРПРИЗ ДНЯ</h2>' +
+      '<p>Не знаешь, что выбрать? Позволь нам тебя удивить!</p>' +
+      '<button class="btn btn-primary" id="sp-open-btn">Попробовать сюрприз ✨</button>';
+    block.querySelector('#sp-open-btn').onclick = function () { snd('start'); vib(15); openMainModal(); };
+    page.insertBefore(block, menuCard);
+  }
+
+  /* ---- главное окно: выбор способа + настройки ---- */
+  function ensureModal() {
+    if (document.getElementById('sp-main')) return;
+    var ov = document.createElement('div');
+    ov.className = 'sp-overlay'; ov.id = 'sp-main';
+    ov.innerHTML =
+      '<div class="sp-modal">' +
+      '<h2>🎁 Сюрприз дня</h2>' +
+      '<p class="sp-sub">Выбери, как гадать:</p>' +
+      '<div class="sp-cat-row"><span>Брать из:</span><select id="sp-cat"></select></div>' +
+      '<div class="sp-norepeat"><input type="checkbox" id="sp-nr"><label for="sp-nr" style="margin:0;font-weight:600;">Не повторять недавние</label></div>' +
+      '<div class="sp-methods">' +
+      '<button class="btn btn-primary" id="sp-m-rl">🎰 Рулетка</button>' +
+      '<button class="btn btn-primary" id="sp-m-box">🎁 Таинственная коробка</button>' +
+      '<button class="btn btn-primary" id="sp-m-wheel">🎡 Колесо удачи</button>' +
+      '</div>' +
+      '<button class="btn btn-outline sp-back" id="sp-main-close">Вернуться назад</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#sp-main-close').onclick = function () { ov.classList.remove('open'); };
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('open'); });
+    ov.querySelector('#sp-m-rl').onclick = function () { startRoulette(); };
+    ov.querySelector('#sp-m-box').onclick = function () { startBox(); };
+    ov.querySelector('#sp-m-wheel').onclick = function () { startWheel(); };
+  }
+
+  function refreshCatOptions() {
+    var sel = document.getElementById('sp-cat');
+    if (!sel) return;
+    var cats = {};
+    (window.allMenuItems || []).forEach(function (it) { if (!it.soldOut) cats[it.category || 'Другое'] = 1; });
+    var prev = sel.value;
+    sel.innerHTML = '';
+    var all = document.createElement('option');
+    all.textContent = 'Все блюда';
+    sel.appendChild(all);
+    Object.keys(cats).forEach(function (c) {
+      var o = document.createElement('option');
+      o.textContent = c;
+      sel.appendChild(o);
+    });
+    var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
+    sel.value = exists ? prev : 'Все блюда';
+  }
+
+  function openMainModal() {
+    ensureModal();
+    refreshCatOptions();
+    document.getElementById('sp-nr').checked = localStorage.getItem('sd_surprise_norepeat') === '1';
+    document.getElementById('sp-main').classList.add('open');
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'sp-nr') {
+      localStorage.setItem('sd_surprise_norepeat', e.target.checked ? '1' : '0');
+    }
+  });
+
+  function currentCat() {
+    var sel = document.getElementById('sp-cat');
+    return sel ? sel.value : 'Все блюда';
+  }
+  function notEnough() {
+    closeAll();
+    setTimeout(function () {
+      var ov = document.createElement('div');
+      ov.className = 'sp-overlay open';
+      ov.innerHTML = '<div class="sp-modal"><h2>🎁</h2><p class="sp-sub">Пока нет доступных блюд для сюрприза</p><button class="btn btn-primary" onclick="this.closest(\'.sp-overlay\').remove()">Понятно</button></div>';
+      document.body.appendChild(ov);
+    }, 150);
+  }
+  function closeAll() {
+    document.querySelectorAll('.sp-overlay').forEach(function (o) { o.classList.remove('open'); });
+  }
+
+  /* ---- экран результата ---- */
+  function showResult(dish, methodName) {
+    closeAll();
+    var ov = document.createElement('div');
+    ov.className = 'sp-overlay open';
+    ov.id = 'sp-result';
+    var modal = document.createElement('div');
+    modal.className = 'sp-modal';
+    var sub = document.createElement('p');
+    sub.className = 'sp-sub';
+    sub.textContent = (methodName || '') + ' · твой выбор:';
+    modal.appendChild(sub);
+    if (dish.photo) {
+      var img = document.createElement('img');
+      img.className = 'sp-result-photo'; img.src = dish.photo; img.alt = dish.name;
+      modal.appendChild(img);
+    } else {
+      var em = document.createElement('div');
+      em.className = 'sp-result-emo';
+      em.textContent = dish.emoji || '🍲';
+      modal.appendChild(em);
+    }
+    var name = document.createElement('div');
+    name.className = 'sp-result-name';
+    name.textContent = dish.name;
+    modal.appendChild(name);
+    if (dish.description) {
+      var d = document.createElement('div');
+      d.className = 'sp-result-desc';
+      d.textContent = dish.description;
+      modal.appendChild(d);
+    }
+    var btns = document.createElement('div');
+    btns.className = 'sp-res-btns';
+
+    var add = document.createElement('button');
+    add.className = 'btn btn-success';
+    add.textContent = '🛒 Добавить в корзину';
+    add.onclick = function () {
+      snd('open'); vib([15, 30, 15]);
+      if (typeof window.addToCart === 'function') {
+        window.addToCart(dish.name, 1, 'сюрприз дня 🎁');
+        add.textContent = '✓ Добавлено в корзину';
+        add.disabled = true;
+      }
+    };
+    btns.appendChild(add);
+
+    var fav = document.createElement('button');
+    fav.className = 'btn btn-outline';
+    var paintFav = function () {
+      var on = getFavs().indexOf(dish.name) !== -1;
+      fav.textContent = on ? '❤️ В избранном — убрать' : '🤍 В избранное';
+    };
+    paintFav();
+    fav.onclick = function () { toggleFavName(dish.name); paintFav(); snd('open'); vib(12); };
+    btns.appendChild(fav);
+
+    var again = document.createElement('button');
+    again.className = 'btn btn-primary';
+    again.textContent = '🔁 Попробовать ещё раз';
+    again.onclick = function () {
+      ov.remove();
+      snd('start'); vib(15);
+      if (methodName === 'Рулетка') startRoulette();
+      else if (methodName === 'Коробка') startBox();
+      else if (methodName === 'Колесо') startWheel();
+      else openMainModal();
+    };
+    btns.appendChild(again);
+
+    var back = document.createElement('button');
+    back.className = 'btn btn-outline';
+    back.textContent = '← Вернуться назад';
+    back.onclick = function () { ov.remove(); openMainModal(); };
+    btns.appendChild(back);
+
+    modal.appendChild(btns);
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+    snd('win'); vib([25, 60, 25]);
+  }
+
+  /* ---- 🎰 РУЛЕТКА ---- */
+  function startRoulette() {
+    var pool = poolFor(currentCat());
+    if (!pool.length) { notEnough(); return; }
+    var winner = pickDish(pool);
+    if (!winner) { notEnough(); return; }
+
+    var ov = document.createElement('div');
+    ov.className = 'sp-overlay open';
+    var modal = document.createElement('div');
+    modal.className = 'sp-modal';
+    modal.innerHTML = '<h2>🎰 Рулетка</h2><p class="sp-sub">Выбираем блюдо...</p>';
+    var zone = document.createElement('div');
+    zone.className = 'sp-roulette';
+    var card = document.createElement('div');
+    card.className = 'sp-rl-card';
+    zone.appendChild(card);
+    modal.appendChild(zone);
+    var back = document.createElement('button');
+    back.className = 'btn btn-outline';
+    back.textContent = '← Отмена';
+    back.onclick = function () { ov.remove(); openMainModal(); };
+    modal.appendChild(back);
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+
+    function paint(d) {
+      card.innerHTML = '';
+      if (d.photo) {
+        var img = document.createElement('img'); img.src = d.photo; img.alt = d.name; card.appendChild(img);
+      } else {
+        var em = document.createElement('div'); em.className = 'sp-rl-emo'; em.textContent = d.emoji || '🍲'; card.appendChild(em);
+      }
+      var nm = document.createElement('div');
+      nm.className = 'sp-rl-name';
+      nm.textContent = d.name;
+      card.appendChild(nm);
+    }
+
+    snd('start'); vib(15);
+    var delay = 70, elapsed = 0;
+    var done = false;
+    function step() {
+      if (done) return;
+      paint(pool[Math.floor(Math.random() * pool.length)]);
+      snd('tick');
+      elapsed += delay;
+      delay *= 1.16;
+      if (elapsed < 3800) {
+        setTimeout(step, delay);
+      } else {
+        done = true;
+        paint(winner);
+        card.classList.add('sp-win');
+        vib([20, 50, 20]);
+        setTimeout(function () {
+          pushRecent(winner.name);
+          showResult(winner, '🎰 Рулетка');
+          ov.remove();
+        }, 900);
+      }
+    }
+    step();
+  }
+
+  /* ---- 🎁 КОРОБКА ---- */
+  function startBox() {
+    var pool = poolFor(currentCat());
+    if (!pool.length) { notEnough(); return; }
+    var winner = pickDish(pool);
+    if (!winner) { notEnough(); return; }
+
+    var ov = document.createElement('div');
+    ov.className = 'sp-overlay open';
+    var modal = document.createElement('div');
+    modal.className = 'sp-modal';
+    modal.innerHTML = '<h2>🎁 Таинственная коробка</h2><p class="sp-sub">Нажми на коробку, чтобы открыть!</p>';
+    var wrap = document.createElement('div');
+    wrap.className = 'sp-box-wrap';
+    var box = document.createElement('div');
+    box.className = 'sp-box';
+    box.textContent = '🎁';
+    wrap.appendChild(box);
+    var gift = document.createElement('div');
+    gift.className = 'sp-gift-dish';
+    wrap.appendChild(gift);
+    modal.appendChild(wrap);
+    var back = document.createElement('button');
+    back.className = 'btn btn-outline';
+    back.textContent = '← Отмена';
+    back.onclick = function () { ov.remove(); openMainModal(); };
+    modal.appendChild(back);
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+
+    var opened = false;
+    box.onclick = function () {
+      if (opened) return;
+      opened = true;
+      snd('start'); vib([20, 40, 20, 40, 20]);
+      box.classList.add('shake');
+      setTimeout(function () {
+        snd('open'); vib(30);
+        box.classList.remove('shake');
+        box.classList.add('opened');
+        for (var i = 0; i < 14; i++) {
+          var p = document.createElement('span');
+          p.className = 'sp-particle';
+          var colors = ['#FFB300', '#FF5252', '#69F0AE', '#40C4FF', '#FFD740', '#E040FB'];
+          p.style.background = colors[i % colors.length];
+          p.style.left = '50%'; p.style.top = '55%';
+          p.style.setProperty('--px', (Math.random() * 220 - 110) + 'px');
+          p.style.setProperty('--py', (Math.random() * -160 - 20) + 'px');
+          wrap.appendChild(p);
+          (function (el) { setTimeout(function () { el.remove(); }, 1000); })(p);
+        }
+        setTimeout(function () {
+          gift.innerHTML = '';
+          if (winner.photo) {
+            var img = document.createElement('img'); img.src = winner.photo; img.alt = winner.name; gift.appendChild(img);
+          } else {
+            var em = document.createElement('div'); em.className = 'sp-g-emo'; em.textContent = winner.emoji || '🍲'; gift.appendChild(em);
+          }
+          var nm = document.createElement('div');
+          nm.className = 'sp-g-name';
+          nm.textContent = winner.name;
+          gift.appendChild(nm);
+          gift.classList.add('show');
+          box.style.display = 'none';
+          vib([20, 50, 20]);
+          setTimeout(function () {
+            pushRecent(winner.name);
+            showResult(winner, '🎁 Коробка');
+            ov.remove();
+          }, 1100);
+        }, 500);
+      }, 950);
+    };
+  }
+
+  /* ---- 🎡 КОЛЕСО УДАЧИ ---- */
+  function startWheel() {
+    var pool = poolFor(currentCat());
+    if (!pool.length) { notEnough(); return; }
+    if (pool.length < 2) {
+      var only = pickDish(pool);
+      if (only) { pushRecent(only.name); showResult(only, '🎡 Колесо'); }
+      else notEnough();
+      return;
+    }
+    var winner = pickDish(pool);
+    if (!winner) { notEnough(); return; }
+    var winIdx = pool.indexOf(winner);
+
+    var ov = document.createElement('div');
+    ov.className = 'sp-overlay open';
+    var modal = document.createElement('div');
+    modal.className = 'sp-modal';
+    modal.innerHTML = '<h2>🎡 Колесо удачи</h2><p class="sp-sub">Крути и получи блюдо!</p>';
+    var wrap = document.createElement('div');
+    wrap.className = 'sp-wheel-wrap';
+    var ptr = document.createElement('div');
+    ptr.className = 'sp-wheel-pointer';
+    var cv = document.createElement('canvas');
+    cv.width = 320; cv.height = 320;
+    wrap.appendChild(ptr);
+    wrap.appendChild(cv);
+    modal.appendChild(wrap);
+    var spinBtn = document.createElement('button');
+    spinBtn.className = 'btn btn-primary';
+    spinBtn.style.width = '100%';
+    spinBtn.textContent = 'Крутить! 🎡';
+    modal.appendChild(spinBtn);
+    var back = document.createElement('button');
+    back.className = 'btn btn-outline';
+    back.style.cssText = 'width:100%;margin-top:8px;';
+    back.textContent = '← Отмена';
+    back.onclick = function () { ov.remove(); openMainModal(); };
+    modal.appendChild(back);
+    ov.appendChild(modal);
+    document.body.appendChild(ov);
+
+    var COLORS = ['#D62300', '#FF8732', '#2E7D32', '#1565C0', '#C2185B', '#00838F', '#EF6C00', '#6A1B9A', '#455A64', '#AD1457'];
+    var n = pool.length;
+    var seg = 2 * Math.PI / n;
+    var ctx = cv.getContext('2d');
+    var R = 150, CX = 160, CY = 160;
+
+    function draw() {
+      ctx.clearRect(0, 0, 320, 320);
+      for (var i = 0; i < n; i++) {
+        var a0 = i * seg - Math.PI / 2, a1 = (i + 1) * seg - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(CX, CY);
+        ctx.arc(CX, CY, R, a0, a1);
+        ctx.closePath();
+        ctx.fillStyle = COLORS[i % COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(CX, CY);
+        ctx.rotate(a0 + seg / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 13px sans-serif';
+        var label = pool[i].name;
+        if (label.length > 16) label = label.slice(0, 15) + '…';
+        ctx.fillText(label, R - 12, 5);
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(CX, CY, 26, 0, 2 * Math.PI);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#D62300';
+      ctx.fillText('🎁', CX, CY);
+    }
+    draw();
+
+    var spinning = false;
+    spinBtn.onclick = function () {
+      if (spinning) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      snd('start'); vib(20);
+
+      var jitter = (Math.random() - 0.5) * seg * 0.6;
+      var target = 360 * 5 + (360 - (winIdx * (360 / n) + (360 / n) / 2)) + (jitter * 180 / Math.PI);
+      cv.style.transform = 'rotate(0deg)';
+      void cv.offsetWidth;
+      cv.style.transform = 'rotate(' + target + 'deg)';
+
+      var lastSector = -1;
+      var t0 = null, DUR = 4200;
+      function anim(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DUR);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var rot = eased * target;
+        var cur = Math.floor(((rot % 360) / (360 / n)));
+        if (cur !== lastSector) { snd('tick'); lastSector = cur; }
+        if (p < 1) requestAnimationFrame(anim);
+        else {
+          spinning = false;
+          vib([25, 60, 25]);
+          setTimeout(function () {
+            pushRecent(winner.name);
+            showResult(winner, '🎡 Колесо');
+            ov.remove();
+          }, 700);
+        }
+      }
+      requestAnimationFrame(anim);
+    };
+  }
+
+  /* ---- запуск ---- */
+  function tick() { ensureBlock(); }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
