@@ -449,15 +449,18 @@ nav button.active { background: var(--primary); color: white; box-shadow: 0 4px 
 .muted { color: var(--muted); text-align:center; padding:15px 0; }
 footer { text-align:center; color: var(--muted); padding: 22px 0; font-weight: 600; }
 
-/* ===== ЛИЧНЫЕ ТЕМЫ ГОСТЕЙ (добавлено) ===== */
+/* ===== ЛИЧНЫЕ ТЕМЫ ГОСТЕЙ (Light / Modern / Dark) ===== */
 body[data-app-theme="light"]{--primary:#D62300;--primary-dark:#B01E00;--accent:#FF8732;--success:#2E7D32;--danger:#C62828;--bg:#F4F5F7;--text:#1D2126;--card:#FFFFFF;--muted:#7A8290;--header-grad:linear-gradient(160deg,#D62300 0%,#F4511E 100%);--header-title:#FFFFFF;--header-sub:#FFE0D6;}
 body[data-app-theme="modern"]{--primary:#6C5CE7;--primary-dark:#5346C9;--accent:#00B8A9;--success:#00B894;--danger:#E17055;--bg:#F1F2FB;--text:#23234B;--card:#FFFFFF;--muted:#8A8FBF;--header-grad:linear-gradient(160deg,#6C5CE7 0%,#A29BFE 100%);--header-title:#FFFFFF;--header-sub:#E4E0FF;}
 body[data-app-theme="dark"]{--primary:#FF7A45;--primary-dark:#E05A28;--accent:#FFB84D;--success:#4CD97B;--danger:#FF6B6B;--bg:#15161A;--text:#F1F3F5;--card:#1F2329;--muted:#9AA3AE;--header-grad:linear-gradient(160deg,#4A2216 0%,#1E100A 100%);--header-title:#FFD9C2;--header-sub:#C99B7E;}
+body[data-app-theme="dark"] input,body[data-app-theme="dark"] select,body[data-app-theme="dark"] textarea{background:#262B33;color:#F1F3F5;border-color:#3A414C;}
 body[data-app-theme="dark"] .review-item,body[data-app-theme="dark"] .item-line,
 body[data-app-theme="dark"] .admin-tab-btn,body[data-app-theme="dark"] .shop-status-box,
 body[data-app-theme="dark"] .combo-sides,body[data-app-theme="dark"] .block-card,
 body[data-app-theme="dark"] .menu-photo,body[data-app-theme="dark"] .sidebar-btn.active{background:#262B33;}
 body[data-app-theme="dark"] .sidebar-btn.active{box-shadow:inset 0 0 0 2px rgba(255,122,69,.4);}
+body[data-app-theme="dark"] .sync-banner{background:#1F2329;color:#9AA3AE;border-color:#3A414C;}
+body[data-app-theme="dark"] .combo-drink-opts select{background:#262B33;color:#F1F3F5;}
 body[data-app-theme="dark"] img{opacity:.94;}
 body[data-app-theme="light"] .review-item,body[data-app-theme="light"] .item-line,
 body[data-app-theme="light"] .admin-tab-btn,body[data-app-theme="light"] .shop-status-box,
@@ -467,7 +470,7 @@ body[data-app-theme="modern"] .admin-tab-btn,body[data-app-theme="modern"] .shop
 body[data-app-theme="modern"] .menu-photo,body[data-app-theme="modern"] .sidebar-btn.active{background:#EDEFFB;}
 .theme-anim,.theme-anim *{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease !important;}
 .utheme-fab{position:fixed;right:14px;bottom:84px;width:46px;height:46px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:21px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:560;font-family:inherit;}
-.utheme-panel{position:fixed;right:14px;bottom:138px;z-index:561;background:var(--card);color:var(--text);border-radius:18px;padding:14px;width:250px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;}
+.utheme-panel{position:fixed;right:14px;bottom:138px;z-index:561;background:var(--card);color:var(--text);border-radius:18px;padding:14px;width:250px;max-height:70vh;overflow-y:auto;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;}
 .utheme-panel.open{display:block;}
 .utheme-panel h4{margin:0 0 10px;font-size:15px;}
 .utheme-row{display:flex;gap:8px;flex-wrap:wrap;}
@@ -950,7 +953,6 @@ body[data-app-theme="modern"] .menu-photo,body[data-app-theme="modern"] .sidebar
     <span class="cb-info">🛒 Собрано: <span id="cart-bar-count">0</span> порций</span>
     <button class="cb-go" onclick="goToCart()">Корзина <span class="cb-badge" id="cart-bar-badge">0</span></button>
 </div>
-
 <script>
 // ================== НАСТРОЙКИ ==================
 const ADMIN_PASSWORD = "020513";
@@ -2386,7 +2388,7 @@ function checkout() {
     myName = customerName;
     let comment = document.getElementById('customer-comment').value.trim();
 
-    // ДОБАВЛЕНО: проверка адреса при доставке
+    // ДОБАВЛЕНО: доставка — проверка адреса и пометка в заказе
     if (orderMode === 'Доставка') {
         const addrEl = document.getElementById('delivery-address');
         const deliveryAddress = addrEl ? addrEl.value.trim() : '';
@@ -2476,4 +2478,786 @@ function renderOrderCard(order, forAdmin) {
         STATUS_LIST.forEach(function(st) {
             const b = document.createElement('button');
             b.className = 'status-btn st-' + st;
-            b.textContent = st
+            b.textContent = st;
+            if (st === status) b.style.outline = '3px solid rgba(0,0,0,0.3)';
+            b.onclick = function() { markStatus(order._key, st); };
+            btns.appendChild(b);
+        });
+        div.appendChild(btns);
+
+        const readyRow = document.createElement('div');
+        readyRow.className = 'ready-row';
+        const timeInput = document.createElement('input');
+        timeInput.type = 'time';
+        timeInput.value = order.readyTime || '';
+        const timeBtn = document.createElement('button');
+        timeBtn.className = 'btn btn-success btn-small';
+        timeBtn.textContent = '⏰ Указать время готовности';
+        timeBtn.onclick = function() {
+            if (timeInput.value && cloudMode) {
+                firebase.database().ref('orders/' + order._key + '/readyTime').set(timeInput.value);
+            }
+        };
+        readyRow.appendChild(timeInput);
+        readyRow.appendChild(timeBtn);
+        div.appendChild(readyRow);
+    }
+    return div;
+}
+
+function startOrdersListener() {
+    if (!cloudMode) {
+        document.getElementById('admin-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        document.getElementById('my-orders-container').innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    let firstLoad = true;
+    firebase.database().ref('orders').on('value', function(snapshot) {
+        allOrders = snapshot.val() || {};
+
+        if (firstLoad) {
+            Object.keys(allOrders).forEach(function(k) {
+                knownOrders[k] = allOrders[k].status || 'Принят';
+            });
+            firstLoad = false;
+        } else {
+            Object.keys(allOrders).forEach(function(k) {
+                const order = allOrders[k];
+                const status = order.status || 'Принят';
+                const prevStatus = knownOrders[k];
+                const code = order.code || 'F—';
+
+                if (prevStatus === undefined && isAdminLoggedIn) {
+                    beep(2);
+                    const list = (order.items || []).map(function(i) { return i.name + ' × ' + i.qty; }).join(', ');
+                    showBanner('🔔 Новый заказ ' + code + ' от ' + (order.customer || 'Гость') + ': ' + list, 'new-order');
+                    pushNotification('🔔 Новый заказ ' + code + '!',
+                        (order.customer || 'Гость') + ': ' + list);
+                }
+
+                if (prevStatus !== undefined && prevStatus !== status && status === 'Готов к выдаче') {
+                    if (!myName || order.customer === myName) {
+                        beep(3);
+                        const ready = order.readyTime ? ' Будет готов в ' + order.readyTime + '.' : ' Забирайте!';
+                        showBanner('✅ Заказ ' + code + ' готов к выдаче!' + ready + ' 💛', 'order-ready');
+                        pushNotification('✅ Заказ ' + code + ' готов!',
+                            'Ваш заказ готов к выдаче.' + (order.readyTime ? ' Время: ' + order.readyTime : ''));
+                    }
+                }
+
+                knownOrders[k] = status;
+            });
+        }
+
+        renderMyOrders();
+        renderAdminOrders();
+    });
+}
+
+function sortedOrders() {
+    const list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; });
+    list.reverse();
+    return list;
+}
+
+function renderMyOrders() {
+    const container = document.getElementById('my-orders-container');
+    container.innerHTML = '';
+    const list = sortedOrders();
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет. Загляните в меню 🙂</div>';
+        return;
+    }
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, false));
+    });
+}
+
+function renderAdminOrders() {
+    const container = document.getElementById('admin-orders-container');
+    container.innerHTML = '';
+    const list = sortedOrders();
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+    list.forEach(function(order) {
+        container.appendChild(renderOrderCard(order, true));
+    });
+}
+
+function markStatus(key, status) {
+    if (cloudMode) firebase.database().ref('orders/' + key + '/status').set(status);
+}
+
+function clearCompleted() {
+    if (!isAdminLoggedIn) return;
+    if (!confirm("Очистить все завершённые заказы?")) return;
+    if (!cloudMode) return;
+    const updates = {};
+    Object.keys(allOrders).forEach(function(k) {
+        if (allOrders[k].status === 'Завершён') updates[k] = null;
+    });
+    firebase.database().ref('orders').update(updates);
+}
+
+// ---------- Админ: список блюд ----------
+function renderAdminMenuList() {
+    const container = document.getElementById('admin-menu-list');
+    if (!container) return;
+    container.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Меню пока пустое.</div>';
+    }
+    allMenuItems.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.src = item.photo;
+            img.alt = item.name;
+            div.appendChild(img);
+        } else {
+            const e = document.createElement('span');
+            e.className = 'a-emoji';
+            e.textContent = item.emoji || '🍲';
+            div.appendChild(e);
+        }
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = item.name;
+        grow.querySelector('span').textContent = (item.category || 'Другое') + (item.description ? ' · ' + item.description : '');
+        if (item.soldOut) {
+            const tag = document.createElement('span');
+            tag.className = 'a-soldout';
+            tag.textContent = '⛔ нет в наличии';
+            grow.appendChild(tag);
+        }
+        const btns = document.createElement('div');
+        btns.className = 'a-btns';
+        const stock = document.createElement('button');
+        stock.className = 'btn btn-small ' + (item.soldOut ? 'btn-success' : 'btn-outline');
+        stock.textContent = item.soldOut ? '✅ Вернуть' : '⛔ Нет в наличии';
+        stock.onclick = function() { toggleStock(item._key, !item.soldOut); };
+        const edit = document.createElement('button');
+        edit.className = 'btn btn-outline btn-small';
+        edit.textContent = '✎ Изменить';
+        edit.onclick = function() { openEditModal(item._key); };
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = '🗑';
+        del.title = 'Удалить';
+        del.onclick = function() {
+            if (confirm("Удалить «" + item.name + "» из меню?")) {
+                firebase.database().ref('menu/' + item._key).remove();
+            }
+        };
+        btns.appendChild(stock);
+        btns.appendChild(edit);
+        btns.appendChild(del);
+        div.appendChild(grow);
+        div.appendChild(btns);
+        container.appendChild(div);
+    });
+}
+
+function addMenuItem() {
+    if (!isAdminLoggedIn) return;
+    const name = document.getElementById('item-name').value.trim();
+    const desc = document.getElementById('item-desc').value.trim();
+    const emoji = document.getElementById('item-emoji').value.trim() || '🍲';
+    const category = document.getElementById('item-category').value;
+    const photoUrl = document.getElementById('item-photo-url').value.trim();
+    const photo = pendingPhoto || (photoUrl ? photoUrl : null);
+    if (!name) { alert("Заполните название"); return; }
+    if (cloudMode) {
+        firebase.database().ref('menu').push({
+            name: name, description: desc, emoji: emoji, category: category, photo: photo || '', soldOut: null
+        }).then(function() {
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-desc').value = '';
+            document.getElementById('item-photo-url').value = '';
+            document.getElementById('item-photo').value = '';
+            document.getElementById('photo-preview').innerHTML = '';
+            pendingPhoto = null;
+        });
+    }
+}
+
+// ---------- Админ: вход ----------
+function loginAdmin() {
+    const pass = document.getElementById('admin-password').value;
+    if (pass === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+        showAdminTab('orders');
+        renderAdminMenuList();
+        renderBlocksAdmin();
+        renderThemeGrid();
+        renderComboPicker();
+        renderAdminComboList();
+        updateShopStatus();
+        if (settings.cover) {
+            document.getElementById('cover-preview').src = settings.cover;
+            document.getElementById('cover-preview').style.display = 'block';
+        }
+        const w = document.getElementById('edit-welcome');
+        w.value = settings.welcome || '';
+        requestNotificationPermission();
+    } else {
+        alert("Неверный пароль");
+    }
+}
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    document.getElementById('admin-login').style.display = 'block';
+    document.getElementById('admin-content').style.display = 'none';
+}
+
+// ---------- Запуск ----------
+startSnow();
+if (myName) document.getElementById('customer-name').value = myName;
+checkNotificationPermission();
+updateShopStatus();
+renderCart();
+renderReviewsSummary();
+loadMenu();
+loadCombos();
+loadReviews();
+startOrdersListener();
+startSettingsListener();
+</script>
+
+<script>
+/* ============ ДОПОЛНЕНИЕ: звуки, вибрация, анимации, избранное, рекомендации ============ */
+(function () {
+
+  function LS(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function setLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---- Звуки (WebAudio, без файлов) ---- */
+  var actx = null;
+  function ac() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (actx && actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  document.addEventListener('click', function unlock() { ac(); }, { once: true });
+
+  var lastPlay = {};
+  function sound(name) {
+    if (LS('sd_sound_on', '1') !== '1') return;
+    if (name === 'notif' && LS('sd_sound_notif', '1') !== '1') return;
+    var now = Date.now();
+    if (lastPlay[name] && now - lastPlay[name] < 180) return;
+    lastPlay[name] = now;
+    var ctx = ac(); if (!ctx) return;
+    var t = ctx.currentTime;
+    var vol = (parseInt(LS('sd_sound_vol', '5'), 10) || 5) / 10;
+    function tone(f, st, dur, v, type) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + st);
+      g.gain.exponentialRampToValueAtTime(Math.max(v * vol, 0.001), t + st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + st + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t + st); o.stop(t + st + dur + 0.05);
+    }
+    try {
+      switch (name) {
+        case 'tap':    tone(520, 0, 0.06, 0.07); break;
+        case 'add':    tone(523, 0, 0.09, 0.12); tone(784, 0.08, 0.12, 0.12); break;
+        case 'remove': tone(392, 0, 0.09, 0.1);  tone(294, 0.08, 0.13, 0.1); break;
+        case 'fav':    tone(660, 0, 0.08, 0.1);  tone(880, 0.09, 0.13, 0.1); break;
+        case 'unfav':  tone(880, 0, 0.07, 0.08); tone(587, 0.08, 0.11, 0.08); break;
+        case 'order':  tone(523, 0, 0.12, 0.14); tone(659, 0.1, 0.12, 0.14); tone(784, 0.2, 0.2, 0.15); tone(1047, 0.32, 0.28, 0.13); break;
+        case 'notif':  tone(880, 0, 0.14, 0.12); tone(1175, 0.12, 0.18, 0.1); break;
+      }
+    } catch (e) {}
+  }
+
+  /* ---- Вибрация (на iPhone не работает — тихо пропускаем) ---- */
+  function haptic(p) {
+    if (LS('sd_haptic_on', '1') !== '1') return;
+    if (!('vibrate' in navigator)) return;
+    var mult = { '1': 0.5, '2': 1, '3': 1.6 }[LS('sd_haptic_int', '2')] || 1;
+    var base = { tap: 10, add: [15, 30, 15], remove: 20, fav: [12, 45, 12], order: [25, 60, 25], notif: [20, 40, 20] }[p] || 10;
+    var arr = Array.isArray(base) ? base.map(function (x) { return Math.round(x * mult); }) : Math.round(base * mult);
+    try { navigator.vibrate(arr); } catch (e) {}
+  }
+
+  /* ---- CSS анимаций + сердечки + рекомендации ---- */
+  var CSS = `
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  @keyframes sdCardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes sdFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes sdPopIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+  @keyframes sdImgIn { to { opacity: 1; } }
+  @keyframes sdHeartPop { 0% { transform: scale(1); } 45% { transform: scale(1.45); } 100% { transform: scale(1); } }
+  @keyframes sdBump { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  @keyframes sdSlideDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
+  .page.active { animation: sdFadeUp .28s ease; }
+  .menu-item { animation: sdCardIn .3s ease both; position: relative; }
+  .menu-item:nth-child(2) { animation-delay: .05s; } .menu-item:nth-child(3) { animation-delay: .1s; }
+  .menu-item:nth-child(4) { animation-delay: .15s; } .menu-item:nth-child(5) { animation-delay: .2s; }
+  .menu-item:nth-child(n+6) { animation-delay: .25s; }
+  .menu-photo { opacity: 0; animation: sdImgIn .35s ease .05s forwards; }
+  .notif-banner.show { animation: sdSlideDown .3s ease both, pulse 1s ease-in-out .35s infinite; }
+  .drink-modal.open .card, .suggest-modal.open .card, .portion-modal.open .card,
+  .combo-modal.open .card, .edit-modal.open .card, .review-modal.open .card,
+  .reviews-modal.open .card { animation: sdPopIn .25s ease; }
+
+  .btn:active, .portion-btn:active, .cat-tab:active, .utheme-btn:active,
+  .admin-tab-btn:active, .mode-row button:active { transform: scale(.96); }
+  .btn, .portion-btn, .cat-tab, .utheme-btn, .admin-tab-btn { transition: transform .15s ease, background-color .3s ease, color .3s ease, border-color .3s ease; }
+  .card, nav button, .menu-item, .order-card, .cart-bar, .utheme-fab { transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease; }
+
+  .cart-bar .cb-badge.bump { animation: sdBump .3s ease; }
+
+  .fav-heart {
+      position: absolute; top: 10px; right: 10px; z-index: 5;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: none; background: rgba(255,255,255,.9); cursor: pointer;
+      font-size: 19px; line-height: 38px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      transition: transform .15s ease;
+      font-family: inherit;
+  }
+  .fav-heart:active { transform: scale(.85); }
+  .fav-heart.on { animation: sdHeartPop .3s ease; }
+  .fav-heart.off { animation: sdHeartPop .25s ease; }
+
+  .rec-card {
+      background: var(--card); border-radius: 18px; padding: 12px;
+      box-shadow: 0 3px 10px rgba(80,35,20,.1); min-width: 168px; max-width: 210px;
+      display: flex; flex-direction: column; position: relative; flex-shrink: 0;
+      animation: sdCardIn .35s ease both;
+  }
+  .rec-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+  .rec-card .menu-photo { width: 100%; height: 90px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+  .rec-card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); min-height: 34px; }
+  .rec-card .rec-emoji { font-size: 40px; text-align: center; margin-bottom: 8px; }
+
+  .sd-settings { border-top: 1px dashed rgba(128,128,128,.35); margin-top: 12px; padding-top: 10px; }
+  .sd-settings .sd-title { font-weight: 800; font-size: 13px; margin: 4px 0 6px; }
+  .sd-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; flex-wrap: wrap; }
+  .sd-toggle { border: none; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; background: rgba(128,128,128,.2); color: var(--text); }
+  .sd-toggle.on { background: var(--success); color: #fff; }
+  .sd-range { width: 90px; }
+  .sd-test { border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .sd-select { font-size: 12px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); background: var(--card); color: var(--text); font-family: inherit; }
+
+  .fav-tile {
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid rgba(80,35,20,.12); border-radius: 16px; padding: 10px; margin-bottom: 8px;
+      animation: sdCardIn .3s ease both;
+  }
+  .fav-tile img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; }
+  .fav-tile .f-emoji { font-size: 36px; width: 54px; text-align: center; }
+  .fav-tile .grow { flex: 1; min-width: 100px; font-weight: 800; }
+  .fav-empty { text-align: center; padding: 26px 10px; }
+  .fav-empty .big { font-size: 56px; }
+  .fav-empty p { color: var(--muted); font-weight: 600; margin: 8px 0 0; }
+  `;
+
+  var style = document.createElement('style');
+  style.textContent = CSS;
+  document.head.appendChild(style);
+
+  /* ---- Избранное (на устройстве) ---- */
+  function favKey() { return 'sd_fav_' + (LS('stolovaya_my_name', '') || 'guest'); }
+  function getFavs() { try { return JSON.parse(LS(favKey(), '[]')) || []; } catch (e) { return []; } }
+  function setFavs(a) { setLS(favKey(), JSON.stringify(a)); }
+  function isFav(n) { return getFavs().indexOf(n) !== -1; }
+  function toggleFav(n) {
+    var a = getFavs();
+    var i = a.indexOf(n);
+    if (i === -1) { a.push(n); sound('fav'); haptic('fav'); } else { a.splice(i, 1); sound('unfav'); haptic('tap'); }
+    setFavs(a);
+    return i === -1;
+  }
+
+  function makeHeart(name, small) {
+    var b = document.createElement('button');
+    b.className = 'fav-heart' + (small ? ' small' : '');
+    b.title = 'В избранное';
+    b.textContent = isFav(name) ? '❤️' : '🤍';
+    if (isFav(name)) b.classList.add('on');
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); e.preventDefault();
+      var on = toggleFav(name);
+      b.textContent = on ? '❤️' : '🤍';
+      b.classList.remove('on', 'off');
+      void b.offsetWidth;
+      b.classList.add(on ? 'on' : 'off');
+      renderFavPage();
+    });
+    return b;
+  }
+
+  function decorateCards() {
+    document.querySelectorAll('#menu-container .menu-item:not(.combo-card)').forEach(function (card) {
+      if (card.querySelector('.fav-heart')) return;
+      var h3 = card.querySelector('h3');
+      if (!h3) return;
+      card.appendChild(makeHeart(h3.textContent));
+    });
+  }
+  var mo = new MutationObserver(function () { decorateCards(); });
+  window.addEventListener('load', function () {
+    var c = document.getElementById('menu-container');
+    if (c) mo.observe(c, { childList: true });
+  });
+
+  /* ---- Страница «Избранное» ---- */
+  function ensureFavPage() {
+    if (!document.getElementById('page-fav')) {
+      var nav = document.querySelector('nav');
+      if (nav && !document.getElementById('tab-fav')) {
+        var btn = document.createElement('button');
+        btn.id = 'tab-fav';
+        btn.onclick = function () { showTabFav(); };
+        btn.textContent = '❤️ Избранное';
+        nav.insertBefore(btn, document.getElementById('tab-admin'));
+      }
+      var page = document.createElement('div');
+      page.id = 'page-fav'; page.className = 'page';
+      page.innerHTML = '<div class="card"><h2>❤️ Избранное</h2><div id="fav-list"></div></div>';
+      var pa = document.getElementById('page-admin');
+      pa.parentElement.insertBefore(page, pa);
+    }
+  }
+
+  function showTabFav() {
+    ['menu', 'cart', 'orders', 'admin', 'fav'].forEach(function(t) {
+      var pg = document.getElementById('page-' + t);
+      if (pg) pg.classList.toggle('active', t === 'fav');
+      var tb = document.getElementById('tab-' + t);
+      if (tb) tb.classList.toggle('active', t === 'fav');
+    });
+    window.scrollTo(0, 0);
+    renderFavPage();
+  }
+
+  function renderFavPage() {
+    var list = document.getElementById('fav-list');
+    if (!list) return;
+    var favs = getFavs();
+    list.innerHTML = '';
+    if (favs.length === 0) {
+      list.innerHTML = '<div class="fav-empty"><div class="big">🍽️</div><p>Здесь пока пусто.<br>Ставьте сердечко на блюдах в меню — и они появятся тут ❤️</p></div>';
+      return;
+    }
+    favs.forEach(function (name) {
+      var it = allMenuItems.find(function (m) { return m.name === name; });
+      var div = document.createElement('div');
+      div.className = 'fav-tile';
+      if (it && it.photo) {
+        var img = document.createElement('img'); img.src = it.photo; img.alt = name;
+        div.appendChild(img);
+      } else {
+        var em = document.createElement('div'); em.className = 'f-emoji';
+        em.textContent = (it && it.emoji) || '🍲';
+        div.appendChild(em);
+      }
+      var grow = document.createElement('div'); grow.className = 'grow';
+      grow.textContent = name + (it && it.soldOut ? ' ⛔' : '') + (!it ? ' (нет в меню)' : '');
+      div.appendChild(grow);
+      if (it && !it.soldOut) {
+        var add = document.createElement('button');
+        add.className = 'btn btn-primary btn-small';
+        add.textContent = 'В корзину';
+        add.onclick = function () { addToCart(name, 1, 'из избранного'); };
+        div.appendChild(add);
+      }
+      div.appendChild(makeHeart(name, true));
+      list.appendChild(div);
+    });
+  }
+
+  /* ---- Рекомендации «Советуем сегодня» ---- */
+  function ensureRecBlock() {
+    if (document.getElementById('rec-block')) return;
+    var page = document.getElementById('page-menu');
+    if (!page) return;
+    var menuCard = page.querySelector('.card');
+    if (!menuCard) return;
+    var block = document.createElement('div');
+    block.className = 'card'; block.id = 'rec-block';
+    block.innerHTML = '<h2>✨ Советуем сегодня</h2><div class="rec-row" id="rec-row"><div class="muted" style="padding:6px 0;">Составляем подборку...</div></div>';
+    page.insertBefore(block, menuCard);
+  }
+
+  function buildRecs() {
+    var row = document.getElementById('rec-row');
+    if (!row) return;
+    var pool = allMenuItems.filter(function (it) { return !it.soldOut; });
+    if (pool.length === 0) { row.innerHTML = ''; return; }
+
+    var ordersCount = {};
+    Object.keys(allOrders).forEach(function (k) {
+      (allOrders[k].items || []).forEach(function (i) {
+        ordersCount[i.name] = (ordersCount[i.name] || 0) + (i.qty || 1);
+      });
+    });
+    var favs = getFavs();
+    var seed = parseInt(new Date().toISOString().slice(0, 10).replace(/-/g, ''), 10);
+    function rnd(name) {
+      var h = 0;
+      for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i) + seed) % 99991;
+      return h / 99991;
+    }
+    pool.sort(function (a, b) {
+      var sa = (ordersCount[a.name] || 0) * 2 + (favs.indexOf(a.name) !== -1 ? 3 : 0) + rnd(a.name) * 2;
+      var sb = (ordersCount[b.name] || 0) * 2 + (favs.indexOf(b.name) !== -1 ? 3 : 0) + rnd(b.name) * 2;
+      return sb - sa;
+    });
+    var picks = pool.slice(0, Math.min(4, pool.length));
+    row.innerHTML = '';
+    picks.forEach(function (it, idx) {
+      var div = document.createElement('div');
+      div.className = 'rec-card';
+      div.style.animationDelay = (idx * 0.07) + 's';
+      if (it.photo) {
+        var img = document.createElement('img'); img.className = 'menu-photo'; img.src = it.photo; img.alt = it.name;
+        div.appendChild(img);
+      } else {
+        var em = document.createElement('div'); em.className = 'rec-emoji';
+        em.textContent = it.emoji || '🍲';
+        div.appendChild(em);
+      }
+      var h4 = document.createElement('h4'); h4.textContent = it.name; div.appendChild(h4);
+      var add = document.createElement('button');
+      add.className = 'btn btn-primary btn-small';
+      add.textContent = 'В корзину';
+      add.onclick = function () { addToCart(it.name, 1, ''); };
+      div.appendChild(add);
+      div.appendChild(makeHeart(it.name, true));
+      row.appendChild(div);
+    });
+  }
+
+  /* ---- Обёртки поверх функций (ничего не ломая) ---- */
+  var tapSkipBtns = /addToCart|removeFromCart|checkout|confirmDrink|confirmPortion|confirmCombo|addCustomToCart|toggleFav/;
+  var lastCartItemEl = null;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('del-btn')) { lastCartItemEl = t.closest('.cart-item'); return; }
+    var b = t.closest ? t.closest('button') : null;
+    if (!b) return;
+    if (b.classList.contains('fav-heart')) return;
+    var oc = b.getAttribute('onclick') || '';
+    if (tapSkipBtns.test(oc)) return;
+    if (b.classList.contains('sd-test')) return;
+    sound('tap'); haptic('tap');
+  }, true);
+
+  var _addToCart = window.addToCart;
+  window.addToCart = function () {
+    sound('add'); haptic('add');
+    var r = _addToCart.apply(this, arguments);
+    var badge = document.getElementById('cart-bar-badge');
+    if (badge) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+    return r;
+  };
+
+  var _removeFromCart = window.removeFromCart;
+  window.removeFromCart = function (i) {
+    sound('remove'); haptic('remove');
+    if (lastCartItemEl) {
+      var el = lastCartItemEl; lastCartItemEl = null;
+      el.style.transition = 'opacity .18s ease, transform .18s ease';
+      el.style.opacity = '0'; el.style.transform = 'translateX(20px)';
+      setTimeout(function () { _removeFromCart(i); }, 180);
+      return;
+    }
+    return _removeFromCart(i);
+  };
+
+  var _beep = window.beep;
+  window.beep = function (n) { if (_beep) _beep(n); sound('notif'); haptic('notif'); };
+
+  function patchPush() {
+    if (!window.firebase || !firebase.database) return;
+    var proto = firebase.database.Reference.prototype;
+    if (proto.push && proto.push.__sd) return;
+    var orig = proto.push;
+    var patched = function (data) {
+      var r = orig.apply(this, arguments);
+      try {
+        var seg = this.path && this.path.segments || [];
+        if (seg[0] === 'orders') r.then(function () { sound('order'); haptic('order'); }, function () {});
+        if (seg[0] === 'reviews') r.then(function () { sound('fav'); haptic('fav'); }, function () {});
+      } catch (e) {}
+      return r;
+    };
+    patched.__sd = true;
+    proto.push = patched;
+  }
+
+  /* ---- Настройки звука и вибрации (в панели 🎨) ---- */
+  function ensureSettings() {
+    if (document.getElementById('sd-settings')) return;
+    var panel = document.querySelector('.utheme-panel');
+    if (!panel) return;
+    var box = document.createElement('div');
+    box.className = 'sd-settings';
+    box.id = 'sd-settings';
+    box.innerHTML =
+      '<div class="sd-title">⚙️ Настройки</div>' +
+      '<div class="sd-row">🔊 Звуки <button class="sd-toggle" id="sd-s-on"></button>' +
+      ' Громк. <input class="sd-range" type="range" min="1" max="10" id="sd-s-vol">' +
+      ' 🔔 Уведом. <button class="sd-toggle" id="sd-s-notif"></button> <button class="sd-test" data-test="add">▶ тест</button></div>' +
+      '<div class="sd-row">📳 Вибрация <button class="sd-toggle" id="sd-h-on"></button>' +
+      ' <select class="sd-select" id="sd-h-int"><option value="1">Слабая</option><option value="2">Средняя</option><option value="3">Сильная</option></select>' +
+      ' <button class="sd-test" data-vib="1">▶ тест</button></div>';
+    panel.appendChild(box);
+
+    function paint() {
+      document.getElementById('sd-s-on').textContent = LS('sd_sound_on', '1') === '1' ? 'Вкл' : 'Выкл';
+      document.getElementById('sd-s-on').classList.toggle('on', LS('sd_sound_on', '1') === '1');
+      document.getElementById('sd-s-notif').textContent = LS('sd_sound_notif', '1') === '1' ? 'Вкл' : 'Выкл';
+      document.getElementById('sd-s-notif').classList.toggle('on', LS('sd_sound_notif', '1') === '1');
+      document.getElementById('sd-s-vol').value = LS('sd_sound_vol', '5');
+      document.getElementById('sd-h-on').textContent = LS('sd_haptic_on', '1') === '1' ? 'Вкл' : 'Выкл';
+      document.getElementById('sd-h-on').classList.toggle('on', LS('sd_haptic_on', '1') === '1');
+      document.getElementById('sd-h-int').value = LS('sd_haptic_int', '2');
+    }
+    paint();
+
+    document.getElementById('sd-s-on').onclick = function () { setLS('sd_sound_on', LS('sd_sound_on', '1') === '1' ? '0' : '1'); paint(); sound('tap'); };
+    document.getElementById('sd-s-notif').onclick = function () { setLS('sd_sound_notif', LS('sd_sound_notif', '1') === '1' ? '0' : '1'); paint(); };
+    document.getElementById('sd-s-vol').oninput = function () { setLS('sd_sound_vol', this.value); sound('tap'); };
+    document.getElementById('sd-h-on').onclick = function () { setLS('sd_haptic_on', LS('sd_haptic_on', '1') === '1' ? '0' : '1'); paint(); haptic('tap'); };
+    document.getElementById('sd-h-int').onchange = function () { setLS('sd_haptic_int', this.value); haptic('tap'); };
+    box.querySelectorAll('.sd-test').forEach(function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        if (b.dataset.test) sound(b.dataset.test);
+        if (b.dataset.vib) haptic('order');
+      };
+    });
+  }
+
+  /* ---- Темы: панель и карточка в админке ---- */
+  var KEY = 'canteen_user_theme';
+
+  function markActive() {
+    var cur = null;
+    try { cur = localStorage.getItem(KEY); } catch (e) {}
+    var btns = document.querySelectorAll('.utheme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-ut') === (cur || 'site'));
+    }
+  }
+
+  function applyTheme(t) {
+    if (t) {
+      document.documentElement.classList.add('theme-anim');
+      setTimeout(function () { document.documentElement.classList.remove('theme-anim'); }, 450);
+      document.body.setAttribute('data-app-theme', t);
+      try { localStorage.setItem(KEY, t); } catch (e) {}
+    } else {
+      document.body.removeAttribute('data-app-theme');
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
+    markActive();
+  }
+
+  function buildRow() {
+    var row = document.createElement('div');
+    row.className = 'utheme-row';
+    var site = document.createElement('button');
+    site.type = 'button';
+    site.className = 'utheme-btn';
+    site.setAttribute('data-ut', 'site');
+    site.textContent = '🎨 Как на сайте';
+    site.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(null); });
+    row.appendChild(site);
+    var THEMES2 = [
+      { id: 'light',  name: 'Светлая',     c: ['#D62300', '#FFFFFF'] },
+      { id: 'modern', name: 'Современная', c: ['#6C5CE7', '#00B8A9'] },
+      { id: 'dark',   name: 'Тёмная',      c: ['#FF7A45', '#15161A'] }
+    ];
+    THEMES2.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'utheme-btn';
+      b.setAttribute('data-ut', t.id);
+      var sw = document.createElement('span');
+      sw.className = 'sw';
+      sw.style.background = 'linear-gradient(135deg,' + t.c[0] + ' 0%,' + t.c[1] + ' 100%)';
+      b.appendChild(sw);
+      b.appendChild(document.createTextNode(t.name));
+      b.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(t.id); });
+      row.appendChild(b);
+    });
+    return row;
+  }
+
+  function injectAdminCard() {
+    if (document.getElementById('utheme-admin')) return;
+    var sec = document.getElementById('admin-sec-design');
+    if (!sec) return;
+    var card = document.createElement('div');
+    card.className = 'utheme-card';
+    card.id = 'utheme-admin';
+    card.innerHTML = '<h3>🎨 Оформление (личное)</h3><p>Личная тема каждого гостя — выбирается на его телефоне и сохраняется только у него. Тема сайта выше остаётся по умолчанию для всех.</p>';
+    card.appendChild(buildRow());
+    sec.appendChild(card);
+  }
+
+  var fab = null, panel = null;
+  function ensureFab() {
+    if (fab) return;
+    fab = document.createElement('button');
+    fab.className = 'utheme-fab';
+    fab.title = 'Оформление';
+    fab.textContent = '🎨';
+    panel = document.createElement('div');
+    panel.className = 'utheme-panel';
+    panel.innerHTML = '<h4>🎨 Оформление</h4>';
+    panel.appendChild(buildRow());
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+    fab.addEventListener('click', function () { panel.classList.toggle('open'); });
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && e.target !== fab) panel.classList.remove('open');
+    });
+  }
+
+  function themeTick() {
+    injectAdminCard();
+    ensureFab();
+    markActive();
+  }
+
+  /* ---- Запуск ---- */
+  try {
+    var savedTheme = localStorage.getItem(KEY);
+    if (savedTheme) document.body.setAttribute('data-app-theme', savedTheme);
+  } catch (e) {}
+
+  function tick() {
+    ensureFavPage();
+    ensureRecBlock();
+    ensureSettings();
+    themeTick();
+    patchPush();
+    decorateCards();
+    buildRecs();
+  }
+  tick();
+  setInterval(tick, 1000);
+  setInterval(buildRecs, 60000);
+})();
+</script>
+</body>
+</html>
