@@ -691,523 +691,6 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
 .delivery-note{font-size:13px;color:var(--muted);margin-top:4px;}
 </style>
 </head>
-<body data-theme="bk">
-
-<!-- SPLASH SCREEN -->
-<div id="splash">
-    <div class="sp-logo">🍲</div>
-    <div class="sp-title">Столовая Дома</div>
-    <div class="sp-line"></div>
-</div>
-
-<div class="container">
-    <!-- ШАПКА -->
-    <header id="site-header">
-        <div class="hdr-top">
-            <div class="hdr-left">
-                <span id="site-avatar" class="site-avatar">🍲</span>
-                <div class="hdr-brand">
-                    <h1>Столовая Дома</h1>
-                </div>
-            </div>
-            <div class="hdr-icons">
-                <button class="icon-btn" id="bell-btn" title="Уведомления" onclick="toggleNotifPanel()">🔔
-                    <span class="bell-badge" id="bell-badge">0</span>
-                </button>
-                <button class="icon-btn" id="profile-btn" title="Профиль" onclick="openProfileModal()">👤</button>
-            </div>
-        </div>
-        <p id="site-welcome">Добро пожаловать домой! Выбирайте блюда — всё свежее и с любовью 💛</p>
-        <div class="open-hours">🕘 Работаем с 9:00 до 22:00</div>
-    </header>
-
-    <!-- ПАНЕЛЬ УВЕДОМЛЕНИЙ -->
-    <div id="notif-panel" style="display:none;"></div>
-
-    <div id="sync-banner" class="sync-banner">📴 Локальный режим</div>
-
-    <div id="closed-banner" class="closed-banner">
-        🚪 Извините, столовая сейчас закрыта
-        <div class="cb-sub">Заказы принимаются с 9:00 до 22:00. Загляните позже — будем рады! 💛</div>
-    </div>
-
-    <div id="notif-banner" class="notif-banner"></div>
-    <div id="notif-permission" class="notif-permission">
-        🔔 Включите уведомления — так вы узнаете о готовности заказа!
-        <button onclick="requestNotificationPermission()">Включить</button>
-    </div>
-
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
-    <nav>
-        <button id="tab-menu" class="active" onclick="showTab('menu')"><span class="nav-ico">🍽</span>Меню</button>
-        <button id="tab-cart" onclick="showTab('cart')"><span class="nav-ico">🛒</span>Корзина</button>
-        <button id="tab-orders" onclick="showTab('orders')"><span class="nav-ico">📋</span>Заказы</button>
-        <button id="tab-admin" onclick="showTab('admin')"><span class="nav-ico">🔐</span>Админ</button>
-    </nav>
-
-    <!-- МЕНЮ -->
-    <div id="page-menu" class="page active">
-        <div id="blocks-container"></div>
-
-        <div class="card">
-            <h2>🍽 Меню</h2>
-            <div class="menu-layout">
-                <aside class="cat-sidebar" id="cat-sidebar"></aside>
-                <div class="menu-col">
-                    <div class="cat-tabs" id="cat-tabs"></div>
-                    <div class="menu-grid" id="menu-container">
-                        <div class="muted">Загрузка меню...</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>✍️ Заказать своё блюдо</h2>
-            <p>Хочешь что-то особенное? Напиши, что приготовить!</p>
-            <div class="form-group">
-                <label>Название блюда</label>
-                <input type="text" id="custom-name" placeholder="Например: Блины с икрой">
-            </div>
-            <div class="form-group">
-                <label>Как готовить / пожелания</label>
-                <input type="text" id="custom-note" placeholder="Например: тонкие блинчики, сметана сверху">
-            </div>
-            <div class="form-group">
-                <label>Количество (порций)</label>
-                <input type="number" id="custom-qty" value="1" min="1">
-            </div>
-            <button class="btn btn-primary" onclick="addCustomToCart()">Добавить в заказ 🍽️</button>
-        </div>
-
-        <!-- ОТЗЫВЫ -->
-        <div class="card" id="reviews-card">
-            <h2>⭐ Отзывы</h2>
-            <div class="rating-summary">
-                <div class="rating-big" id="rating-big">—</div>
-                <div>
-                    <div class="rating-stars" id="rating-stars"></div>
-                    <div class="rating-count" id="rating-count">Пока нет отзывов</div>
-                </div>
-            </div>
-            <button class="btn btn-outline" style="width:100%;" onclick="openReviewsList()">Посмотреть все отзывы 💬</button>
-        </div>
-    </div>
-
-    <!-- КОРЗИНА -->
-    <div id="page-cart" class="page">
-        <div class="card">
-            <button class="btn cart-back" onclick="showTab('menu')">← Назад в меню</button>
-            <h2>🛒 Ваш заказ <span class="muted" style="padding:0;font-size:14px;">· всё бесплатно 💛</span></h2>
-
-            <div id="cart-empty" class="cart-empty" style="display:none;">
-                <div class="big">🛒</div>
-                <p>Ваша корзина пока пуста</p>
-                <button class="btn btn-primary" onclick="showTab('menu')">Перейти к меню 🍽️</button>
-            </div>
-
-            <div id="cart-items"></div>
-            <div class="cart-total-row" id="cart-total-row">
-                <span>Всего позиций:</span>
-                <span id="cart-total">0</span>
-            </div>
-
-            <div id="checkout-block">
-                <div class="form-group" style="margin-top:12px;">
-                    <label>Ваше имя</label>
-                    <input type="text" id="customer-name" placeholder="Кто заказывает?" value="">
-                </div>
-                <div class="form-group">
-                    <label>Комментарий (когда подать, пожелания)</label>
-                    <input type="text" id="customer-comment" placeholder="Например: к обеду в 13:00">
-                </div>
-                <div class="form-group">
-                    <label>Как получите заказ?</label>
-                    <div class="mode-row">
-                        <button id="mode-dinein" class="btn btn-outline active" onclick="setMode('В заведении')">🏠 В заведении</button>
-                        <button id="mode-takeaway" class="btn btn-outline" onclick="setMode('С собой')">🥡 С собой</button>
-                        <button id="mode-delivery" class="btn btn-outline" onclick="setMode('Доставка')">🚚 Доставка</button>
-                    </div>
-                </div>
-                <div class="form-group" id="delivery-group" style="display:none;">
-                    <label>Куда доставить?</label>
-                    <input type="text" id="delivery-address" placeholder="Например: ул. Ленина 5, кв. 12, 2 этаж">
-                    <div class="delivery-note">🚚 Доставка платная — 10 ₽, добавляется к заказу.</div>
-                </div>
-                <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Подтвердить заказ ✅</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОИ ЗАКАЗЫ -->
-    <div id="page-orders" class="page">
-        <div class="card">
-            <h2>📋 Мои заказы</h2>
-            <div id="my-orders-container"><div class="muted">Загрузка заказов...</div></div>
-        </div>
-    </div>
-
-    <!-- АДМИН -->
-    <div id="page-admin" class="page">
-        <div class="card" id="admin-login">
-            <h2>🔐 Вход для администратора</h2>
-            <div class="form-group">
-                <label>Пароль</label>
-                <input type="password" id="admin-password" placeholder="Введите пароль">
-            </div>
-            <button class="btn btn-primary" onclick="loginAdmin()">Войти</button>
-        </div>
-
-        <div id="admin-content" style="display:none;">
-            <div class="card">
-                <h2>⚙️ Панель администратора</h2>
-
-                <div class="admin-tabs">
-                    <button id="atab-orders" class="admin-tab-btn active" onclick="showAdminTab('orders')">📦 Заказы</button>
-                    <button id="atab-menu" class="admin-tab-btn" onclick="showAdminTab('menu')">📖 Меню</button>
-                    <button id="atab-design" class="admin-tab-btn" onclick="showAdminTab('design')">🎨 Оформление</button>
-                </div>
-
-                <!-- ЗАКАЗЫ -->
-                <div id="admin-sec-orders" class="admin-sec active">
-                    <div class="shop-status-box">
-                        <div class="ss-title">🚪 Режим работы заведения</div>
-                        <div id="shop-status-text" class="ss-title">🕘 Открыто по часам работы (9:00 – 22:00)</div>
-                        <div class="shop-status-btns">
-                            <button class="btn btn-outline" onclick="setShopState('auto')">🕘 По часам</button>
-                            <button class="btn btn-success" onclick="setShopState('open')">✅ Открыть сейчас</button>
-                            <button class="btn btn-danger" onclick="setShopState('closed')">🚪 Закрыть сейчас</button>
-                        </div>
-                    </div>
-
-                    <h3>📦 Заказы</h3>
-                    <button class="btn btn-danger" style="margin-bottom:12px;" onclick="clearCompleted()">🗑 Очистить завершённые</button>
-                    <div id="admin-orders-container"><div class="muted">Загрузка заказов...</div></div>
-                </div>
-
-                <!-- МЕНЮ -->
-                <div id="admin-sec-menu" class="admin-sec">
-                    <h3>📖 Меню</h3>
-                    <p class="muted" style="padding:0;">У каждого блюда можно выключить наличие — оно останется в меню, но заказать его нельзя.</p>
-                    <div id="admin-menu-list"></div>
-                    <hr class="lux-hr">
-                    <h4 style="margin:0 0 10px 0;">Добавить блюдо</h4>
-                    <div class="form-group">
-                        <label>Название блюда</label>
-                        <input type="text" id="item-name" placeholder="Например: Борщ">
-                    </div>
-                    <div class="form-group">
-                        <label>Описание</label>
-                        <input type="text" id="item-desc" placeholder="Например: с пампушками и сметаной">
-                    </div>
-                    <div class="form-group">
-                        <label>Фото блюда</label>
-                        <input type="file" id="item-photo" accept="image/*" onchange="previewItemPhoto(this)">
-                        <div id="photo-preview" style="margin-top:8px;"></div>
-                        <input type="text" id="item-photo-url" placeholder="…или вставьте ссылку на картинку (https://...)">
-                    </div>
-                    <div class="form-group">
-                        <label>Эмодзи (если фото нет)</label>
-                        <input type="text" id="item-emoji" placeholder="🍲">
-                    </div>
-                    <div class="form-group">
-                        <label>Категория</label>
-                        <select id="item-category">
-                            <option value="Первые блюда">Первые блюда</option>
-                            <option value="Вторые блюда">Вторые блюда</option>
-                            <option value="Салаты">Салаты</option>
-                            <option value="Закуски">Закуски</option>
-                            <option value="Соусы">Соусы</option>
-                            <option value="Завтраки">Завтраки</option>
-                            <option value="Десерты">Десерты</option>
-                            <option value="Напитки">Напитки</option>
-                            <option value="Выпечка">Выпечка</option>
-                        </select>
-                    </div>
-                    <button class="btn btn-primary" onclick="addMenuItem()">Добавить блюдо ➕</button>
-
-                    <hr class="lux-hr">
-
-                    <h3>🎁 Комбо</h3>
-                    <p class="muted" style="padding:0;">Соберите набор из блюд меню — гость сможет убрать что-то или добавить.</p>
-                    <div id="admin-combo-list"></div>
-                    <div class="form-group">
-                        <label>Название комбо</label>
-                        <input type="text" id="combo-name" placeholder="Например: Обеденный набор">
-                    </div>
-                    <div class="form-group">
-                        <label>Эмодзи комбо</label>
-                        <input type="text" id="combo-emoji" placeholder="🎁">
-                    </div>
-                    <div class="form-group">
-                        <label>Отметьте блюда в составе комбо</label>
-                        <div id="combo-items-picker" class="combo-check-list"><div class="muted" style="padding:5px 0;">Загрузка меню...</div></div>
-                    </div>
-                    <button class="btn btn-primary" onclick="addCombo()">Создать комбо 🎁</button>
-                </div>
-
-                <!-- ОФОРМЛЕНИЕ -->
-                <div id="admin-sec-design" class="admin-sec">
-                    <h3>🖼 Обложка сайта</h3>
-                    <p class="muted" style="padding:0;">Картинка-фон шапки. Видна всем гостям.</p>
-                    <div class="form-group">
-                        <label>Загрузить с компьютера</label>
-                        <input type="file" id="site-cover-input" accept="image/*" onchange="uploadCover(this)">
-                    </div>
-                    <div class="form-group">
-                        <label>…или ссылка на картинку</label>
-                        <input type="text" id="cover-url" placeholder="https://...">
-                        <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveCoverUrl()">Поставить обложку по ссылке</button>
-                    </div>
-                    <img id="cover-preview" class="cover-preview" alt="">
-                    <button class="btn btn-small btn-danger" style="margin-top:8px;" onclick="removeCover()">Убрать обложку</button>
-
-                    <hr class="lux-hr">
-
-                    <h3>🎨 Тема сайта</h3>
-                    <p class="muted" style="padding:0;">Выбранную тему увидят все гости сайта.</p>
-                    <div class="theme-grid" id="theme-grid"></div>
-
-                    <hr class="lux-hr">
-
-                    <h3>🖼 Аватарка и приветствие</h3>
-                    <div class="form-group">
-                        <label>Аватарка сайта (кружок в шапке)</label>
-                        <input type="file" id="site-avatar-input" accept="image/*" onchange="uploadAvatar(this)">
-                        <button class="btn btn-small btn-danger" onclick="removeAvatar()" style="margin-top:6px;">Убрать аватарку</button>
-                    </div>
-                    <div class="form-group">
-                        <label>Приветствие в шапке</label>
-                        <input type="text" id="edit-welcome" placeholder="Текст приветствия">
-                        <button class="btn btn-small btn-primary" style="margin-top:6px;" onclick="saveWelcome()">Сохранить приветствие</button>
-                    </div>
-
-                    <hr class="lux-hr">
-
-                    <h3>📌 Свои карточки (объявления)</h3>
-                    <p class="muted" style="padding:0;">Появятся на странице меню — добавляйте что угодно и когда угодно.</p>
-                    <div id="admin-blocks-list"></div>
-                    <div class="form-group">
-                        <label>Эмодзи</label>
-                        <input type="text" id="block-emoji" placeholder="📌">
-                    </div>
-                    <div class="form-group">
-                        <label>Заголовок</label>
-                        <input type="text" id="block-title" placeholder="Например: Блюдо дня!">
-                    </div>
-                    <div class="form-group">
-                        <label>Текст</label>
-                        <textarea id="block-text" rows="2" placeholder="Например: сегодня печём пирожки с капустой 🥟"></textarea>
-                    </div>
-                    <button class="btn btn-primary" onclick="addBlock()">Добавить карточку ➕</button>
-                </div>
-
-                <p style="margin-top:15px;"><button class="btn btn-outline" onclick="logoutAdmin()">Выйти из админки</button></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛКА ПРОФИЛЯ -->
-    <div id="profile-modal" class="edit-modal">
-        <div class="card">
-            <h2>👤 Профиль</h2>
-            <div class="form-group">
-                <label>Ваше имя (для заказов)</label>
-                <input type="text" id="profile-name" placeholder="Как вас зовут?">
-            </div>
-            <div class="rating-count" id="profile-stats" style="margin-bottom:12px;"></div>
-            <button class="btn btn-primary" onclick="saveProfile()">Сохранить ✅</button>
-            <button class="btn btn-outline" onclick="closeProfileModal()">Закрыть</button>
-        </div>
-    </div>
-
-    <!-- ОКНО НАСТРОЙКИ НАПИТКА -->
-    <div id="drink-modal" class="drink-modal">
-        <div class="card">
-            <h2 id="drink-modal-title">☕ Настройки напитка</h2>
-            <div class="form-group">
-                <label>🥤 Размер кружки</label>
-                <select id="opt-cup">
-                    <option>Маленькая кружка</option>
-                    <option selected>Средняя кружка</option>
-                    <option>Большая кружка</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>🧊 Лёд</label>
-                <select id="opt-ice">
-                    <option>Без льда</option>
-                    <option selected>Немного льда</option>
-                    <option>Много льда</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>🍬 Сахар</label>
-                <select id="opt-sugar">
-                    <option>Без сахара</option>
-                    <option>1 ложка сахара</option>
-                    <option selected>2 ложки сахара</option>
-                    <option>3 ложки сахара</option>
-                    <option>4 ложки сахара</option>
-                    <option>5 ложек сахара</option>
-                </select>
-            </div>
-            <div class="form-group" id="milk-group" style="display:none;">
-                <label>🥛 Молоко</label>
-                <select id="opt-milk">
-                    <option>Без молока</option>
-                    <option selected>Немного молока</option>
-                    <option>Много молока</option>
-                </select>
-            </div>
-            <div class="form-group" id="tea-group" style="display:none;">
-                <label>🌿 Добавки к чаю</label>
-                <div class="check-row"><input type="checkbox" id="tea-lemon"><label for="tea-lemon" style="margin:0;font-weight:400;">🍋 Лимон</label></div>
-                <div class="check-row"><input type="checkbox" id="tea-mint"><label for="tea-mint" style="margin:0;font-weight:400;">🌿 Мята</label></div>
-                <div class="check-row"><input type="checkbox" id="tea-honey"><label for="tea-honey" style="margin:0;font-weight:400;">🍯 Мёд</label></div>
-                <div class="check-row"><input type="checkbox" id="tea-ginger"><label for="tea-ginger" style="margin:0;font-weight:400;">🫚 Имбирь</label></div>
-                <div class="check-row"><input type="checkbox" id="tea-bergamot"><label for="tea-bergamot" style="margin:0;font-weight:400;">🍊 Бергамот</label></div>
-            </div>
-            <button class="btn btn-primary" onclick="confirmDrink()">Добавить в заказ 🍽️</button>
-            <button class="btn btn-outline" onclick="closeDrinkModal()">Отмена</button>
-        </div>
-    </div>
-
-    <!-- ОКНО ВЫБОРА ПОРЦИИ -->
-    <div id="portion-modal" class="portion-modal">
-        <div class="card">
-            <h2 id="portion-modal-title">🍲 Порция</h2>
-            <p class="muted" style="padding:0;">Выберите размер порции:</p>
-            <div class="portion-btns">
-                <button class="portion-btn" onclick="confirmPortion('Маленькая порция')">🥣 Маленькая</button>
-                <button class="portion-btn" onclick="confirmPortion('Средняя порция')">🍲 Средняя</button>
-                <button class="portion-btn" onclick="confirmPortion('Большая порция')">🍛 Большая</button>
-            </div>
-            <button class="btn btn-outline" onclick="closePortionModal()">Отмена</button>
-        </div>
-    </div>
-
-    <!-- ОКНО КОМБО -->
-    <div id="combo-modal" class="combo-modal">
-        <div class="card">
-            <h2 id="combo-modal-title">🎁 Комбо</h2>
-            <div id="combo-body"></div>
-            <button class="btn btn-primary" onclick="confirmCombo()">Добавить в заказ 🍽️</button>
-            <button class="btn btn-outline" onclick="closeComboModal()">Отмена</button>
-        </div>
-    </div>
-
-    <!-- ОКНО РЕДАКТИРОВАНИЯ БЛЮДА -->
-    <div id="edit-modal" class="edit-modal">
-        <div class="card">
-            <h2>✎ Редактирование блюда</h2>
-            <div class="form-group">
-                <label>Название блюда</label>
-                <input type="text" id="edit-name">
-            </div>
-            <div class="form-group">
-                <label>Описание</label>
-                <input type="text" id="edit-desc">
-            </div>
-            <div class="form-group">
-                <label>Эмодзи (если фото нет)</label>
-                <input type="text" id="edit-emoji">
-            </div>
-            <div class="form-group">
-                <label>Категория</label>
-                <select id="edit-category">
-                    <option value="Первые блюда">Первые блюда</option>
-                    <option value="Вторые блюда">Вторые блюда</option>
-                    <option value="Салаты">Салаты</option>
-                    <option value="Закуски">Закуски</option>
-                    <option value="Соусы">Соусы</option>
-                    <option value="Завтраки">Завтраки</option>
-                    <option value="Десерты">Десерты</option>
-                    <option value="Напитки">Напитки</option>
-                    <option value="Выпечка">Выпечка</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Наличие</label>
-                <div class="check-row"><input type="checkbox" id="edit-soldout"><label for="edit-soldout" style="margin:0;font-weight:400;">⛔ Нет в наличии (скрыть из заказа)</label></div>
-            </div>
-            <div class="form-group">
-                <label>Текущее фото</label>
-                <img id="edit-photo-preview" class="review-photo-preview" alt="">
-                <input type="file" id="edit-photo" accept="image/*" onchange="previewEditPhoto(this)" style="margin-top:8px;">
-                <input type="text" id="edit-photo-url" placeholder="…или ссылка на картинку (https://...)" style="margin-top:8px;">
-                <button class="btn btn-danger btn-small" style="margin-top:8px;" onclick="removeEditPhoto()">Убрать фото</button>
-            </div>
-            <button class="btn btn-success" onclick="saveEdit()">Сохранить изменения ✅</button>
-            <button class="btn btn-outline" onclick="closeEditModal()">Отмена</button>
-        </div>
-    </div>
-
-    <!-- ОКНО ОЦЕНКИ ЗАКАЗА -->
-    <div id="review-modal" class="review-modal">
-        <div class="card">
-            <h2 id="review-title">⭐ Оценить заказ</h2>
-            <div class="form-group">
-                <label>Ваша оценка</label>
-                <div class="star-row" id="review-stars"></div>
-                <div class="rating-count" id="review-star-hint">Выберите звёзды</div>
-            </div>
-            <div class="form-group">
-                <label>Комментарий (не обязательно)</label>
-                <textarea id="review-text" rows="3" placeholder="Что понравилось? Что можно улучшить?"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Фото (не обязательно)</label>
-                <input type="file" id="review-photo" accept="image/*" onchange="previewReviewPhoto(this)">
-                <img id="review-photo-preview" class="review-photo-preview" alt="">
-            </div>
-            <button class="btn btn-success" onclick="submitReview()">Отправить отзыв ✅</button>
-            <button class="btn btn-outline" onclick="closeReviewModal()">Отмена</button>
-        </div>
-    </div>
-
-    <!-- ОКНО ВСЕХ ОТЗЫВОВ -->
-    <div id="reviews-modal" class="reviews-modal">
-        <div class="card">
-            <h2>💬 Все отзывы</h2>
-            <div class="rating-summary" style="margin-bottom:14px;">
-                <div class="rating-big" id="reviews-modal-big">—</div>
-                <div>
-                    <div class="rating-stars" id="reviews-modal-stars"></div>
-                    <div class="rating-count" id="reviews-modal-count"></div>
-                </div>
-            </div>
-            <div id="reviews-list"></div>
-            <button class="btn btn-outline" onclick="closeReviewsList()">Закрыть</button>
-        </div>
-    </div>
-
-    <!-- ОКНО «ЧТО ДОБАВИТЬ К БЛЮДУ?» -->
-    <div id="suggest-modal" class="suggest-modal">
-        <div class="card">
-            <h2 id="suggest-title">🍽 Что добавить?</h2>
-            <div id="suggest-list"></div>
-            <button class="btn btn-outline" onclick="closeSuggestModal()">Нет, спасибо ✋</button>
-            <button class="btn btn-success" onclick="closeSuggestModal(); goToCart();">Перейти к корзине 🛒</button>
-        </div>
-    </div>
-
-    <!-- ОКНО УСПЕШНОГО ЗАКАЗА -->
-    <div id="success-overlay" class="success-overlay">
-        <div class="success-check">✓</div>
-        <div class="success-title" id="success-title">Заказ оформлен!</div>
-        <div class="success-sub" id="success-sub"></div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="closeSuccess()">Отлично 💛</button>
-    </div>
-
-    <footer>🍲 Столовая Дома · готовим с любовью 💛 · с 9:00 до 22:00</footer>
-</div>
-
-<!-- НИЖНЯЯ КНОПКА КОРЗИНЫ -->
-<div id="cart-bar" class="cart-bar">
-    <span class="cb-info">🛒 Собрано: <span id="cart-bar-count">0</span> порций</span>
-    <button class="cb-go" onclick="goToCart()">Корзина <span class="cb-badge" id="cart-bar-badge">0</span></button>
-</div>
 <script>
 // ================== НАСТРОЙКИ ==================
 const ADMIN_PASSWORD = "020513";
@@ -1420,13 +903,6 @@ function requestNotificationPermission() {
     }
     document.getElementById('notif-permission').style.display = 'none';
 }
-
-document.addEventListener('click', function unlock() {
-    try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === 'suspended') ctx.resume();
-    } catch (e) {}
-}, { once: true });
 
 function checkNotificationPermission() {
     if ('Notification' in window && Notification.permission === 'default') {
@@ -1717,12 +1193,13 @@ function renderBlocksAdmin() {
         container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет своих карточек.</div>';
     }
 }
+</script>
 <script>
 // ---------- Меню ----------
 function loadMenu() {
     const container = document.getElementById('menu-container');
     if (!cloudMode) {
-        container.innerHTML = '<div class="muted">Меню пустое. Войдите в админку и добавьте блюда.</div>';
+        container.innerHTML = '<div class="muted">Меню пустое. Придумайте блюда в админке.</div>';
         return;
     }
     firebase.database().ref('menu').on('value', function(snapshot) {
@@ -1748,97 +1225,33 @@ function loadMenu() {
 function loadCombos() {
     if (!cloudMode) return;
     firebase.database().ref('combos').on('value', function(snapshot) {
-        allCombos = snapshot.val() || {};
-        buildCategoryTabs();
-        renderMenu();
-        if (isAdminLoggedIn) renderAdminComboList();
+        allCombos = загрузка
     });
 }
-
-function renderComboPicker() {
-    const picker = document.getElementById('combo-items-picker');
-    if (!picker) return;
-    picker.innerHTML = '';
-    if (allMenuItems.length === 0) {
-        picker.innerHTML = '<div class="muted" style="padding:5px 0;">Сначала добавьте блюда в меню.</div>';
+<script>
+// ---------- Меню ----------
+function loadMenu() {
+    const container = document.getElementById('menu-container');
+    if (!cloudMode) {
+        container.innerHTML = '<div class="muted">Меню пустое. Войдите в админку и добавьте блюда.</div>';
         return;
     }
-    allMenuItems.forEach(function(item) {
-        const row = document.createElement('div');
-        row.className = 'check-row';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.dataset.itemKey = item._key;
-        const lb = document.createElement('label');
-        lb.style.cssText = 'margin:0;font-weight:400;';
-        lb.textContent = (item.emoji ? item.emoji + ' ' : '') + item.name + ' (' + (item.category || 'Другое') + ')' + (item.soldOut ? ' ⛔' : '');
-        row.appendChild(cb);
-        row.appendChild(lb);
-        picker.appendChild(row);
-    });
-}
-
-function addCombo() {
-    if (!isAdminLoggedIn) return;
-    const name = document.getElementById('combo-name').value.trim();
-    const emoji = document.getElementById('combo-emoji').value.trim() || '🎁';
-    const picked = [];
-    document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
-        if (cb.checked) picked.push(cb.dataset.itemKey);
-    });
-    if (!name) { alert("Напишите название комбо 🙂"); return; }
-    if (picked.length < 2) { alert("В комбо должно быть хотя бы два блюда 🙂"); return; }
-    if (cloudMode) {
-        const itemsObj = {};
-        picked.forEach(function(k) { itemsObj[k] = true; });
-        firebase.database().ref('combos').push({ name: name, emoji: emoji, items: itemsObj }).then(function() {
-            document.getElementById('combo-name').value = '';
-            document.getElementById('combo-emoji').value = '';
-            document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
-                cb.checked = false;
+    firebase.database().ref('menu').on('value', function(snapshot) {
+        const menu = snapshot.val();
+        allMenuItems = [];
+        if (menu) {
+            Object.keys(menu).forEach(function(key) {
+                const item = menu[key];
+                item._key = key;
+                allMenuItems.push(item);
             });
-        });
-    }
-}
-
-function removeCombo(key) {
-    if (cloudMode) firebase.database().ref('combos/' + key).remove();
-}
-
-function renderAdminComboList() {
-    const container = document.getElementById('admin-combo-list');
-    if (!container) return;
-    container.innerHTML = '';
-    const keys = Object.keys(allCombos);
-    if (keys.length === 0) {
-        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет комбо.</div>';
-    }
-    keys.forEach(function(k) {
-        const c = allCombos[k];
-        const div = document.createElement('div');
-        div.className = 'admin-item';
-        const e = document.createElement('span');
-        e.className = 'a-emoji';
-        e.textContent = c.emoji || '🎁';
-        const grow = document.createElement('div');
-        grow.className = 'grow';
-        grow.innerHTML = '<strong></strong><br><span></span>';
-        grow.querySelector('strong').textContent = c.name;
-        const names = Object.keys(c.items || {}).map(function(ik) {
-            const it = allMenuItems.find(function(m) { return m._key === ik; });
-            return it ? (it.soldOut ? it.name + ' ⛔' : it.name) : '';
-        }).filter(Boolean);
-        grow.querySelector('span').textContent = names.join(' + ') || '(состав пуст)';
-        const del = document.createElement('button');
-        del.className = 'btn btn-danger btn-small';
-        del.textContent = 'Удалить';
-        del.onclick = function() {
-            if (confirm("Удалить комбо «" + c.name + "»?")) removeCombo(k);
-        };
-        div.appendChild(e);
-        div.appendChild(grow);
-        div.appendChild(del);
-        container.appendChild(div);
+        }
+        buildCategoryTabs();
+        renderMenu();
+        if (isAdminLoggedIn) {
+            renderAdminMenuList();
+            renderComboPicker();
+        }
     });
 }
 
@@ -1999,6 +1412,105 @@ function renderMenu() {
             container.appendChild(div);
         });
     }
+}
+</script>
+<script>
+// ---------- Комбо ----------
+function loadCombos() {
+    if (!cloudMode) return;
+    firebase.database().ref('combos').on('value', function(snapshot) {
+        allCombos = snapshot.val() || {};
+        buildCategoryTabs();
+        renderMenu();
+        if (isAdminLoggedIn) renderAdminComboList();
+    });
+}
+
+function renderComboPicker() {
+    const picker = document.getElementById('combo-items-picker');
+    if (!picker) return;
+    picker.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        picker.innerHTML = '<div class="muted" style="padding:5px 0;">Сначала добавьте блюда в меню.</div>';
+        return;
+    }
+    allMenuItems.forEach(function(item) {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.itemKey = item._key;
+        const lb = document.createElement('label');
+        lb.style.cssText = 'margin:0;font-weight:400;';
+        lb.textContent = (item.emoji ? item.emoji + ' ' : '') + item.name + ' (' + (item.category || 'Другое') + ')' + (item.soldOut ? ' ⛔' : '');
+        row.appendChild(cb);
+        row.appendChild(lb);
+        picker.appendChild(row);
+    });
+}
+
+function addCombo() {
+    if (!isAdminLoggedIn) return;
+    const name = document.getElementById('combo-name').value.trim();
+    const emoji = document.getElementById('combo-emoji').value.trim() || '🎁';
+    const picked = [];
+    document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
+        if (cb.checked) picked.push(cb.dataset.itemKey);
+    });
+    if (!name) { alert("Напишите название комбо 🙂"); return; }
+    if (picked.length < 2) { alert("В комбо должно быть хотя бы два блюда 🙂"); return; }
+    if (cloudMode) {
+        const itemsObj = {};
+        picked.forEach(function(k) { itemsObj[k] = true; });
+        firebase.database().ref('combos').push({ name: name, emoji: emoji, items: itemsObj }).then(function() {
+            document.getElementById('combo-name').value = '';
+            document.getElementById('combo-emoji').value = '';
+            document.querySelectorAll('#combo-items-picker input[type="checkbox"]').forEach(function(cb) {
+                cb.checked = false;
+            });
+        });
+    }
+}
+
+function removeCombo(key) {
+    if (cloudMode) firebase.database().ref('combos/' + key).remove();
+}
+
+function renderAdminComboList() {
+    const container = document.getElementById('admin-combo-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const keys = Object.keys(allCombos);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет комбо.</div>';
+    }
+    keys.forEach(function(k) {
+        const c = allCombos[k];
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        const e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = c.emoji || '🎁';
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = c.name;
+        const names = Object.keys(c.items || {}).map(function(ik) {
+            const it = allMenuItems.find(function(m) { return m._key === ik; });
+            return it ? (it.soldOut ? it.name + ' ⛔' : it.name) : '';
+        }).filter(Boolean);
+        grow.querySelector('span').textContent = names.join(' + ') || '(состав пуст)';
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = 'Удалить';
+        del.onclick = function() {
+            if (confirm("Удалить комбо «" + c.name + "»?")) removeCombo(k);
+        };
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
 }
 
 // ---------- Окно комбо ----------
@@ -2191,7 +1703,8 @@ function confirmCombo() {
         alert("Комбо добавлено в заказ: " + added + " поз. 🎁");
     }
 }
-
+</script>
+<script>
 // ---------- Окно выбора порции ----------
 function openPortionModal(name) {
     portionPendingName = name;
@@ -2392,6 +1905,42 @@ function saveEdit() {
         });
     }
 }
+
+// ---------- Фото ----------
+function compressImage(file, maxSize, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            const scale = Math.min(1, maxSize / Math.max(w, h));
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/jpeg', 0.6));
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function previewItemPhoto(input) {
+    const preview = document.getElementById('photo-preview');
+    pendingPhoto = null;
+    preview.innerHTML = '';
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 500, function(dataURL) {
+        pendingPhoto = dataURL;
+        const img = document.createElement('img');
+        img.src = dataURL;
+        img.style.cssText = 'max-width:120px;border-radius:12px;';
+        preview.appendChild(img);
+    });
+}
+</script>
 <script>
 // ---------- Отзывы ----------
 function starsText(n) {
@@ -2603,41 +2152,6 @@ function submitReview() {
     }
 }
 
-// ---------- Фото ----------
-function compressImage(file, maxSize, callback) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            let w = img.width, h = img.height;
-            const scale = Math.min(1, maxSize / Math.max(w, h));
-            w = Math.round(w * scale);
-            h = Math.round(h * scale);
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/jpeg', 0.6));
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-}
-
-function previewItemPhoto(input) {
-    const preview = document.getElementById('photo-preview');
-    pendingPhoto = null;
-    preview.innerHTML = '';
-    if (!input.files || !input.files[0]) return;
-    compressImage(input.files[0], 500, function(dataURL) {
-        pendingPhoto = dataURL;
-        const img = document.createElement('img');
-        img.src = dataURL;
-        img.style.cssText = 'max-width:120px;border-radius:12px;';
-        preview.appendChild(img);
-    });
-}
-
 // ---------- Корзина ----------
 function addToCart(name, qty, note) {
     note = note || '';
@@ -2658,6 +2172,18 @@ function addToCart(name, qty, note) {
         void badge.offsetWidth;
         badge.classList.add('bump');
     }
+}
+
+function addCustomToCart() {
+    const name = document.getElementById('custom-name').value.trim();
+    const note = document.getElementById('custom-note').value.trim();
+    const qty = parseInt(document.getElementById('custom-qty').value, 10) || 1;
+    if (!name) { alert("Напишите название блюда 🙂"); return; }
+    addToCart(name, qty, (note ? note + ' · ' : '') + 'своё блюдо ✍️');
+    document.getElementById('custom-name').value = '';
+    document.getElementById('custom-note').value = '';
+    document.getElementById('custom-qty').value = '1';
+    alert("«" + name + "» добавлен в заказ ✍️");
 }
 
 function changeQty(index, delta) {
@@ -2708,15 +2234,10 @@ function renderCart(highlightIndex) {
     cart.forEach(function(item, index) {
         const div = document.createElement('div');
         div.className = 'cart-item';
-        if (index === highlightIndex) {
-            const val = div.querySelector;
-            div.style.animation = 'qtyBump .3s ease';
-        }
         const left = document.createElement('div');
         left.className = 'ci-left';
         const nameLine = document.createElement('div');
         let text = item.name + ' × ' + item.qty;
-        if (item.custom) text += ' (своё блюдо)';
         nameLine.textContent = text;
         left.appendChild(nameLine);
         if (item.note) {
@@ -2725,7 +2246,6 @@ function renderCart(highlightIndex) {
             noteLine.textContent = item.note;
             left.appendChild(noteLine);
         }
-        // Кнопки +/−
         const qtyCtl = document.createElement('div');
         qtyCtl.className = 'qty-ctl';
         const minus = document.createElement('button');
@@ -2795,7 +2315,6 @@ function checkout() {
     myName = customerName;
     let comment = document.getElementById('customer-comment').value.trim();
 
-    // Доставка: проверка адреса и пометка в заказе
     if (orderMode === 'Доставка') {
         const addrEl = document.getElementById('delivery-address');
         const deliveryAddress = addrEl ? addrEl.value.trim() : '';
@@ -2884,7 +2403,6 @@ function renderOrderCard(order, forAdmin) {
     if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
     div.innerHTML = html;
 
-    // Прогресс-бар статусов
     div.appendChild(buildProgressBar(status));
 
     (order.items || []).forEach(function(i) {
@@ -2998,7 +2516,6 @@ function myOrdersList() {
     return Object.keys(allOrders)
         .map(function(k) { allOrders[k]._key = k; return allOrders[k]; })
         .filter(function(o) {
-            // Новые заказы — по deviceId. Старые (без deviceId) — по имени.
             if (o.deviceId) return o.deviceId === deviceId;
             return myName && o.customer === myName;
         })
@@ -3030,6 +2547,7 @@ function renderAdminOrders() {
         container.appendChild(renderOrderCard(order, true));
     });
 }
+// Примечание: Luxury Admin Panel (часть 5) заменит renderAdminOrders на премиальную версию
 
 function markStatus(key, status) {
     if (cloudMode) firebase.database().ref('orders/' + key + '/status').set(status);
@@ -3205,7 +2723,7 @@ loadReviews();
 startOrdersListener();
 startSettingsListener();
 
-// Splash: скрыть после загрузки (не дольше 1.6 с)
+// Splash: скрыть после загрузки
 window.addEventListener('load', function() {
     setTimeout(function() {
         document.getElementById('splash').classList.add('hide');
@@ -3651,6 +3169,7 @@ setTimeout(function() {
   tick();
   setInterval(tick, 1000);
 })();
+</script>
 <script>
 /* ============ СЮРПРИЗ ДНЯ: рулетка, коробка, колесо удачи ============ */
 (function () {
@@ -3754,7 +3273,6 @@ setTimeout(function() {
 
   /* ---- звуки: играем через единую люкс-систему ---- */
   function tone(freq, start, dur, vol) {
-    // тонкий тик сюрприза — свои частоты, но с учётом настроек громкости
     if (localStorage.getItem('lux_sound_on') === '0') return;
     try {
       var vol0 = parseFloat(localStorage.getItem('lux_sound_vol') || '0.5') || 0.5;
@@ -4266,6 +3784,157 @@ setTimeout(function() {
   function tick() { ensureBlock(); }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+<script>
+/* ============ LUXURY ADMIN PANEL ============ */
+(function () {
+
+  var CSS = `
+  .lux-admin-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:4px 0 16px; }
+  .las-box { background:#0C0D0F; border:1px solid var(--card-border); border-radius:16px; padding:12px 10px; text-align:center; }
+  .las-ico { font-size:18px; }
+  .las-num { font-size:24px; font-weight:900; color:var(--primary); line-height:1.15; }
+  .las-lbl { font-size:10px; color:var(--muted); font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+  @media (min-width:700px){ .lux-admin-stats { grid-template-columns:repeat(5,1fr); } }
+  #admin-sec-orders h3, #admin-sec-menu h3, #admin-sec-design h3 { color:var(--accent); letter-spacing:.4px; }
+  .admin-item img { width:64px; height:64px; border-radius:14px; border:1px solid rgba(212,175,55,.25); object-fit:cover; }
+  .admin-item { background:#0C0D0F; }
+  .adm-sum { font-size:13px; color:var(--muted); font-weight:600; margin-top:4px; }
+  .adm-detail-btn { margin-top:10px; width:100%; }
+  .adm-details { display:none; border-top:1px dashed #2A2C30; margin-top:10px; padding-top:10px; }
+  .adm-details.open { display:block; animation:cardIn .25s ease; }
+  .adm-head-row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  `;
+
+  var st = document.createElement('style');
+  st.textContent = CSS;
+  document.head.appendChild(st);
+
+  var openDetails = {};
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+
+  function box(ico, lbl, num) {
+    return '<div class="las-box"><div class="las-ico">' + ico + '</div><div class="las-num">' + num + '</div><div class="las-lbl">' + lbl + '</div></div>';
+  }
+
+  function avgRating() {
+    var keys = Object.keys(allReviews);
+    if (keys.length === 0) return '—';
+    var sum = 0;
+    keys.forEach(function(k) { sum += (allReviews[k].rating || 0); });
+    return (sum / keys.length).toFixed(1);
+  }
+
+  function progressHtml(status) {
+    var idx = PROGRESS_STEPS.indexOf(status);
+    var html = '';
+    PROGRESS_STEPS.forEach(function(st2, i) {
+      var cls = 'op-step' + (i < idx ? ' done' : i === idx ? ' current' : '');
+      html += '<div class="' + cls + '"><div class="op-dot">' + (i < idx ? '✓' : (i + 1)) + '</div><div class="op-label">' + st2 + '</div></div>';
+      if (i < PROGRESS_STEPS.length - 1) {
+        html += '<div class="op-line' + (i < idx ? ' done' : '') + '"></div>';
+      }
+    });
+    return html;
+  }
+
+  function adminOrderHtml(order) {
+    var status = order.status || 'Принят';
+    var mode = order.mode || 'В заведении';
+    var modeClass = mode === 'С собой' ? 'mode-takeaway' : mode === 'Доставка' ? 'mode-delivery' : 'mode-dinein';
+    var items = order.items || [];
+    var totalQty = items.reduce(function(s, i) { return s + (i.qty || 1); }, 0);
+
+    var html = '<div class="order-card' + (status === 'Готов к выдаче' ? ' card-ready' : '') + '">';
+    html += '<div class="adm-head-row">';
+    html += '<span class="code-tag">Заказ ' + esc(order.code || 'F—') + '</span>';
+    html += '<span class="status-tag st-' + status + '">' + esc(status) + '</span>';
+    html += '</div>';
+    html += '<div class="adm-sum">' + esc(order.customer || 'Гость') + ' · ' + esc(order.timestamp || '') +
+        ' · <span class="mode-tag ' + modeClass + '">' + esc(mode) + '</span></div>';
+    if (order.readyTime) html += '<div class="adm-sum">⏰ Будет готов: <span class="ready-time">' + esc(order.readyTime) + '</span></div>';
+    if (order.comment) html += '<div class="adm-sum">💬 ' + esc(order.comment) + '</div>';
+
+    html += '<div class="ord-progress">' + progressHtml(status) + '</div>';
+
+    html += '<button class="btn btn-outline btn-small adm-detail-btn" data-open="' + order._key + '">📋 Подробнее · ' + totalQty + ' порций</button>';
+
+    html += '<div class="adm-details' + (openDetails[order._key] ? ' open' : '') + '" id="det-' + order._key + '">';
+    items.forEach(function(i) {
+        html += '<div class="item-line">🍲 ' + esc(i.name) + ' × ' + i.qty + (i.note ? ' — ' + esc(i.note) : '') + '</div>';
+    });
+    html += '<div class="status-btns">';
+    STATUS_LIST.forEach(function(st3) {
+        html += '<button class="status-btn st-' + st3 + '" data-set="' + st3 + '" data-key="' + order._key + '"' +
+            (st3 === status ? ' style="outline:3px solid rgba(212,175,55,.5)"' : '') + '>' + st3 + '</button>';
+    });
+    html += '</div>';
+    html += '<div class="ready-row"><input type="time" value="' + esc(order.readyTime || '') + '" data-rt="' + order._key + '">' +
+        '<button class="btn btn-success btn-small" data-rtset="' + order._key + '">⏰ Указать время готовности</button></div>';
+    html += '</div></div>';
+    return html;
+  }
+
+  window.renderAdminOrders = function() {
+    var container = document.getElementById('admin-orders-container');
+    if (!container) return;
+    var list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; }).reverse();
+    var active = list.filter(function(o) { return (o.status || 'Принят') !== 'Завершён'; }).length;
+    var done = list.length - active;
+
+    // сигнатура: перерисовываем только при реальном изменении — без мерцания
+    var sig = list.map(function(o) { return o._key + ':' + (o.status || '') + ':' + (o.readyTime || ''); }).join('|') +
+        '#' + allMenuItems.length + '/' + Object.keys(allReviews).length;
+    if (container.dataset.sig === sig) return;
+    container.dataset.sig = sig;
+
+    var html = '<div class="lux-admin-stats">' +
+        box('📦', 'Заказов', list.length) +
+        box('⏳', 'Активных', active) +
+        box('✅', 'Завершённых', done) +
+        box('🍲', 'Блюд в меню', allMenuItems.length) +
+        box('⭐', 'Оценка', avgRating()) +
+        '</div>';
+
+    if (list.length === 0) {
+        container.innerHTML = html + '<div class="muted">Заказов пока нет.</div>';
+        return;
+    }
+
+    list.forEach(function(order) { html += adminOrderHtml(order); });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.adm-detail-btn').forEach(function(btn) {
+        btn.onclick = function() {
+            var key = btn.getAttribute('data-open');
+            openDetails[key] = !openDetails[key];
+            var det = document.getElementById('det-' + key);
+            if (det) det.classList.toggle('open', openDetails[key]);
+            btn.textContent = openDetails[key] ? '📋 Свернуть' : '📋 Подробнее · ' +
+                (allOrders[key] && (allOrders[key].items || []).reduce(function(s, i) { return s + (i.qty || 1); }, 0) || 0) + ' порций';
+        };
+        if (openDetails[btn.getAttribute('data-open')]) btn.textContent = '📋 Свернуть';
+    });
+    container.querySelectorAll('.status-btn').forEach(function(btn) {
+        btn.onclick = function() { markStatus(btn.getAttribute('data-key'), btn.getAttribute('data-set')); };
+    });
+    container.querySelectorAll('[data-rtset]').forEach(function(btn) {
+        btn.onclick = function() {
+            var key = btn.getAttribute('data-rtset');
+            var input = container.querySelector('[data-rt="' + key + '"]');
+            if (input && input.value && cloudMode) {
+                firebase.database().ref('orders/' + key + '/readyTime').set(input.value);
+            }
+        };
+    });
+  };
+
 })();
 </script>
 </body>
