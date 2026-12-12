@@ -77,6 +77,96 @@ body {
 @keyframes splashIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes splashSweep { to { left: 130%; } }
 
+/* ================= ЭКРАН «МЫ ОБНОВИЛИСЬ» ================= */
+.upd-overlay {
+    position: fixed; inset: 0; z-index: 9500;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.14), transparent 60%),
+                linear-gradient(180deg, #0A0906 0%, #060607 60%, #0A0805 100%);
+    color: #F2EFE9;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto; text-align: center;
+}
+.upd-overlay.show { display: flex; animation: updFade .4s ease; }
+@keyframes updFade { from { opacity: 0; } to { opacity: 1; } }
+.upd-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(212,175,55,.3);
+    color: #F2EFE9; font-size: 18px; cursor: pointer; font-family: inherit;
+    transition: transform .15s ease;
+}
+.upd-close:active { transform: scale(.9); }
+.upd-logo {
+    width: 96px; height: 96px; border-radius: 26px;
+    background: linear-gradient(160deg, #17130C, #0C0B08);
+    border: 1.5px solid rgba(212,175,55,.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    box-shadow: 0 0 0 4px rgba(212,175,55,.08), 0 10px 34px rgba(212,175,55,.18);
+    margin-bottom: 14px;
+    animation: updPop .6s cubic-bezier(.18,.9,.32,1.3) both;
+}
+@keyframes updPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.upd-title { margin: 2px 0 0; font-weight: 900; letter-spacing: 4px; font-size: 30px; text-transform: uppercase; color: #C9CDD3; }
+.upd-title .gold {
+    background: linear-gradient(135deg, #F2DA8A 0%, #D4AF37 55%, #A8862B 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 34px;
+}
+.upd-sub {
+    margin: 10px 0 4px; color: #C9CDD3; font-weight: 700;
+    letter-spacing: 2px; font-size: 14px; text-transform: uppercase;
+}
+.upd-crown { font-size: 22px; margin: 8px 0 2px; }
+.upd-divider {
+    width: 180px; height: 1px; margin: 8px auto 16px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,.7), transparent);
+    position: relative;
+}
+.upd-divider::after {
+    content: ''; position: absolute; left: 50%; top: -2px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #D4AF37; transform: translateX(-50%);
+}
+.upd-text { max-width: 420px; font-size: 15px; line-height: 1.55; color: #DDDDDD; font-weight: 500; margin: 0 0 20px; }
+.upd-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    width: 100%; max-width: 480px; margin-bottom: 22px;
+}
+.upd-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(212,175,55,.25);
+    border-radius: 16px; padding: 14px 12px;
+    display: flex; align-items: center; gap: 10px; text-align: left;
+    animation: updCardIn .5s ease both;
+}
+.upd-card:nth-child(2) { animation-delay: .07s; }
+.upd-card:nth-child(3) { animation-delay: .14s; }
+.upd-card:nth-child(4) { animation-delay: .21s; }
+.upd-card:nth-child(5) { animation-delay: .28s; }
+.upd-card:nth-child(6) { animation-delay: .35s; }
+@keyframes updCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.upd-card .uc-ico { font-size: 26px; flex-shrink: 0; }
+.upd-card .uc-txt { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.upd-btn {
+    width: 100%; max-width: 480px;
+    background: linear-gradient(135deg, #F2DA8A 0%, #D4AF37 55%, #A8862B 100%);
+    color: #060607; border: none; border-radius: 999px;
+    padding: 18px 24px; font-size: 16px; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    box-shadow: 0 8px 30px rgba(212,175,55,.35);
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+.upd-btn:hover { box-shadow: 0 10px 40px rgba(212,175,55,.5); }
+.upd-btn:active { transform: scale(.97); }
+.upd-btn .arrow { font-size: 20px; font-weight: 900; }
+@media (max-width: 380px) {
+    .upd-cards { grid-template-columns: 1fr; }
+    .upd-title { font-size: 24px; } .upd-title .gold { font-size: 28px; }
+}
+
 /* ================= ШАПКА ================= */
 header {
     background: var(--header-grad);
@@ -697,6 +787,26 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
     <div class="sp-logo">🍲</div>
     <div class="sp-title">Столовая Дома</div>
     <div class="sp-line"></div>
+</div>
+
+<!-- ЭКРАН «МЫ ОБНОВИЛИСЬ» -->
+<div id="upd-overlay" class="upd-overlay">
+    <button class="upd-close" id="upd-close" title="Закрыть">✕</button>
+    <div class="upd-logo">👨‍🍳</div>
+    <h1 class="upd-title">Мы<br><span class="gold">Обновились</span></h1>
+    <div class="upd-crown">👑</div>
+    <div class="upd-sub">Новый уровень. Новый стиль.</div>
+    <div class="upd-divider"></div>
+    <p class="upd-text">Мы полностью преобразили приложение,<br>чтобы каждый заказ приносил ещё больше удовольствия.</p>
+    <div class="upd-cards">
+        <div class="upd-card"><span class="uc-ico">💎</span><span class="uc-txt">Премиальный дизайн</span></div>
+        <div class="upd-card"><span class="uc-ico">🚀</span><span class="uc-txt">Обновлённый интерфейс</span></div>
+        <div class="upd-card"><span class="uc-ico">✨</span><span class="uc-txt">Новые анимации и эффекты</span></div>
+        <div class="upd-card"><span class="uc-ico">🧺</span><span class="uc-txt">Более стильные карточки блюд</span></div>
+        <div class="upd-card"><span class="uc-ico">⚡</span><span class="uc-txt">Обновлённые корзина и заказ</span></div>
+        <div class="upd-card"><span class="uc-ico">❤️</span><span class="uc-txt">Улучшенный пользовательский опыт</span></div>
+    </div>
+    <button class="upd-btn" id="upd-open">Открыть обновлённое приложение<span class="arrow">›</span></button>
 </div>
 
 <div class="container">
@@ -1744,8 +1854,7 @@ function previewItemPhoto(input) {
         preview.appendChild(img);
     });
 }
-</script>
-<script>
+
 // ---------- Меню ----------
 function loadMenu() {
     const container = document.getElementById('menu-container');
@@ -3202,6 +3311,32 @@ loadReviews();
 startOrdersListener();
 startSettingsListener();
 
+// ---------- ЭКРАН «МЫ ОБНОВИЛИСЬ» ----------
+(function () {
+    const UPDATE_VERSION = 'v2';
+    const FLAG = 'stolovaya_update_seen';
+
+    function showUpdateScreen() {
+        if (localStorage.getItem(FLAG) === UPDATE_VERSION) return;
+        const ov = document.getElementById('upd-overlay');
+        if (!ov) return;
+        ov.classList.add('show');
+
+        const close = function () {
+            ov.classList.remove('show');
+            try { localStorage.setItem(FLAG, UPDATE_VERSION); } catch (e) {}
+            if (window.playLuxSound) playLuxSound.play('order');
+        };
+        document.getElementById('upd-open').addEventListener('click', close);
+        document.getElementById('upd-close').addEventListener('click', close);
+    }
+
+    // показать после скрытия splash-заставки
+    window.addEventListener('load', function () {
+        setTimeout(showUpdateScreen, 2400);
+    });
+})();
+
 // Splash: скрыть после загрузки
 window.addEventListener('load', function() {
     setTimeout(function() {
@@ -3213,1209 +3348,314 @@ setTimeout(function() {
 }, 2500);
 </script>
 <script>
-/* ============ LUXURY: анимации, избранное, рекомендации, оформление ============ */
-(function () {
+/* ============ LUXURY SCRIPTS: избранное, рекомендации, настройки ============ */
 
-  function LS(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
-  function setLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+// Инициализация личных настроек пользователя
+var userFavorites = JSON.parse(LS('stolovaya_favorites', '[]'));
+var personalTheme = LS('stolovaya_personal_theme', '');
 
-  /* ---- Звуки и вибрация — через единую люкс-систему ---- */
-  var SOUND_MAP = { tap: 'tap', add: 'add', remove: 'remove', fav: 'add', unfav: 'remove', order: 'order', notif: 'notif', openCart: 'openCart' };
-  function sound(name) {
-    var mapped = SOUND_MAP[name] || name;
-    if (window.playLuxSound) playLuxSound.play(mapped);
-  }
-  function haptic(p) {
-    if (LS('sd_haptic_on', '1') !== '1') return;
-    if (!('vibrate' in navigator)) return;
-    var mult = { '1': 0.5, '2': 1, '3': 1.6 }[LS('sd_haptic_int', '2')] || 1;
-    var base = { tap: 8, add: [10, 25, 10], remove: 15, fav: [10, 35, 10], order: [20, 50, 20], notif: [15, 35, 15] }[p] || 8;
-    var arr = Array.isArray(base) ? base.map(function (x) { return Math.round(x * mult); }) : Math.round(base * mult);
-    try { navigator.vibrate(arr); } catch (e) {}
-  }
-
-  /* ---- CSS анимаций и элементов ---- */
-  var CSS = `
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
-  @keyframes sdFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes sdHeartPop { 0% { transform: scale(1); } 45% { transform: scale(1.45); } 100% { transform: scale(1); } }
-  .page.active { animation: sdFadeUp .28s ease; }
-
-  .fav-heart {
-      position: absolute; top: 10px; right: 10px; z-index: 5;
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid rgba(212,175,55,.35); background: rgba(12,13,15,.85);
-      cursor: pointer; font-size: 17px; line-height: 34px; text-align: center;
-      transition: transform .15s ease;
-      font-family: inherit;
-  }
-  .fav-heart:active { transform: scale(.85); }
-  .fav-heart.on { animation: sdHeartPop .3s ease; }
-  .fav-heart.off { animation: sdHeartPop .25s ease; }
-
-  .rec-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 12px;
-      box-shadow: 0 8px 22px rgba(0,0,0,.4); min-width: 168px; max-width: 210px;
-      display: flex; flex-direction: column; position: relative; flex-shrink: 0;
-  }
-  .rec-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
-  .rec-card .menu-photo { width: 100%; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
-  .rec-card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); min-height: 34px; }
-  .rec-card .rec-emoji { font-size: 44px; text-align: center; margin-bottom: 8px; }
-  .rec-card .btn { padding: 7px 12px; font-size: 12px; }
-
-  .sd-settings { border-top: 1px dashed #2A2C30; margin-top: 12px; padding-top: 10px; }
-  .sd-settings .sd-title { font-weight: 800; font-size: 13px; margin: 4px 0 6px; color: var(--accent); }
-  .sd-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; flex-wrap: wrap; }
-  .sd-toggle { border: none; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; background: rgba(128,128,128,.2); color: var(--text); }
-  .sd-toggle.on { background: var(--success); color: #06110A; }
-  .sd-range { width: 90px; accent-color: var(--primary); }
-  .sd-test { border: 1px solid var(--primary); background: transparent; color: var(--primary); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-  .sd-select { font-size: 12px; padding: 3px 6px; border-radius: 8px; border: 1px solid #2A2C30; background: var(--card); color: var(--text); font-family: inherit; }
-
-  .fav-tile {
-      display: flex; align-items: center; gap: 12px;
-      border: 1px solid var(--card-border); border-radius: 16px; padding: 10px; margin-bottom: 8px;
-      background: #0C0D0F;
-      animation: cardIn .3s ease both;
-  }
-  .fav-tile img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; }
-  .fav-tile .f-emoji { font-size: 36px; width: 54px; text-align: center; }
-  .fav-tile .grow { flex: 1; min-width: 100px; font-weight: 800; }
-  .fav-empty { text-align: center; padding: 26px 10px; }
-  .fav-empty .big { font-size: 56px; }
-  .fav-empty p { color: var(--muted); font-weight: 600; margin: 8px 0 0; }
-  body[data-app-theme="light"] .fav-tile,
-  body[data-app-theme="light"] .rec-card { background: #FFFFFF; }
-  `;
-
-  var style = document.createElement('style');
-  style.textContent = CSS;
-  document.head.appendChild(style);
-
-  /* ---- Избранное ---- */
-  function favKey() { return 'sd_fav_' + (LS('stolovaya_my_name', '') || 'guest'); }
-  function getFavs() { try { return JSON.parse(LS(favKey(), '[]')) || []; } catch (e) { return []; } }
-  function setFavs(a) { setLS(favKey(), JSON.stringify(a)); }
-  function isFav(n) { return getFavs().indexOf(n) !== -1; }
-  function toggleFav(n) {
-    var a = getFavs();
-    var i = a.indexOf(n);
-    if (i === -1) { a.push(n); sound('fav'); haptic('fav'); } else { a.splice(i, 1); sound('unfav'); haptic('tap'); }
-    setFavs(a);
-    return i === -1;
-  }
-
-  function makeHeart(name, small) {
-    var b = document.createElement('button');
-    b.className = 'fav-heart' + (small ? ' small' : '');
-    if (small) { b.style.width = '32px'; b.style.height = '32px'; b.style.lineHeight = '30px'; b.style.fontSize = '15px'; }
-    b.title = 'В избранное';
-    b.textContent = isFav(name) ? '❤️' : '🤍';
-    if (isFav(name)) b.classList.add('on');
-    b.addEventListener('click', function (e) {
-      e.stopPropagation(); e.preventDefault();
-      var on = toggleFav(name);
-      b.textContent = on ? '❤️' : '🤍';
-      b.classList.remove('on', 'off');
-      void b.offsetWidth;
-      b.classList.add(on ? 'on' : 'off');
-      renderFavPage();
-    });
-    return b;
-  }
-
-  function decorateCards() {
-    document.querySelectorAll('#menu-container .menu-item:not(.combo-card)').forEach(function (card) {
-      if (card.querySelector('.fav-heart')) return;
-      var h3 = card.querySelector('h3');
-      if (!h3) return;
-      card.appendChild(makeHeart(h3.textContent));
-    });
-  }
-  var mo = new MutationObserver(function () { decorateCards(); });
-  window.addEventListener('load', function () {
-    var c = document.getElementById('menu-container');
-    if (c) mo.observe(c, { childList: true });
-  });
-
-  /* ---- Страница «Избранное» ---- */
-  function ensureFavPage() {
-    if (!document.getElementById('page-fav')) {
-      var nav = document.querySelector('nav');
-      if (nav && !document.getElementById('tab-fav')) {
-        var btn = document.createElement('button');
-        btn.id = 'tab-fav';
-        btn.innerHTML = '<span class="nav-ico">❤️</span>Избранное';
-        btn.onclick = function () { showTabFav(); };
-        nav.insertBefore(btn, document.getElementById('tab-admin'));
-      }
-      var page = document.createElement('div');
-      page.id = 'page-fav'; page.className = 'page';
-      page.innerHTML = '<div class="card"><h2>❤️ Избранное</h2><div id="fav-list"></div></div>';
-      var pa = document.getElementById('page-admin');
-      pa.parentElement.insertBefore(page, pa);
-    }
-  }
-
-  function showTabFav() {
-    ['menu', 'cart', 'orders', 'admin', 'fav'].forEach(function(t) {
-      var pg = document.getElementById('page-' + t);
-      if (pg) pg.classList.toggle('active', t === 'fav');
-      var tb = document.getElementById('tab-' + t);
-      if (tb) tb.classList.toggle('active', t === 'fav');
-    });
-    window.scrollTo(0, 0);
-    sound('tap');
-    renderFavPage();
-  }
-
-  function renderFavPage() {
-    var list = document.getElementById('fav-list');
-    if (!list) return;
-    var favs = getFavs();
-    list.innerHTML = '';
-    if (favs.length === 0) {
-      list.innerHTML = '<div class="fav-empty"><div class="big">🍽️</div><p>Здесь пока пусто.<br>Ставьте сердечко на блюдах в меню — и они появятся тут ❤️</p></div>';
-      return;
-    }
-    favs.forEach(function (name) {
-      var it = allMenuItems.find(function (m) { return m.name === name; });
-      var div = document.createElement('div');
-      div.className = 'fav-tile';
-      if (it && it.photo) {
-        var img = document.createElement('img'); img.src = it.photo; img.alt = name;
-        div.appendChild(img);
-      } else {
-        var em = document.createElement('div'); em.className = 'f-emoji';
-        em.textContent = (it && it.emoji) || '🍲';
-        div.appendChild(em);
-      }
-      var grow = document.createElement('div'); grow.className = 'grow';
-      grow.textContent = name + (it && it.soldOut ? ' ⛔' : '') + (!it ? ' (нет в меню)' : '');
-      div.appendChild(grow);
-      if (it && !it.soldOut) {
-        var add = document.createElement('button');
-        add.className = 'btn btn-primary btn-small';
-        add.textContent = 'В корзину';
-        add.onclick = function () { addToCart(name, 1, 'из избранного'); };
-        div.appendChild(add);
-      }
-      div.appendChild(makeHeart(name, true));
-      list.appendChild(div);
-    });
-  }
-
-  /* ---- Рекомендации «Советуем сегодня» ---- */
-  function ensureRecBlock() {
-    if (document.getElementById('rec-block')) return;
-    var page = document.getElementById('page-menu');
-    if (!page) return;
-    var menuCard = page.querySelector('.card');
-    if (!menuCard) return;
-    var block = document.createElement('div');
-    block.className = 'card'; block.id = 'rec-block';
-    block.innerHTML = '<h2>✨ Советуем сегодня</h2><div class="rec-row" id="rec-row"><div class="muted" style="padding:6px 0;">Составляем подборку...</div></div>';
-    page.insertBefore(block, menuCard);
-  }
-
-  function buildRecs() {
-    var row = document.getElementById('rec-row');
-    if (!row) return;
-    var pool = allMenuItems.filter(function (it) { return !it.soldOut; });
-    if (pool.length === 0) { row.innerHTML = ''; return; }
-
-    var ordersCount = {};
-    Object.keys(allOrders).forEach(function (k) {
-      (allOrders[k].items || []).forEach(function (i) {
-        ordersCount[i.name] = (ordersCount[i.name] || 0) + (i.qty || 1);
-      });
-    });
-    var favs = getFavs();
-    var seed = parseInt(new Date().toISOString().slice(0, 10).replace(/-/g, ''), 10);
-    function rnd(name) {
-      var h = 0;
-      for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i) + seed) % 99991;
-      return h / 99991;
-    }
-    pool.sort(function (a, b) {
-      var sa = (ordersCount[a.name] || 0) * 2 + (favs.indexOf(a.name) !== -1 ? 3 : 0) + rnd(a.name) * 2;
-      var sb = (ordersCount[b.name] || 0) * 2 + (favs.indexOf(b.name) !== -1 ? 3 : 0) + rnd(b.name) * 2;
-      return sb - sa;
-    });
-    var picks = pool.slice(0, Math.min(4, pool.length));
-
-    var sig = picks.map(function (p) { return p.name; }).join('|');
-    if (row.dataset.sig === sig) return;
-    row.dataset.sig = sig;
-    row.innerHTML = '';
-    picks.forEach(function (it) {
-      var div = document.createElement('div');
-      div.className = 'rec-card';
-      if (it.photo) {
-        var img = document.createElement('img'); img.className = 'menu-photo'; img.src = it.photo; img.alt = it.name;
-        div.appendChild(img);
-      } else {
-        var em = document.createElement('div'); em.className = 'rec-emoji';
-        em.textContent = it.emoji || '🍲';
-        div.appendChild(em);
-      }
-      var h4 = document.createElement('h4'); h4.textContent = it.name; div.appendChild(h4);
-      var add = document.createElement('button');
-      add.className = 'btn btn-primary btn-small';
-      add.textContent = 'В корзину';
-      add.onclick = function () { addToCart(it.name, 1, ''); };
-      div.appendChild(add);
-      div.appendChild(makeHeart(it.name, true));
-      row.appendChild(div);
-    });
-  }
-
-  /* ---- Тихий клик на кнопках (без дублей на корзине) ---- */
-  var tapSkipBtns = /addToCart|removeFromCart|checkout|confirmDrink|confirmPortion|confirmCombo|addCustomToCart|toggleFav|changeQty|showTab\(|showAdminTab\(|selectCategory/;
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    var b = t.closest ? t.closest('button') : null;
-    if (!b) return;
-    if (b.classList.contains('fav-heart')) return;
-    if (b.classList.contains('qty-btn') || b.classList.contains('del-btn')) return;
-    var oc = b.getAttribute('onclick') || '';
-    if (tapSkipBtns.test(oc)) return;
-    if (b.classList.contains('sd-test')) return;
-    sound('tap'); haptic('tap');
-  }, true);
-
-  /* ---- Настройки звука и вибрации (в панели 🎨) ---- */
-  function ensureSettings() {
-    if (document.getElementById('sd-settings')) return;
-    var panel = document.querySelector('.utheme-panel');
-    if (!panel) return;
-    var box = document.createElement('div');
-    box.className = 'sd-settings';
-    box.id = 'sd-settings';
-    box.innerHTML =
-      '<div class="sd-title">⚙️ Настройки</div>' +
-      '<div class="sd-row">🔊 Звуки <button class="sd-toggle" id="sd-s-on"></button>' +
-      ' Громк. <input class="sd-range" type="range" min="1" max="10" id="sd-s-vol">' +
-      ' <button class="sd-test" data-test="add">▶ тест</button></div>' +
-      '<div class="sd-row">📳 Вибрация <button class="sd-toggle" id="sd-h-on"></button>' +
-      ' <select class="sd-select" id="sd-h-int"><option value="1">Слабая</option><option value="2">Средняя</option><option value="3">Сильная</option></select>' +
-      ' <button class="sd-test" data-vib="1">▶ тест</button></div>';
-    panel.appendChild(box);
-
-    function paint() {
-      document.getElementById('sd-s-on').textContent = LS('lux_sound_on', '1') === '1' ? 'Вкл' : 'Выкл';
-      document.getElementById('sd-s-on').classList.toggle('on', LS('lux_sound_on', '1') === '1');
-      document.getElementById('sd-s-vol').value = Math.round((parseFloat(LS('lux_sound_vol', '0.5')) || 0.5) * 10);
-      document.getElementById('sd-h-on').textContent = LS('sd_haptic_on', '1') === '1' ? 'Вкл' : 'Выкл';
-      document.getElementById('sd-h-on').classList.toggle('on', LS('sd_haptic_on', '1') === '1');
-      document.getElementById('sd-h-int').value = LS('sd_haptic_int', '2');
-    }
-    paint();
-
-    document.getElementById('sd-s-on').onclick = function () {
-      var on = LS('lux_sound_on', '1') === '1';
-      if (window.playLuxSound && playLuxSound.setOn) playLuxSound.setOn(!on);
-      else setLS('lux_sound_on', on ? '0' : '1');
-      paint(); sound('tap');
-    };
-    document.getElementById('sd-s-vol').oninput = function () {
-      if (window.playLuxSound && playLuxSound.setVol) playLuxSound.setVol(this.value / 10);
-      else setLS('lux_sound_vol', String(this.value / 10));
-    };
-    document.getElementById('sd-h-on').onclick = function () { setLS('sd_haptic_on', LS('sd_haptic_on', '1') === '1' ? '0' : '1'); paint(); haptic('tap'); };
-    document.getElementById('sd-h-int').onchange = function () { setLS('sd_haptic_int', this.value); haptic('tap'); };
-    box.querySelectorAll('.sd-test').forEach(function (b) {
-      b.onclick = function (e) {
-        e.stopPropagation();
-        if (b.dataset.test) sound(b.dataset.test);
-        if (b.dataset.vib) haptic('order');
-      };
-    });
-  }
-
-  /* ---- Личные темы гостей: панель и карточка в админке ---- */
-  var KEY = 'canteen_user_theme';
-
-  function markActive() {
-    var cur = null;
-    try { cur = localStorage.getItem(KEY); } catch (e) {}
-    var btns = document.querySelectorAll('.utheme-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', btns[i].getAttribute('data-ut') === (cur || 'site'));
-    }
-  }
-
-  function applyUserTheme(t) {
-    document.documentElement.classList.add('theme-anim');
-    setTimeout(function () { document.documentElement.classList.remove('theme-anim'); }, 450);
-    if (t) {
-      document.body.setAttribute('data-app-theme', t);
-      try { localStorage.setItem(KEY, t); } catch (e) {}
+/* ============ ЛЮКС: избранное ============ */
+function toggleFavorite(itemKey) {
+    const idx = userFavorites.indexOf(itemKey);
+    if (idx !== -1) {
+        userFavorites.splice(idx, 1);
+        setLS('stolovaya_favorites', JSON.stringify(userFavorites));
+        sound('unfav');
+        haptic('unfav');
     } else {
-      document.body.removeAttribute('data-app-theme');
-      try { localStorage.removeItem(KEY); } catch (e) {}
+        userFavorites.push(itemKey);
+        setLS('stolovaya_favorites', JSON.stringify(userFavorites));
+        sound('fav');
+        haptic('fav');
     }
-    markActive();
-    sound('tap');
-  }
+    renderMenu();
+    renderFavorites();
+}
 
-  function buildRow() {
-    var row = document.createElement('div');
-    row.className = 'utheme-row';
-    var site = document.createElement('button');
-    site.type = 'button';
-    site.className = 'utheme-btn';
-    site.setAttribute('data-ut', 'site');
-    site.textContent = '🎨 Как на сайте';
-    site.addEventListener('click', function (e) { e.stopPropagation(); applyUserTheme(null); });
-    row.appendChild(site);
-    var THEMES2 = [
-      { id: 'light',  name: 'Светлая',     c: ['#2A2418', '#F4F5F7'] },
-      { id: 'modern', name: 'Современная', c: ['#1B1830', '#B9A44C'] },
-      { id: 'dark',   name: 'Тёмная',      c: ['#D4AF37', '#0B0B0D'] }
-    ];
-    THEMES2.forEach(function (t) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'utheme-btn';
-      b.setAttribute('data-ut', t.id);
-      var sw = document.createElement('span');
-      sw.className = 'sw';
-      sw.style.background = 'linear-gradient(135deg,' + t.c[0] + ' 0%,' + t.c[1] + ' 100%)';
-      b.appendChild(sw);
-      b.appendChild(document.createTextNode(t.name));
-      b.addEventListener('click', function (e) { e.stopPropagation(); applyUserTheme(t.id); });
-      row.appendChild(b);
-    });
-    return row;
-  }
-
-  function injectAdminCard() {
-    if (document.getElementById('utheme-admin')) return;
-    var sec = document.getElementById('admin-sec-design');
-    if (!sec) return;
-    var card = document.createElement('div');
-    card.className = 'utheme-card';
-    card.id = 'utheme-admin';
-    card.innerHTML = '<h3>🎨 Оформление (личное)</h3><p>Личная тема каждого гостя — выбирается на его телефоне и сохраняется только у него. Тема сайта выше остаётся по умолчанию для всех.</p>';
-    card.appendChild(buildRow());
-    sec.appendChild(card);
-  }
-
-  var fab = null, panel = null;
-  function ensureFab() {
-    if (fab) return;
-    fab = document.createElement('button');
-    fab.className = 'utheme-fab';
-    fab.title = 'Оформление';
-    fab.textContent = '🎨';
-    panel = document.createElement('div');
-    panel.className = 'utheme-panel';
-    panel.innerHTML = '<h4>🎨 Оформление</h4>';
-    panel.appendChild(buildRow());
-    panel.addEventListener('click', function (e) { e.stopPropagation(); });
-    fab.addEventListener('click', function () { panel.classList.toggle('open'); sound('tap'); });
-    document.body.appendChild(fab);
-    document.body.appendChild(panel);
-    document.addEventListener('click', function (e) {
-      if (!panel.contains(e.target) && e.target !== fab) panel.classList.remove('open');
-    });
-  }
-
-  function themeTick() {
-    injectAdminCard();
-    ensureFab();
-    markActive();
-  }
-
-  /* ---- Запуск ---- */
-  try {
-    var savedTheme = localStorage.getItem(KEY);
-    if (savedTheme) document.body.setAttribute('data-app-theme', savedTheme);
-  } catch (e) {}
-
-  function tick() {
-    ensureFavPage();
-    ensureRecBlock();
-    ensureSettings();
-    themeTick();
-    decorateCards();
-    buildRecs();
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-</script>
-<script>
-/* ============ СЮРПРИЗ ДНЯ: рулетка, коробка, колесо удачи ============ */
-(function () {
-
-  /* ---- CSS сюрприза ---- */
-  var CSS = `
-  .surprise-card { text-align: center; }
-  .surprise-card .sp-emo { font-size: 44px; }
-  .surprise-card h2 { margin: 6px 0 4px; }
-  .surprise-card p { margin: 0 0 14px; color: var(--muted); font-weight: 600; }
-
-  .sp-overlay {
-    display: none; position: fixed; inset: 0; z-index: 700;
-    background: rgba(4,4,5,.85);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    align-items: center; justify-content: center; padding: 14px;
-  }
-  .sp-overlay.open { display: flex; }
-  .sp-modal {
-    background: var(--card); color: var(--text); border: 1px solid var(--card-border);
-    border-radius: 22px; padding: 20px; width: 100%; max-width: 420px;
-    max-height: 92vh; overflow-y: auto; text-align: center;
-    animation: modalPop .25s ease;
-  }
-  .sp-modal h2 { margin: 0 0 6px; color: var(--accent); }
-  .sp-sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; font-weight: 600; }
-  .sp-cat-row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
-  .sp-cat-row select { font-family: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid #2A2C30; background: #0C0D0F; color: var(--text); }
-  .sp-norepeat { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13px; margin-bottom: 14px; }
-  .sp-methods { display: flex; flex-direction: column; gap: 10px; }
-  .sp-methods .btn { width: 100%; font-size: 16px; }
-  .sp-back { margin-top: 12px; }
-
-  .sp-roulette {
-    min-height: 240px; display: flex; align-items: center; justify-content: center;
-    border-radius: 18px; background: #0C0D0F; border: 1px solid var(--card-border);
-    margin: 10px 0; padding: 14px;
-  }
-  .sp-rl-card { text-align: center; max-width: 240px; }
-  .sp-rl-card img { width: 130px; height: 130px; object-fit: cover; border-radius: 16px; margin-bottom: 8px; border: 1px solid rgba(212,175,55,.3); }
-  .sp-rl-card .sp-rl-emo { font-size: 74px; line-height: 130px; }
-  .sp-rl-card .sp-rl-name { font-weight: 900; font-size: 17px; }
-  .sp-rl-card.sp-win img, .sp-rl-card.sp-win .sp-rl-emo { animation: spWin .5s ease; }
-  @keyframes spWin { 0% { transform: scale(.7);} 55% { transform: scale(1.18);} 100% { transform: scale(1);} }
-  .sp-rl-card.sp-win .sp-rl-name { color: var(--primary); }
-
-  .sp-box-wrap { min-height: 240px; display: flex; align-items: center; justify-content: center; position: relative; margin: 10px 0; }
-  .sp-box { font-size: 110px; cursor: pointer; user-select: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); transition: transform .3s; }
-  .sp-box:hover { transform: scale(1.05); }
-  .sp-box.shake { animation: spShake .9s ease; }
-  @keyframes spShake {
-    0%,100% { transform: rotate(0); } 10% { transform: rotate(-9deg) scale(1.03); }
-    25% { transform: rotate(8deg); } 40% { transform: rotate(-8deg) scale(1.06); }
-    55% { transform: rotate(7deg); } 70% { transform: rotate(-5deg) scale(1.1); }
-    85% { transform: rotate(3deg); }
-  }
-  .sp-box.opened { animation: spOpen .6s ease forwards; }
-  @keyframes spOpen { 0% { transform: scale(1);} 40% { transform: scale(1.25) rotate(-6deg);} 100% { transform: scale(1.6) translateY(18px); opacity: 0; } }
-  .sp-gift-dish { display: none; text-align: center; animation: spWin .5s ease; }
-  .sp-gift-dish.show { display: block; }
-  .sp-gift-dish img { width: 150px; height: 150px; object-fit: cover; border-radius: 18px; box-shadow: 0 0 34px rgba(212,175,55,.55); }
-  .sp-gift-dish .sp-g-emo { font-size: 84px; filter: drop-shadow(0 0 22px rgba(212,175,55,.6)); }
-  .sp-gift-dish .sp-g-name { font-weight: 900; font-size: 17px; margin-top: 8px; }
-  .sp-particle {
-    position: absolute; width: 10px; height: 10px; border-radius: 50%;
-    pointer-events: none; animation: spFly .9s ease-out forwards;
-  }
-  @keyframes spFly {
-    from { transform: translate(0,0) scale(1); opacity: 1; }
-    to { transform: translate(var(--px), var(--py)) scale(.2); opacity: 0; }
-  }
-
-  .sp-wheel-wrap { position: relative; width: 290px; max-width: 84vw; margin: 10px auto; }
-  .sp-wheel-wrap canvas { width: 100%; height: auto; display: block; transition: transform 4.2s cubic-bezier(.12,.72,.16,1); }
-  .sp-wheel-pointer {
-    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; z-index: 2;
-    border-left: 13px solid transparent; border-right: 13px solid transparent;
-    border-top: 24px solid var(--primary);
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-
-  .sp-result-photo { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; margin: 6px 0; box-shadow: 0 6px 20px rgba(0,0,0,.5); border: 1px solid rgba(212,175,55,.35); }
-  .sp-result-emo { font-size: 96px; margin: 10px 0; }
-  .sp-result-name { font-size: 22px; font-weight: 900; margin: 4px 0; animation: spWin .5s ease; }
-  .sp-result-desc { color: var(--muted); font-size: 14px; margin: 0 0 12px; font-weight: 600; }
-  .sp-res-btns { display: flex; flex-direction: column; gap: 8px; }
-  .sp-res-btns .btn { width: 100%; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sp-box.shake, .sp-box.opened, .sp-rl-card.sp-win img,
-    .sp-rl-card.sp-win .sp-rl-emo, .sp-result-name, .sp-gift-dish { animation: none !important; }
-    .sp-wheel-wrap canvas { transition: none !important; }
-  }
-  `;
-
-  var styleEl = document.createElement('style');
-  styleEl.textContent = CSS;
-  document.head.appendChild(styleEl);
-
-  /* ---- звуки: играем через единую люкс-систему ---- */
-  function tone(freq, start, dur, vol) {
-    if (localStorage.getItem('lux_sound_on') === '0') return;
-    try {
-      var vol0 = parseFloat(localStorage.getItem('lux_sound_vol') || '0.5') || 0.5;
-      var ctx = window.playLuxSound && playLuxSound.ac ? playLuxSound.ac() : null;
-      if (!ctx) return;
-      var t = ctx.currentTime + start;
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(Math.max(vol * vol0, 0.001), t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(t); o.stop(t + dur + 0.05);
-    } catch (e) {}
-  }
-  function snd(kind) {
-    try {
-      if (kind === 'tick') tone(740, 0, 0.04, 0.05);
-      if (kind === 'start') { tone(494, 0, 0.1, 0.09); tone(740, 0.1, 0.14, 0.09); }
-      if (kind === 'open') { tone(392, 0, 0.14, 0.1); tone(587, 0.12, 0.18, 0.1); }
-      if (kind === 'win') { if (window.playLuxSound) playLuxSound.play('order'); }
-    } catch (e) {}
-  }
-  function vib(p) {
-    if (localStorage.getItem('sd_haptic_on') === '0') return;
-    try { if ('vibrate' in navigator) navigator.vibrate(p); } catch (e) {}
-  }
-
-  /* ---- избранное (тот же ключ, что в люкс-скрипте) ---- */
-  function favKey() { return 'sd_fav_' + (localStorage.getItem('stolovaya_my_name') || 'guest'); }
-  function getFavs() { try { return JSON.parse(localStorage.getItem(favKey()) || '[]') || []; } catch (e) { return []; } }
-  function toggleFavName(n) {
-    var a = getFavs(), i = a.indexOf(n);
-    if (i === -1) a.push(n); else a.splice(i, 1);
-    try { localStorage.setItem(favKey(), JSON.stringify(a)); } catch (e) {}
-    return i === -1;
-  }
-
-  /* ---- пул блюд и «не повторять недавние» ---- */
-  function poolFor(cat) {
-    var seen = {}, pool = [];
-    (window.allMenuItems || []).forEach(function (it) {
-      if (it.soldOut) return;
-      if (cat && cat !== 'Все блюда' && (it.category || 'Другое') !== cat) return;
-      if (seen[it.name]) return;
-      seen[it.name] = 1;
-      pool.push(it);
-    });
-    return pool;
-  }
-  function recentList() { try { return JSON.parse(localStorage.getItem('sd_surprise_recent') || '[]') || []; } catch (e) { return []; } }
-  function pushRecent(name) {
-    var a = recentList();
-    a.push(name);
-    while (a.length > 8) a.shift();
-    try { localStorage.setItem('sd_surprise_recent', JSON.stringify(a)); } catch (e) {}
-  }
-  function pickDish(pool) {
-    if (!pool.length) return null;
-    var norepeat = localStorage.getItem('sd_surprise_norepeat') === '1';
-    var cand = pool;
-    if (norepeat) {
-      var recent = recentList();
-      var fresh = pool.filter(function (p) { return recent.indexOf(p.name) === -1; });
-      if (fresh.length) cand = fresh;
-    }
-    return cand[Math.floor(Math.random() * cand.length)];
-  }
-
-  /* ---- блок на главной ---- */
-  function ensureBlock() {
-    if (document.getElementById('surprise-block')) return;
-    var page = document.getElementById('page-menu');
-    if (!page) return;
-    var menuCard = page.querySelector('.card');
-    if (!menuCard) return;
-    var block = document.createElement('div');
-    block.className = 'card surprise-card';
-    block.id = 'surprise-block';
-    block.innerHTML =
-      '<div class="sp-emo">🎁</div>' +
-      '<h2>СЮРПРИЗ ДНЯ</h2>' +
-      '<p>Не знаешь, что выбрать? Позволь нам тебя удивить!</p>' +
-      '<button class="btn btn-primary" id="sp-open-btn">Попробовать сюрприз ✨</button>';
-    block.querySelector('#sp-open-btn').onclick = function () { snd('start'); vib(15); openMainModal(); };
-    page.insertBefore(block, menuCard);
-  }
-
-  /* ---- главное окно: выбор способа + настройки ---- */
-  function ensureModal() {
-    if (document.getElementById('sp-main')) return;
-    var ov = document.createElement('div');
-    ov.className = 'sp-overlay'; ov.id = 'sp-main';
-    ov.innerHTML =
-      '<div class="sp-modal">' +
-      '<h2>🎁 Сюрприз дня</h2>' +
-      '<p class="sp-sub">Выбери, как гадать:</p>' +
-      '<div class="sp-cat-row"><span>Брать из:</span><select id="sp-cat"></select></div>' +
-      '<div class="sp-norepeat"><input type="checkbox" id="sp-nr"><label for="sp-nr" style="margin:0;font-weight:600;">Не повторять недавние</label></div>' +
-      '<div class="sp-methods">' +
-      '<button class="btn btn-primary" id="sp-m-rl">🎰 Рулетка</button>' +
-      '<button class="btn btn-primary" id="sp-m-box">🎁 Таинственная коробка</button>' +
-      '<button class="btn btn-primary" id="sp-m-wheel">🎡 Колесо удачи</button>' +
-      '</div>' +
-      '<button class="btn btn-outline sp-back" id="sp-main-close">Вернуться назад</button>' +
-      '</div>';
-    document.body.appendChild(ov);
-    ov.querySelector('#sp-main-close').onclick = function () { ov.classList.remove('open'); };
-    ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('open'); });
-    ov.querySelector('#sp-m-rl').onclick = function () { startRoulette(); };
-    ov.querySelector('#sp-m-box').onclick = function () { startBox(); };
-    ov.querySelector('#sp-m-wheel').onclick = function () { startWheel(); };
-  }
-
-  function refreshCatOptions() {
-    var sel = document.getElementById('sp-cat');
-    if (!sel) return;
-    var cats = {};
-    (window.allMenuItems || []).forEach(function (it) { if (!it.soldOut) cats[it.category || 'Другое'] = 1; });
-    var prev = sel.value;
-    sel.innerHTML = '';
-    var all = document.createElement('option');
-    all.textContent = 'Все блюда';
-    sel.appendChild(all);
-    Object.keys(cats).forEach(function (c) {
-      var o = document.createElement('option');
-      o.textContent = c;
-      sel.appendChild(o);
-    });
-    var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
-    sel.value = exists ? prev : 'Все блюда';
-  }
-
-  function openMainModal() {
-    ensureModal();
-    refreshCatOptions();
-    document.getElementById('sp-nr').checked = localStorage.getItem('sd_surprise_norepeat') === '1';
-    document.getElementById('sp-main').classList.add('open');
-  }
-  document.addEventListener('change', function (e) {
-    if (e.target && e.target.id === 'sp-nr') {
-      localStorage.setItem('sd_surprise_norepeat', e.target.checked ? '1' : '0');
-    }
-  });
-
-  function currentCat() {
-    var sel = document.getElementById('sp-cat');
-    return sel ? sel.value : 'Все блюда';
-  }
-  function notEnough() {
-    closeAll();
-    setTimeout(function () {
-      var ov = document.createElement('div');
-      ov.className = 'sp-overlay open';
-      ov.innerHTML = '<div class="sp-modal"><h2>🎁</h2><p class="sp-sub">Пока нет доступных блюд для сюрприза</p><button class="btn btn-primary" onclick="this.closest(\'.sp-overlay\').remove()">Понятно</button></div>';
-      document.body.appendChild(ov);
-    }, 150);
-  }
-  function closeAll() {
-    document.querySelectorAll('.sp-overlay').forEach(function (o) { o.classList.remove('open'); });
-  }
-
-  /* ---- экран результата ---- */
-  function showResult(dish, methodName) {
-    closeAll();
-    var ov = document.createElement('div');
-    ov.className = 'sp-overlay open';
-    ov.id = 'sp-result';
-    var modal = document.createElement('div');
-    modal.className = 'sp-modal';
-    var sub = document.createElement('p');
-    sub.className = 'sp-sub';
-    sub.textContent = (methodName || '') + ' · твой выбор:';
-    modal.appendChild(sub);
-    if (dish.photo) {
-      var img = document.createElement('img');
-      img.className = 'sp-result-photo'; img.src = dish.photo; img.alt = dish.name;
-      modal.appendChild(img);
-    } else {
-      var em = document.createElement('div');
-      em.className = 'sp-result-emo';
-      em.textContent = dish.emoji || '🍲';
-      modal.appendChild(em);
-    }
-    var name = document.createElement('div');
-    name.className = 'sp-result-name';
-    name.textContent = dish.name;
-    modal.appendChild(name);
-    if (dish.description) {
-      var d = document.createElement('div');
-      d.className = 'sp-result-desc';
-      d.textContent = dish.description;
-      modal.appendChild(d);
-    }
-    var btns = document.createElement('div');
-    btns.className = 'sp-res-btns';
-
-    var add = document.createElement('button');
-    add.className = 'btn btn-success';
-    add.textContent = '🛒 Добавить в корзину';
-    add.onclick = function () {
-      snd('open'); vib([15, 30, 15]);
-      if (typeof window.addToCart === 'function') {
-        window.addToCart(dish.name, 1, 'сюрприз дня 🎁');
-        add.textContent = '✓ Добавлено в корзину';
-        add.disabled = true;
-      }
-    };
-    btns.appendChild(add);
-
-    var fav = document.createElement('button');
-    fav.className = 'btn btn-outline';
-    var paintFav = function () {
-      var on = getFavs().indexOf(dish.name) !== -1;
-      fav.textContent = on ? '❤️ В избранном — убрать' : '🤍 В избранное';
-    };
-    paintFav();
-    fav.onclick = function () { toggleFavName(dish.name); paintFav(); snd('open'); vib(12); };
-    btns.appendChild(fav);
-
-    var again = document.createElement('button');
-    again.className = 'btn btn-primary';
-    again.textContent = '🔁 Попробовать ещё раз';
-    again.onclick = function () {
-      ov.remove();
-      snd('start'); vib(15);
-      if (methodName === 'Рулетка') startRoulette();
-      else if (methodName === 'Коробка') startBox();
-      else if (methodName === 'Колесо') startWheel();
-      else openMainModal();
-    };
-    btns.appendChild(again);
-
-    var back = document.createElement('button');
-    back.className = 'btn btn-outline';
-    back.textContent = '← Вернуться назад';
-    back.onclick = function () { ov.remove(); openMainModal(); };
-    btns.appendChild(back);
-
-    modal.appendChild(btns);
-    ov.appendChild(modal);
-    document.body.appendChild(ov);
-    snd('win'); vib([25, 60, 25]);
-  }
-
-  /* ---- 🎰 РУЛЕТКА ---- */
-  function startRoulette() {
-    var pool = poolFor(currentCat());
-    if (!pool.length) { notEnough(); return; }
-    var winner = pickDish(pool);
-    if (!winner) { notEnough(); return; }
-
-    var ov = document.createElement('div');
-    ov.className = 'sp-overlay open';
-    var modal = document.createElement('div');
-    modal.className = 'sp-modal';
-    modal.innerHTML = '<h2>🎰 Рулетка</h2><p class="sp-sub">Выбираем блюдо...</p>';
-    var zone = document.createElement('div');
-    zone.className = 'sp-roulette';
-    var card = document.createElement('div');
-    card.className = 'sp-rl-card';
-    zone.appendChild(card);
-    modal.appendChild(zone);
-    var back = document.createElement('button');
-    back.className = 'btn btn-outline';
-    back.textContent = '← Отмена';
-    back.onclick = function () { ov.remove(); openMainModal(); };
-    modal.appendChild(back);
-    ov.appendChild(modal);
-    document.body.appendChild(ov);
-
-    function paint(d) {
-      card.innerHTML = '';
-      if (d.photo) {
-        var img = document.createElement('img'); img.src = d.photo; img.alt = d.name; card.appendChild(img);
-      } else {
-        var em = document.createElement('div'); em.className = 'sp-rl-emo'; em.textContent = d.emoji || '🍲'; card.appendChild(em);
-      }
-      var nm = document.createElement('div');
-      nm.className = 'sp-rl-name';
-      nm.textContent = d.name;
-      card.appendChild(nm);
-    }
-
-    snd('start'); vib(15);
-    var delay = 70, elapsed = 0;
-    var done = false;
-    function step() {
-      if (done) return;
-      paint(pool[Math.floor(Math.random() * pool.length)]);
-      snd('tick');
-      elapsed += delay;
-      delay *= 1.16;
-      if (elapsed < 3800) {
-        setTimeout(step, delay);
-      } else {
-        done = true;
-        paint(winner);
-        card.classList.add('sp-win');
-        vib([20, 50, 20]);
-        setTimeout(function () {
-          pushRecent(winner.name);
-          showResult(winner, 'Рулетка');
-          ov.remove();
-        }, 900);
-      }
-    }
-    step();
-  }
-
-  /* ---- 🎁 КОРОБКА ---- */
-  function startBox() {
-    var pool = poolFor(currentCat());
-    if (!pool.length) { notEnough(); return; }
-    var winner = pickDish(pool);
-    if (!winner) { notEnough(); return; }
-
-    var ov = document.createElement('div');
-    ov.className = 'sp-overlay open';
-    var modal = document.createElement('div');
-    modal.className = 'sp-modal';
-    modal.innerHTML = '<h2>🎁 Таинственная коробка</h2><p class="sp-sub">Нажми на коробку, чтобы открыть!</p>';
-    var wrap = document.createElement('div');
-    wrap.className = 'sp-box-wrap';
-    var box = document.createElement('div');
-    box.className = 'sp-box';
-    box.textContent = '🎁';
-    wrap.appendChild(box);
-    var gift = document.createElement('div');
-    gift.className = 'sp-gift-dish';
-    wrap.appendChild(gift);
-    modal.appendChild(wrap);
-    var back = document.createElement('button');
-    back.className = 'btn btn-outline';
-    back.textContent = '← Отмена';
-    back.onclick = function () { ov.remove(); openMainModal(); };
-    modal.appendChild(back);
-    ov.appendChild(modal);
-    document.body.appendChild(ov);
-
-    var opened = false;
-    box.onclick = function () {
-      if (opened) return;
-      opened = true;
-      snd('start'); vib([20, 40, 20, 40, 20]);
-      box.classList.add('shake');
-      setTimeout(function () {
-        snd('open'); vib(30);
-        box.classList.remove('shake');
-        box.classList.add('opened');
-        var colors = ['#D4AF37', '#F2DA8A', '#E8C15A', '#A8862B', '#F0C987', '#4FBF7F'];
-        for (var i = 0; i < 14; i++) {
-          var p = document.createElement('span');
-          p.className = 'sp-particle';
-          p.style.background = colors[i % colors.length];
-          p.style.left = '50%'; p.style.top = '55%';
-          p.style.setProperty('--px', (Math.random() * 220 - 110) + 'px');
-          p.style.setProperty('--py', (Math.random() * -160 - 20) + 'px');
-          wrap.appendChild(p);
-          (function (el) { setTimeout(function () { el.remove(); }, 1000); })(p);
-        }
-        setTimeout(function () {
-          gift.innerHTML = '';
-          if (winner.photo) {
-            var img = document.createElement('img'); img.src = winner.photo; img.alt = winner.name; gift.appendChild(img);
-          } else {
-            var em = document.createElement('div'); em.className = 'sp-g-emo'; em.textContent = winner.emoji || '🍲'; gift.appendChild(em);
-          }
-          var nm = document.createElement('div');
-          nm.className = 'sp-g-name';
-          nm.textContent = winner.name;
-          gift.appendChild(nm);
-          gift.classList.add('show');
-          box.style.display = 'none';
-          vib([20, 50, 20]);
-          setTimeout(function () {
-            pushRecent(winner.name);
-            showResult(winner, 'Коробка');
-            ov.remove();
-          }, 1100);
-        }, 500);
-      }, 950);
-    };
-  }
-
-  /* ---- 🎡 КОЛЕСО УДАЧИ ---- */
-  function startWheel() {
-    var pool = poolFor(currentCat());
-    if (!pool.length) { notEnough(); return; }
-    if (pool.length < 2) {
-      var only = pickDish(pool);
-      if (only) { pushRecent(only.name); showResult(only, 'Колесо'); }
-      else notEnough();
-      return;
-    }
-    var winner = pickDish(pool);
-    if (!winner) { notEnough(); return; }
-    var winIdx = pool.indexOf(winner);
-
-    var ov = document.createElement('div');
-    ov.className = 'sp-overlay open';
-    var modal = document.createElement('div');
-    modal.className = 'sp-modal';
-    modal.innerHTML = '<h2>🎡 Колесо удачи</h2><p class="sp-sub">Крути и получи блюдо!</p>';
-    var wrap = document.createElement('div');
-    wrap.className = 'sp-wheel-wrap';
-    var ptr = document.createElement('div');
-    ptr.className = 'sp-wheel-pointer';
-    var cv = document.createElement('canvas');
-    cv.width = 320; cv.height = 320;
-    wrap.appendChild(ptr);
-    wrap.appendChild(cv);
-    modal.appendChild(wrap);
-    var spinBtn = document.createElement('button');
-    spinBtn.className = 'btn btn-primary';
-    spinBtn.style.width = '100%';
-    spinBtn.textContent = 'Крутить! 🎡';
-    modal.appendChild(spinBtn);
-    var back = document.createElement('button');
-    back.className = 'btn btn-outline';
-    back.style.cssText = 'width:100%;margin-top:8px;';
-    back.textContent = '← Отмена';
-    back.onclick = function () { ov.remove(); openMainModal(); };
-    modal.appendChild(back);
-    ov.appendChild(modal);
-    document.body.appendChild(ov);
-
-    var COLORS = ['#A8862B', '#D4AF37', '#8A6D1F', '#F2DA8A', '#B8962E', '#E8C15A', '#7A5F1A', '#D9BC55', '#9A7B24', '#C7A43F'];
-    var n = pool.length;
-    var seg = 2 * Math.PI / n;
-    var ctx = cv.getContext('2d');
-    var R = 150, CX = 160, CY = 160;
-
-    function draw() {
-      ctx.clearRect(0, 0, 320, 320);
-      for (var i = 0; i < n; i++) {
-        var a0 = i * seg - Math.PI / 2, a1 = (i + 1) * seg - Math.PI / 2;
-        ctx.beginPath();
-        ctx.moveTo(CX, CY);
-        ctx.arc(CX, CY, R, a0, a1);
-        ctx.closePath();
-        ctx.fillStyle = COLORS[i % COLORS.length];
-        ctx.fill();
-        ctx.strokeStyle = '#060607';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.save();
-        ctx.translate(CX, CY);
-        ctx.rotate(a0 + seg / 2);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#060607';
-        ctx.font = 'bold 13px sans-serif';
-        var label = pool[i].name;
-        if (label.length > 16) label = label.slice(0, 15) + '…';
-        ctx.fillText(label, R - 12, 5);
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.arc(CX, CY, 26, 0, 2 * Math.PI);
-      ctx.fillStyle = '#060607';
-      ctx.fill();
-      ctx.strokeStyle = '#D4AF37';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.font = '20px sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🎁', CX, CY);
-    }
-    draw();
-
-    var spinning = false;
-    spinBtn.onclick = function () {
-      if (spinning) return;
-      spinning = true;
-      spinBtn.disabled = true;
-      snd('start'); vib(20);
-
-      var jitter = (Math.random() - 0.5) * seg * 0.6;
-      var target = 360 * 5 + (360 - (winIdx * (360 / n) + (360 / n) / 2)) + (jitter * 180 / Math.PI);
-      cv.style.transform = 'rotate(0deg)';
-      void cv.offsetWidth;
-      cv.style.transform = 'rotate(' + target + 'deg)';
-
-      var lastSector = -1;
-      var t0 = null, DUR = 4200;
-      function anim(ts) {
-        if (!t0) t0 = ts;
-        var p = Math.min(1, (ts - t0) / DUR);
-        var eased = 1 - Math.pow(1 - p, 3);
-        var rot = eased * target;
-        var cur = Math.floor(((rot % 360) / (360 / n)));
-        if (cur !== lastSector) { snd('tick'); lastSector = cur; }
-        if (p < 1) requestAnimationFrame(anim);
-        else {
-          spinning = false;
-          vib([25, 60, 25]);
-          setTimeout(function () {
-            pushRecent(winner.name);
-            showResult(winner, 'Колесо');
-            ov.remove();
-          }, 700);
-        }
-      }
-      requestAnimationFrame(anim);
-    };
-  }
-
-  /* ---- запуск ---- */
-  function tick() { ensureBlock(); }
-  tick();
-  setInterval(tick, 1000);
-})();
-</script>
-
-<script>
-/* ============ LUXURY ADMIN PANEL ============ */
-(function () {
-
-  var CSS = `
-  .lux-admin-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:4px 0 16px; }
-  .las-box { background:#0C0D0F; border:1px solid var(--card-border); border-radius:16px; padding:12px 10px; text-align:center; }
-  .las-ico { font-size:18px; }
-  .las-num { font-size:24px; font-weight:900; color:var(--primary); line-height:1.15; }
-  .las-lbl { font-size:10px; color:var(--muted); font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
-  @media (min-width:700px){ .lux-admin-stats { grid-template-columns:repeat(5,1fr); } }
-  #admin-sec-orders h3, #admin-sec-menu h3, #admin-sec-design h3 { color:var(--accent); letter-spacing:.4px; }
-  .admin-item img { width:64px; height:64px; border-radius:14px; border:1px solid rgba(212,175,55,.25); object-fit:cover; }
-  .admin-item { background:#0C0D0F; }
-  .adm-sum { font-size:13px; color:var(--muted); font-weight:600; margin-top:4px; }
-  .adm-detail-btn { margin-top:10px; width:100%; }
-  .adm-details { display:none; border-top:1px dashed #2A2C30; margin-top:10px; padding-top:10px; }
-  .adm-details.open { display:block; animation:cardIn .25s ease; }
-  .adm-head-row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  `;
-
-  var st = document.createElement('style');
-  st.textContent = CSS;
-  document.head.appendChild(st);
-
-  var openDetails = {};
-
-  function esc(s) {
-    var d = document.createElement('div');
-    d.textContent = s == null ? '' : String(s);
-    return d.innerHTML;
-  }
-
-  function box(ico, lbl, num) {
-    return '<div class="las-box"><div class="las-ico">' + ico + '</div><div class="las-num">' + num + '</div><div class="las-lbl">' + lbl + '</div></div>';
-  }
-
-  function avgRating() {
-    var keys = Object.keys(allReviews);
-    if (keys.length === 0) return '—';
-    var sum = 0;
-    keys.forEach(function(k) { sum += (allReviews[k].rating || 0); });
-    return (sum / keys.length).toFixed(1);
-  }
-
-  function progressHtml(status) {
-    var idx = PROGRESS_STEPS.indexOf(status);
-    var html = '';
-    PROGRESS_STEPS.forEach(function(s2, i) {
-      var cls = 'op-step' + (i < idx ? ' done' : i === idx ? ' current' : '');
-      html += '<div class="' + cls + '"><div class="op-dot">' + (i < idx ? '✓' : (i + 1)) + '</div><div class="op-label">' + s2 + '</div></div>';
-      if (i < PROGRESS_STEPS.length - 1) {
-        html += '<div class="op-line' + (i < idx ? ' done' : '') + '"></div>';
-      }
-    });
-    return html;
-  }
-
-  function adminOrderHtml(order) {
-    var status = order.status || 'Принят';
-    var mode = order.mode || 'В заведении';
-    var modeClass = mode === 'С собой' ? 'mode-takeaway' : mode === 'Доставка' ? 'mode-delivery' : 'mode-dinein';
-    var items = order.items || [];
-    var totalQty = items.reduce(function(s, i) { return s + (i.qty || 1); }, 0);
-
-    var html = '<div class="order-card' + (status === 'Готов к выдаче' ? ' card-ready' : '') + '">';
-    html += '<div class="adm-head-row">';
-    html += '<span class="code-tag">Заказ ' + esc(order.code || 'F—') + '</span>';
-    html += '<span class="status-tag st-' + status + '">' + esc(status) + '</span>';
-    html += '</div>';
-    html += '<div class="adm-sum">' + esc(order.customer || 'Гость') + ' · ' + esc(order.timestamp || '') +
-        ' · <span class="mode-tag ' + modeClass + '">' + esc(mode) + '</span></div>';
-    if (order.readyTime) html += '<div class="adm-sum">⏰ Будет готов: <span class="ready-time">' + esc(order.readyTime) + '</span></div>';
-    if (order.comment) html += '<div class="adm-sum">💬 ' + esc(order.comment) + '</div>';
-
-    html += '<div class="ord-progress">' + progressHtml(status) + '</div>';
-
-    html += '<button class="btn btn-outline btn-small adm-detail-btn" data-open="' + order._key + '">📋 Подробнее · ' + totalQty + ' порций</button>';
-
-    html += '<div class="adm-details' + (openDetails[order._key] ? ' open' : '') + '" id="det-' + order._key + '">';
-    items.forEach(function(i) {
-        html += '<div class="item-line">🍲 ' + esc(i.name) + ' × ' + i.qty + (i.note ? ' — ' + esc(i.note) : '') + '</div>';
-    });
-    html += '<div class="status-btns">';
-    STATUS_LIST.forEach(function(s3) {
-        html += '<button class="status-btn st-' + s3 + '" data-set="' + s3 + '" data-key="' + order._key + '"' +
-            (s3 === status ? ' style="outline:3px solid rgba(212,175,55,.5)"' : '') + '>' + s3 + '</button>';
-    });
-    html += '</div>';
-    html += '<div class="ready-row"><input type="time" value="' + esc(order.readyTime || '') + '" data-rt="' + order._key + '">' +
-        '<button class="btn btn-success btn-small" data-rtset="' + order._key + '">⏰ Указать время готовности</button></div>';
-    html += '</div></div>';
-    return html;
-  }
-
-  window.renderAdminOrders = function() {
-    var container = document.getElementById('admin-orders-container');
-    if (!container) return;
-    var list = Object.keys(allOrders).map(function(k) { allOrders[k]._key = k; return allOrders[k]; }).reverse();
-    var active = list.filter(function(o) { return (o.status || 'Принят') !== 'Завершён'; }).length;
-    var done = list.length - active;
-
-    // перерисовываем только при реальном изменении — без мерцания
-    var sig = list.map(function(o) { return o._key + ':' + (o.status || '') + ':' + (o.readyTime || ''); }).join('|') +
-        '#' + allMenuItems.length + '/' + Object.keys(allReviews).length;
-    if (container.dataset.sig === sig) return;
-    container.dataset.sig = sig;
-
-    var html = '<div class="lux-admin-stats">' +
-        box('📦', 'Заказов', list.length) +
-        box('⏳', 'Активных', active) +
-        box('✅', 'Завершённых', done) +
-        box('🍲', 'Блюд в меню', allMenuItems.length) +
-        box('⭐', 'Оценка', avgRating()) +
-        '</div>';
-
-    if (list.length === 0) {
-        container.innerHTML = html + '<div class="muted">Заказов пока нет.</div>';
+function renderFavorites() {
+    const container = document.getElementById('favorites-container');
+    container.innerHTML = '';
+    
+    const favItems = allMenuItems.filter(item => 
+        userFavorites.includes(item._key)
+    );
+    
+    if (favItems.length === 0) {
+        container.innerHTML = '<div class="muted">Избранное пустое. Сохраняйте любимые блюда ❤️</div>';
         return;
     }
-
-    list.forEach(function(order) { html += adminOrderHtml(order); });
-    container.innerHTML = html;
-
-    container.querySelectorAll('.adm-detail-btn').forEach(function(btn) {
-        btn.onclick = function() {
-            var key = btn.getAttribute('data-open');
-            openDetails[key] = !openDetails[key];
-            var det = document.getElementById('det-' + key);
-            if (det) det.classList.toggle('open', openDetails[key]);
-            btn.textContent = openDetails[key] ? '📋 Свернуть' : '📋 Подробнее · ' +
-                (allOrders[key] && (allOrders[key].items || []).reduce(function(s, i) { return s + (i.qty || 1); }, 0) || 0) + ' порций';
-        };
-        if (openDetails[btn.getAttribute('data-open')]) btn.textContent = '📋 Свернуть';
+    
+    favItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'rec-card';
+        
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.className = 'menu-photo';
+            img.src = item.photo;
+            card.appendChild(img);
+        } else {
+            const emoji = document.createElement('div');
+            emoji.className = 'rec-emoji';
+            emoji.textContent = item.emoji || '🍲';
+            card.appendChild(emoji);
+        }
+        
+        const title = document.createElement('h4');
+        title.textContent = item.name;
+        card.appendChild(title);
+        
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary btn-small';
+        btn.textContent = 'В корзину +';
+        btn.onclick = () => addToCart(item.name, 1, '');
+        card.appendChild(btn);
+        
+        container.appendChild(card);
     });
-    container.querySelectorAll('.status-btn').forEach(function(btn) {
-        btn.onclick = function() { markStatus(btn.getAttribute('data-key'), btn.getAttribute('data-set')); };
-    });
-    container.querySelectorAll('[data-rtset]').forEach(function(btn) {
-        btn.onclick = function() {
-            var key = btn.getAttribute('data-rtset');
-            var input = container.querySelector('[data-rt="' + key + '"]');
-            if (input && input.value && cloudMode) {
-                firebase.database().ref('orders/' + key + '/readyTime').set(input.value);
-            }
-        };
-    });
-  };
+}
 
-})();
+/* ============ ЛЮКС: рекомендации ============ */
+function renderDailyRecommendations() {
+    const container = document.getElementById('recommendations-container');
+    container.innerHTML = '';
+    
+    const recItems = shuffleArray(allMenuItems).slice(0, 4);
+    
+    if (recItems.length === 0) return;
+    
+    recItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'rec-card';
+        
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.className = 'menu-photo';
+            img.src = item.photo;
+            card.appendChild(img);
+        } else {
+            const emoji = document.createElement('div');
+            emoji.className = 'rec-emoji';
+            emoji.textContent = item.emoji || '🍲';
+            card.appendChild(emoji);
+        }
+        
+        const title = document.createElement('h4');
+        title.textContent = item.name;
+        card.appendChild(title);
+        
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary btn-small';
+        btn.textContent = 'Попробовать';
+        btn.onclick = () => addToCart(item.name, 1, '');
+        card.appendChild(btn);
+        
+        container.appendChild(card);
+    });
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.RANDOM() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+<script>
+/* ============ ЛЮКС: завершение скриптов ============ */
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+/* ============ ЛЮКС: сюрприз дня ============ */
+function showDailySurprise() {
+    const surpriseContainer = document.getElementById('surprise-container');
+    surpriseContainer.innerHTML = '';
+    
+    if (allMenuItems.length === 0) return;
+    
+    const surpriseItem = shuffleArray(allMenuItems.slice()).shift();
+    
+    const card = document.createElement('div');
+    card.className = 'surprise-card';
+    
+    if (surpriseItem.photo) {
+        const img = document.createElement('img');
+        img.className = 'menu-photo';
+        img.src = surpriseItem.photo;
+        card.appendChild(img);
+    } else {
+        const emoji = document.createElement('div');
+        emoji.className = 'surprise-emoji';
+        emoji.textContent = surpriseItem.emoji || '🍲';
+        card.appendChild(emoji);
+    }
+    
+    const title = document.createElement('h3');
+    title.className = 'surprise-title';
+    title.textContent = surpriseItem.name;
+    card.appendChild(title);
+    
+    const desc = document.createElement('p');
+    desc.className = 'surprise-desc';
+    desc.textContent = surpriseItem.description || 'Секретное блюдо дня!';
+    card.appendChild(desc);
+    
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary btn-large';
+    btn.textContent = 'Попробовать удачу!';
+    btn.onclick = () => addToCart(surpriseItem.name, 1, 'сюрприз дня');
+    card.appendChild(btn);
+    
+    surpriseContainer.appendChild(card);
+}
+
+/* ============ ADMIN PANEL: дополнительные настройки ============ */
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    setLS('stolovaya_dark_mode', document.body.classList.contains('dark-mode') ? '1' : '0');
+}
+
+function applyPersonalTheme() {
+    if (personalTheme) {
+        document.body.style.setProperty('--primary', personalTheme);
+        document.body.style.setProperty('--primary-dark', adjustLightness(personalTheme, -30));
+        document.body.style.setProperty('--accent', adjustLightness(personalTheme, 20));
+    }
+}
+
+function adjustLightness(color, percentage) {
+    const r = parseInt(color.slice(1, 3), 16);
+    const g = parseInt(color.slice(3, 5), 16);
+    const b = parseInt(color.slice(5, 7), 16);
+    const newR = Math.min(255, Math.max(0, r + (255 * percentage / 100)));
+    const newG = Math.min(255, Math.max(0, g + (255 * percentage / 100)));
+    const newB = Math.min(255, Math.max(0, b + (255 * percentage / 100)));
+    return `#${newR.toString(16).padStart(2, '0')}${newG.toString(16).padStart(2, '0')}${newB.toString(16).padStart(2, '0')}`;
+}
+
+/* ============ ИНИЦИАЛИЗАЦИЯ ============ */
+applyPersonalTheme();
+renderFavorites();
+renderDailyRecommendations();
+showDailySurprise();
+
+/* ============ СТИЛИ ДЛЯ ЛЮКС-КОМПОНЕНТОВ ============ */
+const luxuryStyles = document.createElement('style');
+luxuryStyles.innerHTML = `
+.surprise-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 36px rgba(0,0,0,.35);
+<script>
+/* ============ СТИЛИ ДЛЯ ЛЮКС-КОМПОНЕНТОВ (продолжение) ============ */
+luxuryStyles.innerHTML += `
+    .surprise-card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 12px 36px rgba(0,0,0,.35);
+        max-width: 320px;
+        margin: 0 auto;
+        text-align: center;
+        animation: surpriseFadeIn 1s ease;
+    }
+
+    @keyframes surpriseFadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .surprise-emoji {
+        font-size: 64px;
+        margin: 16px 0;
+    }
+
+    .surprise-title {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--text);
+        margin: 8px 0 4px;
+    }
+
+    .surprise-desc {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 8px 0 16px;
+    }
+
+    .btn-large {
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 999px;
+        margin-top: 16px;
+    }
+
+    .rec-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 12px;
+        box-shadow: 0 8px 22px rgba(0,0,0,.4);
+        min-width: 168px;
+        max-width: 210px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .rec-row {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 4px 2px 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fav-heart {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 5;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(212,175,55,.35);
+        background: rgba(12,13,15,.85);
+        cursor: pointer;
+        font-size: 17px;
+        line-height: 34px;
+        text-align: center;
+        transition: transform .15s ease;
+    }
+
+    .fav-heart:active {
+        transform: scale(.85);
+    }
+`;
+document.head.appendChild(luxuryStyles);
+
+/* ============ ЗАВЕРШЕНИЕ ДОКУМЕНТА ============ */
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('loading-screen').classList.add('hidden');
+    document.body.classList.remove('loading');
+});
+
+window.addEventListener('beforeunload', () => {
+    // Сохранение состояния
+    setLS('stolovaya_last_tab', currentVisibleTab());
+    setLS('stolovaya_order_mode', orderMode);
+});
+
+window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+    document.getElementById('splash').classList.add('hide');
+});
 </script>
+
 </body>
 </html>
