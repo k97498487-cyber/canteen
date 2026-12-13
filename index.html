@@ -114,10 +114,7 @@ body {
     -webkit-text-fill-color: transparent;
     font-size: 34px;
 }
-.upd-sub {
-    margin: 10px 0 4px; color: #C9CDD3; font-weight: 700;
-    letter-spacing: 2px; font-size: 14px; text-transform: uppercase;
-}
+.upd-sub { margin: 10px 0 4px; color: #C9CDD3; font-weight: 700; letter-spacing: 2px; font-size: 14px; text-transform: uppercase; }
 .upd-crown { font-size: 22px; margin: 8px 0 2px; }
 .upd-divider {
     width: 180px; height: 1px; margin: 8px auto 16px;
@@ -130,10 +127,7 @@ body {
     background: #D4AF37; transform: translateX(-50%);
 }
 .upd-text { max-width: 420px; font-size: 15px; line-height: 1.55; color: #DDDDDD; font-weight: 500; margin: 0 0 20px; }
-.upd-cards {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    width: 100%; max-width: 480px; margin-bottom: 22px;
-}
+.upd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 480px; margin-bottom: 22px; }
 .upd-card {
     background: rgba(255,255,255,.03);
     border: 1px solid rgba(212,175,55,.25);
@@ -458,6 +452,62 @@ nav button.active .nav-ico { transform: translateY(-1px) scale(1.08); }
     .menu-item .btn { padding: 11px 22px; font-size: 14px; }
 }
 
+/* ================= ЗАКАЗЫВАЛИ РАНЬШЕ (Повторить заказ) ================= */
+.repeat-block {
+    background: linear-gradient(160deg, #14120C 0%, #0C0D0F 100%);
+    border: 1px solid rgba(212,175,55,.3);
+    border-radius: 22px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    animation: repIn .5s ease both;
+}
+@keyframes repIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.repeat-block h2 { margin: 0 0 4px 0; color: var(--accent); font-weight: 900; letter-spacing: .5px; }
+.repeat-block .rb-sub { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 14px; }
+.rep-row { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; }
+.rep-card {
+    background: #0C0D0F; border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 12px; min-width: 190px; max-width: 230px;
+    display: flex; flex-direction: column; flex-shrink: 0; position: relative;
+    box-shadow: 0 8px 22px rgba(0,0,0,.4);
+    transition: transform .2s ease, border-color .2s ease;
+}
+.rep-card:hover { transform: translateY(-3px); border-color: rgba(212,175,55,.4); }
+.rep-card .rep-photo {
+    width: 100%; height: 110px; object-fit: cover;
+    border-radius: 12px; margin-bottom: 8px;
+    border: 1px solid rgba(212,175,55,.2);
+}
+.rep-card .rep-emoji { font-size: 46px; text-align: center; height: 110px; line-height: 110px; margin-bottom: 8px; }
+.rep-card h4 { margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: var(--text); }
+.rep-card .rep-note { color: var(--muted); font-size: 12px; margin: 0 0 10px; min-height: 30px; font-weight: 500; }
+.rep-card .btn { padding: 8px 14px; font-size: 12px; width: 100%; }
+.repeat-all-btn { margin-top: 4px; width: 100%; }
+.rep-empty { text-align: center; padding: 14px 8px; color: var(--muted); font-weight: 600; font-size: 14px; }
+
+/* ================= МОИ КОМБО ================= */
+.mycombo-card {
+    background: var(--card); border: 1px solid rgba(212,175,55,.35);
+    border-radius: 20px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    animation: cardIn .35s ease both;
+    transition: transform .2s ease, border-color .2s ease;
+}
+.mycombo-card:hover { transform: translateY(-2px); border-color: rgba(212,175,55,.55); }
+.mycombo-photos { display: flex; gap: 6px; margin-bottom: 10px; }
+.mycombo-photos img {
+    width: 64px; height: 64px; object-fit: cover;
+    border-radius: 12px; border: 1px solid rgba(212,175,55,.25);
+}
+.mycombo-photos .mc-emoji {
+    width: 64px; height: 64px; border-radius: 12px;
+    background: #0C0D0F; border: 1px solid rgba(212,175,55,.25);
+    display: flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.mycombo-name { font-weight: 900; font-size: 17px; color: var(--text); margin-bottom: 6px; }
+.mycombo-list { font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+.mycombo-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.mycombo-btns .btn { flex: 1; min-width: 100px; font-size: 13px; padding: 10px 8px; }
+
 /* ================= КОРЗИНА ================= */
 .cart-item {
     display:flex; justify-content:space-between; align-items:center;
@@ -661,22 +711,22 @@ nav button.active .nav-ico { transform: translateY(-1px) scale(1.08); }
 .cover-preview { max-width:100%; border-radius:14px; margin-top:8px; display:none; }
 
 /* ================= МОДАЛКИ ================= */
-.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal, .review-modal, .reviews-modal {
+.drink-modal, .suggest-modal, .portion-modal, .combo-modal, .edit-modal, .review-modal, .reviews-modal, .mycombo-modal {
     display:none; position:fixed; inset:0; z-index:600;
     background: rgba(4,4,5,.78);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     align-items:center; justify-content:center;
 }
 .drink-modal.open, .suggest-modal.open, .portion-modal.open, .combo-modal.open,
-.edit-modal.open, .review-modal.open, .reviews-modal.open { display:flex; }
+.edit-modal.open, .review-modal.open, .reviews-modal.open, .mycombo-modal.open { display:flex; }
 .drink-modal .card, .suggest-modal .card, .portion-modal .card, .combo-modal .card,
-.edit-modal .card, .review-modal .card, .reviews-modal .card {
+.edit-modal .card, .review-modal .card, .reviews-modal .card, .mycombo-modal .card {
     max-width:420px; width:92%; margin:0; max-height:90vh; overflow-y:auto;
     animation: modalPop .25s ease;
 }
 @keyframes modalPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 .drink-modal .btn, .suggest-modal .btn, .portion-modal .btn, .combo-modal .btn,
-.edit-modal .btn, .review-modal .btn, .reviews-modal .btn { width:100%; margin-bottom:8px; }
+.edit-modal .btn, .review-modal .btn, .reviews-modal .btn, .mycombo-modal .btn { width:100%; margin-bottom:8px; }
 .portion-btns { display:flex; gap:8px; margin:10px 0 12px; }
 .portion-btn {
     flex:1; padding:14px 6px; border:1px solid var(--card-border);
@@ -712,6 +762,26 @@ nav button.active .nav-ico { transform: translateY(-1px) scale(1.08); }
 footer { text-align:center; color: var(--muted); padding: 22px 0 8px; font-weight: 600; }
 hr.lux-hr { border:none; border-top:1px solid #26282C; margin:15px 0; }
 
+/* ================= Конструктор «Мои комбо» ================= */
+.mc-builder-item {
+    display:flex; align-items:center; gap:10px;
+    padding:8px 10px; border:1px solid var(--card-border);
+    border-radius:12px; margin-bottom:6px; background:#0C0D0F;
+}
+.mc-builder-item img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
+.mc-builder-item .mci-emoji { font-size:26px; width:40px; text-align:center; }
+.mc-builder-item .grow { flex:1; min-width:0; font-size:13px; font-weight:700; }
+.mc-builder-item .grow small { display:block; color:var(--muted); font-weight:500; }
+.mc-qty { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.mc-qty button {
+    width:26px; height:26px; border-radius:50%;
+    border:1px solid rgba(212,175,55,.4); background:transparent;
+    color:var(--accent); font-weight:800; cursor:pointer; font-family:inherit;
+    line-height:1;
+}
+.mc-qty .mci-q { min-width:20px; text-align:center; font-weight:800; font-size:13px; }
+.mci-q.active-q { color: var(--primary); }
+
 /* ================= ЛИЧНЫЕ ТЕМЫ ГОСТЕЙ ================= */
 body[data-app-theme="light"]{--primary:#B8860B;--primary-dark:#8A6D1F;--accent:#A98B2D;--success:#2E7D32;--danger:#C62828;--bg:#F4F5F7;--text:#1D2126;--card:#FFFFFF;--muted:#7A8290;--header-grad:linear-gradient(160deg,#2A2418 0%,#1A1610 100%);--header-title:#F5E7C2;--header-sub:#8A8272;--card-border:#E4E4E8;}
 body[data-app-theme="light"] .form-group input,body[data-app-theme="light"] .form-group select,body[data-app-theme="light"] .form-group textarea{background:#FFFFFF;color:#1D2126;border-color:#D8D8DC;}
@@ -732,17 +802,23 @@ body[data-app-theme="light"] .qty-ctl,body[data-app-theme="light"] .suggest-item
 body[data-app-theme="light"] .admin-item,body[data-app-theme="light"] .combo-check-list,
 body[data-app-theme="light"] .menu-item .emoji,body[data-app-theme="light"] .menu-photo,
 body[data-app-theme="light"] .portion-btn,body[data-app-theme="light"] .combo-drink-opts select,
-body[data-app-theme="light"] .ready-row input{background:#F4F5F7;}
+body[data-app-theme="light"] .ready-row input,
+body[data-app-theme="light"] .rep-card,body[data-app-theme="light"] .mycombo-card,
+body[data-app-theme="light"] .mc-builder-item{background:#F4F5F7;}
 body[data-app-theme="modern"] .qty-ctl,body[data-app-theme="modern"] .suggest-item,
 body[data-app-theme="modern"] .admin-item,body[data-app-theme="modern"] .combo-check-list,
 body[data-app-theme="modern"] .menu-item .emoji,body[data-app-theme="modern"] .menu-photo,
 body[data-app-theme="modern"] .portion-btn,body[data-app-theme="modern"] .combo-drink-opts select,
-body[data-app-theme="modern"] .ready-row input{background:#101018;}
+body[data-app-theme="modern"] .ready-row input,
+body[data-app-theme="modern"] .rep-card,body[data-app-theme="modern"] .mycombo-card,
+body[data-app-theme="modern"] .mc-builder-item{background:#101018;}
 body[data-app-theme="dark"] .qty-ctl,body[data-app-theme="dark"] .suggest-item,
 body[data-app-theme="dark"] .admin-item,body[data-app-theme="dark"] .combo-check-list,
 body[data-app-theme="dark"] .menu-item .emoji,body[data-app-theme="dark"] .menu-photo,
 body[data-app-theme="dark"] .portion-btn,body[data-app-theme="dark"] .combo-drink-opts select,
-body[data-app-theme="dark"] .ready-row input{background:#121418;}
+body[data-app-theme="dark"] .ready-row input,
+body[data-app-theme="dark"] .rep-card,body[data-app-theme="dark"] .mycombo-card,
+body[data-app-theme="dark"] .mc-builder-item{background:#121418;}
 .theme-anim,.theme-anim *{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease !important;}
 
 /* ================= Панель оформления (fab) ================= */
@@ -778,6 +854,25 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
 .utheme-card h3{margin:0 0 6px 0;color:var(--accent);}
 .utheme-card p{margin:0 0 10px 0;color:var(--text);font-size:14px;}
 .delivery-note{font-size:13px;color:var(--muted);margin-top:4px;}
+.fav-heart {
+    position: absolute; top: 10px; right: 10px; z-index: 5;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(212,175,55,.35); background: rgba(12,13,15,.85);
+    cursor: pointer; font-size: 17px; line-height: 34px; text-align: center;
+    transition: transform .15s ease; font-family: inherit;
+}
+.fav-heart:active { transform: scale(.85); }
+.rec-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.4); min-width: 168px; max-width: 210px;
+    display: flex; flex-direction: column; position: relative; flex-shrink: 0;
+}
+.rec-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+.rec-card .menu-photo { width: 100%; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+.rec-card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); min-height: 34px; }
+.rec-card .rec-emoji { font-size: 44px; text-align: center; margin-bottom: 8px; }
+.rec-card .btn { padding: 7px 12px; font-size: 12px; }
 </style>
 </head>
 <body data-theme="bk">
@@ -803,8 +898,8 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
         <div class="upd-card"><span class="uc-ico">🚀</span><span class="uc-txt">Обновлённый интерфейс</span></div>
         <div class="upd-card"><span class="uc-ico">✨</span><span class="uc-txt">Новые анимации и эффекты</span></div>
         <div class="upd-card"><span class="uc-ico">🧺</span><span class="uc-txt">Более стильные карточки блюд</span></div>
-        <div class="upd-card"><span class="uc-ico">⚡</span><span class="uc-txt">Обновлённые корзина и заказ</span></div>
-        <div class="upd-card"><span class="uc-ico">❤️</span><span class="uc-txt">Улучшенный пользовательский опыт</span></div>
+        <div class="upd-card"><span class="uc-ico">🔁</span><span class="uc-txt">Повторение прошлых заказов</span></div>
+        <div class="upd-card"><span class="uc-ico">🧩</span><span class="uc-txt">Свои комбо — конструктор наборов</span></div>
     </div>
     <button class="upd-btn" id="upd-open">Открыть обновлённое приложение<span class="arrow">›</span></button>
 </div>
@@ -850,6 +945,7 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
     <nav>
         <button id="tab-menu" class="active" onclick="showTab('menu')"><span class="nav-ico">🍽</span>Меню</button>
         <button id="tab-cart" onclick="showTab('cart')"><span class="nav-ico">🛒</span>Корзина</button>
+        <button id="tab-mycombos" onclick="showTab('mycombos')"><span class="nav-ico">🧩</span>Комбо</button>
         <button id="tab-orders" onclick="showTab('orders')"><span class="nav-ico">📋</span>Заказы</button>
         <button id="tab-admin" onclick="showTab('admin')"><span class="nav-ico">🔐</span>Админ</button>
     </nav>
@@ -857,6 +953,14 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
     <!-- МЕНЮ -->
     <div id="page-menu" class="page active">
         <div id="blocks-container"></div>
+
+        <!-- ЗАКАЗЫВАЛИ РАНЬШЕ -->
+        <div id="repeat-block" class="repeat-block" style="display:none;">
+            <h2>🔁 Заказывали раньше</h2>
+            <p class="rb-sub">Ваши последние блюда — повторите любимый заказ в одно нажатие</p>
+            <div class="rep-row" id="rep-row"></div>
+            <button class="btn btn-outline repeat-all-btn" id="rep-all-btn" onclick="repeatWholeOrder()">🔁 Повторить весь последний заказ</button>
+        </div>
 
         <div class="card">
             <h2>🍽 Меню</h2>
@@ -900,6 +1004,16 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
                 </div>
             </div>
             <button class="btn btn-outline" style="width:100%;" onclick="openReviewsList()">Посмотреть все отзывы 💬</button>
+        </div>
+    </div>
+
+    <!-- МОИ КОМБО -->
+    <div id="page-mycombos" class="page">
+        <div class="card">
+            <h2>🧩 Мои комбо</h2>
+            <p class="muted" style="padding:0;">Соберите свой набор из любимых блюд — и заказывайте его одним нажатием.</p>
+            <button class="btn btn-primary" style="width:100%;margin:12px 0;" onclick="openMyComboBuilder()">➕ Создать новое комбо</button>
+            <div id="mycombos-container"><div class="muted">Загрузка...</div></div>
         </div>
     </div>
 
@@ -1203,6 +1317,23 @@ body[data-app-theme="dark"] .ready-row input{background:#121418;}
             <div id="combo-body"></div>
             <button class="btn btn-primary" onclick="confirmCombo()">Добавить в заказ 🍽️</button>
             <button class="btn btn-outline" onclick="closeComboModal()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- КОНСТРУКТОР «МОИ КОМБО» -->
+    <div id="mycombo-modal" class="mycombo-modal">
+        <div class="card">
+            <h2 id="mycombo-modal-title">🧩 Новое комбо</h2>
+            <div class="form-group">
+                <label>Название набора</label>
+                <input type="text" id="mycombo-name" placeholder="Например: Мой любимый обед">
+            </div>
+            <div class="form-group">
+                <label>Блюда набора (количество меняется кнопками)</label>
+                <div id="mycombo-picker" class="combo-check-list"><div class="muted" style="padding:5px 0;">Загрузка меню...</div></div>
+            </div>
+            <button class="btn btn-primary" onclick="saveMyCombo()">💾 Сохранить комбо</button>
+            <button class="btn btn-outline" onclick="closeMyComboBuilder()">Отмена</button>
         </div>
     </div>
 
@@ -1537,6 +1668,26 @@ function checkNotificationPermission() {
     }
 }
 
+// ---------- Опция доставки «Оставить у дверей» ----------
+function ensureDeliveryOption() {
+    const dg = document.getElementById('delivery-group');
+    if (!dg || document.getElementById('delivery-door-option')) return;
+    const row = document.createElement('div');
+    row.className = 'check-row';
+    row.id = 'delivery-door-option';
+    row.style.marginTop = '10px';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'delivery-leave-at-door';
+    const lb = document.createElement('label');
+    lb.htmlFor = 'delivery-leave-at-door';
+    lb.style.cssText = 'margin:0;font-weight:400;';
+    lb.textContent = '🚪 Оставить у дверей (без передачи в руки)';
+    row.appendChild(cb);
+    row.appendChild(lb);
+    dg.appendChild(row);
+}
+
 // ---------- Режим работы заведения ----------
 function isWithinHours() {
     const h = new Date().getHours();
@@ -1604,7 +1755,7 @@ if (configReady) {
 
 // ---------- Вкладки ----------
 function showTab(name) {
-    ['menu', 'cart', 'orders', 'admin', 'fav'].forEach(function(t) {
+    ['menu', 'cart', 'orders', 'admin', 'mycombos'].forEach(function(t) {
         const pg = document.getElementById('page-' + t);
         if (pg) pg.classList.toggle('active', t === name);
         const tabBtn = document.getElementById('tab-' + t);
@@ -1613,6 +1764,7 @@ function showTab(name) {
     if (name === 'menu') hideBanner();
     if (name !== 'cart') window.scrollTo(0, 0);
     if (name === 'cart') luxSound.play('openCart');
+    if (name === 'mycombos') renderMyCombos();
     updateShopStatus();
 }
 
@@ -1638,6 +1790,7 @@ function setMode(mode) {
     document.getElementById('mode-delivery').classList.toggle('active', mode === 'Доставка');
     const dg = document.getElementById('delivery-group');
     if (dg) dg.style.display = (mode === 'Доставка') ? 'block' : 'none';
+    if (mode === 'Доставка') ensureDeliveryOption();
 }
 
 // ---------- Настройки ----------
@@ -2952,12 +3105,324 @@ function renderCart(highlightIndex) {
 }
 
 function currentVisibleTab() {
-    const pages = ['menu', 'cart', 'orders', 'admin', 'fav'];
+    const pages = ['menu', 'cart', 'orders', 'admin', 'mycombos'];
     for (let i = 0; i < pages.length; i++) {
         const pg = document.getElementById('page-' + pages[i]);
         if (pg && pg.classList.contains('active')) return pages[i];
     }
     return 'menu';
+}
+
+// ---------- Повтор заказа ----------
+function findMenuItemByName(name) {
+    return allMenuItems.find(function(m) {
+        return m.name.toLowerCase() === String(name).toLowerCase();
+    });
+}
+
+function repeatItemsList(items, sourceLabel) {
+    let added = 0, skipped = 0;
+    (items || []).forEach(function(i) {
+        const mi = findMenuItemByName(i.name);
+        if (mi && mi.soldOut) {
+            skipped++;
+            return;
+        }
+        addToCart(i.name, i.qty || 1, i.note || '');
+        added++;
+    });
+    let msg = '';
+    if (added > 0) msg = 'Добавлено в корзину: ' + added + ' поз. 🔁';
+    if (skipped > 0) msg += (msg ? '\n' : '') + '⛔ Пропущено (нет в наличии): ' + skipped;
+    if (!msg) msg = 'Этих блюд больше нет в меню 😔';
+    else msg += (sourceLabel ? '\n' + sourceLabel : '');
+    alert(msg);
+    if (added > 0) luxHaptic([15, 30, 15]);
+}
+
+function repeatWholeOrder() {
+    const list = myOrdersList();
+    if (list.length === 0) return;
+    const last = list[0];
+    repeatItemsList(last.items, 'Повторён заказ ' + (last.code || ''));
+}
+
+function renderRepeatBlock() {
+    const block = document.getElementById('repeat-block');
+    const row = document.getElementById('rep-row');
+    const allBtn = document.getElementById('rep-all-btn');
+    if (!block || !row) return;
+    const list = myOrdersList();
+    if (list.length === 0) {
+        block.style.display = 'none';
+        return;
+    }
+    block.style.display = 'block';
+    row.innerHTML = '';
+
+    // собираем блюда из последних 5 заказов пользователя (без дублей)
+    const seen = {};
+    let cardCount = 0;
+    for (let oi = 0; oi < list.length && cardCount < 6; oi++) {
+        const order = list[oi];
+        (order.items || []).forEach(function(i) {
+            if (seen[i.name] || cardCount >= 6) return;
+            const mi = findMenuItemByName(i.name);
+            if (!mi) return;
+            seen[i.name] = 1;
+            cardCount++;
+            const card = document.createElement('div');
+            card.className = 'rep-card';
+            if (mi.photo) {
+                const img = document.createElement('img');
+                img.className = 'rep-photo';
+                img.src = mi.photo;
+                img.alt = mi.name;
+                card.appendChild(img);
+            } else {
+                const em = document.createElement('div');
+                em.className = 'rep-emoji';
+                em.textContent = mi.emoji || '🍲';
+                card.appendChild(em);
+            }
+            const t = document.createElement('h4');
+            t.textContent = mi.name;
+            const n = document.createElement('p');
+            n.className = 'rep-note';
+            n.textContent = (i.note ? i.note : 'Без особых настроек') + ' · × ' + (i.qty || 1);
+            const b = document.createElement('button');
+            b.className = 'btn btn-primary';
+            b.textContent = mi.soldOut ? 'Нет в наличии ⛔' : '🔁 Повторить';
+            if (mi.soldOut) {
+                b.disabled = true;
+                b.style.opacity = '0.6';
+            } else {
+                b.onclick = function() {
+                    addToCart(mi.name, i.qty || 1, i.note || '');
+                    alert("«" + mi.name + "» снова в корзине 🔁");
+                };
+            }
+            card.appendChild(t);
+            card.appendChild(n);
+            card.appendChild(b);
+            row.appendChild(card);
+        });
+    }
+    allBtn.style.display = cardCount > 0 ? 'block' : 'none';
+}
+
+// ---------- Мои комбо (конструктор) ----------
+let myCombos = [];
+let myComboEditing = null;
+
+function myComboKey() {
+    return 'stolovaya_mycombos_' + deviceId;
+}
+
+function loadMyCombos() {
+    try {
+        myCombos = JSON.parse(localStorage.getItem(myComboKey()) || '[]') || [];
+    } catch (e) {
+        myCombos = [];
+    }
+}
+
+function saveMyCombosStorage() {
+    try {
+        localStorage.setItem(myComboKey(), JSON.stringify(myCombos));
+    } catch (e) {}
+}
+
+function openMyComboBuilder(editIndex) {
+    myComboEditing = (typeof editIndex === 'number') ? editIndex : null;
+    document.getElementById('mycombo-modal-title').textContent =
+        myComboEditing === null ? '🧩 Новое комбо' : '🧩 Редактирование комбо';
+    const nameInput = document.getElementById('mycombo-name');
+    nameInput.value = myComboEditing === null ? '' : (myCombos[myComboEditing].name || '');
+    renderMyComboPicker(myComboEditing === null ? null : myCombos[myComboEditing].items);
+    document.getElementById('mycombo-modal').classList.add('open');
+}
+
+function closeMyComboBuilder() {
+    document.getElementById('mycombo-modal').classList.remove('open');
+    myComboEditing = null;
+}
+
+function renderMyComboPicker(existingItems) {
+    const picker = document.getElementById('mycombo-picker');
+    picker.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        picker.innerHTML = '<div class="muted" style="padding:5px 0;">Сначала добавьте блюда в меню (нужен админ).</div>';
+        return;
+    }
+    allMenuItems.forEach(function(item) {
+        const row = document.createElement('div');
+        row.className = 'mc-builder-item';
+        if (item.photo) {
+            const img = document.createElement('img');
+            img.src = item.photo;
+            img.alt = item.name;
+            row.appendChild(img);
+        } else {
+            const em = document.createElement('span');
+            em.className = 'mci-emoji';
+            em.textContent = item.emoji || '🍲';
+            row.appendChild(em);
+        }
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<span></span><small></small>';
+        grow.querySelector('span').textContent = item.name;
+        grow.querySelector('small').textContent = (item.category || 'Другое') + (item.soldOut ? ' · ⛔ нет в наличии' : '');
+        const qty = document.createElement('div');
+        qty.className = 'mc-qty';
+        const minus = document.createElement('button');
+        minus.textContent = '−';
+        const val = document.createElement('span');
+        val.className = 'mci-q';
+        let q = 0;
+        if (existingItems) {
+            const found = (existingItems || []).find(function(e) { return e.name === item.name; });
+            if (found) q = found.qty || 1;
+        }
+        val.textContent = q;
+        if (q > 0) val.classList.add('active-q');
+        const plus = document.createElement('button');
+        plus.textContent = '+';
+        minus.onclick = function() {
+            if (q > 0) q--;
+            val.textContent = q;
+            val.classList.toggle('active-q', q > 0);
+            luxSound.play('tap');
+        };
+        plus.onclick = function() {
+            if (item.soldOut) return;
+            q++;
+            val.textContent = q;
+            val.classList.add('active-q');
+            luxSound.play('tap');
+        };
+        qty.appendChild(minus);
+        qty.appendChild(val);
+        qty.appendChild(plus);
+        row.appendChild(grow);
+        row.appendChild(qty);
+        picker.appendChild(row);
+    });
+}
+
+function saveMyCombo() {
+    const name = document.getElementById('mycombo-name').value.trim();
+    if (!name) { alert("Дайте набору название 🙂"); return; }
+    const items = [];
+    document.querySelectorAll('#mycombo-picker .mc-builder-item').forEach(function(row) {
+        const q = parseInt(row.querySelector('.mci-q').textContent, 10) || 0;
+        if (q <= 0) return;
+        const item = allMenuItems[Array.prototype.indexOf.call(
+            document.querySelectorAll('#mycombo-picker .mc-builder-item'), row)];
+        if (!item) return;
+        items.push({ name: item.name, qty: q, note: '' });
+    });
+    if (items.length === 0) { alert("Добавьте хотя бы одно блюдо в набор 🙂"); return; }
+    if (myComboEditing === null) {
+        myCombos.unshift({ name: name, items: items, created: new Date().toLocaleString() });
+    } else {
+        myCombos[myComboEditing] = { name: name, items: items, created: myCombos[myComboEditing].created || new Date().toLocaleString() };
+    }
+    saveMyCombosStorage();
+    closeMyComboBuilder();
+    renderMyCombos();
+    alert("Комбо сохранено 🧩");
+}
+
+function deleteMyCombo(index) {
+    if (!confirm("Удалить комбо «" + myCombos[index].name + "»?")) return;
+    myCombos.splice(index, 1);
+    saveMyCombosStorage();
+    renderMyCombos();
+}
+
+function addMyComboToCart(index) {
+    const combo = myCombos[index];
+    if (!combo) return;
+    const available = [];
+    const unavailable = [];
+    combo.items.forEach(function(i) {
+        const mi = findMenuItemByName(i.name);
+        if (mi && mi.soldOut) unavailable.push(i.name);
+        else available.push(i);
+    });
+    if (available.length === 0) {
+        alert("Все блюда из этого набора сейчас недоступны ⛔");
+        return;
+    }
+    if (unavailable.length > 0) {
+        if (!confirm("⛔ Нет в наличии: " + unavailable.join(', ') + ".\n\nДобавить остальные блюда из набора?")) return;
+    }
+    available.forEach(function(i) {
+        addToCart(i.name, i.qty || 1, i.note || 'из моего комбо «' + combo.name + '»');
+    });
+    alert("Набор добавлен в корзину: " + available.length + " поз. 🧩\nПроверьте и подтвердите заказ в корзине.");
+}
+
+function renderMyCombos() {
+    const container = document.getElementById('mycombos-container');
+    if (!container) return;
+    container.innerHTML = '';
+    if (myCombos.length === 0) {
+        container.innerHTML = '<div class="muted">Пока нет своих наборов. Нажмите «Создать новое комбо» 🧩</div>';
+        return;
+    }
+    myCombos.forEach(function(combo, index) {
+        const card = document.createElement('div');
+        card.className = 'mycombo-card';
+        const photos = document.createElement('div');
+        photos.className = 'mycombo-photos';
+        combo.items.slice(0, 4).forEach(function(i) {
+            const mi = findMenuItemByName(i.name);
+            if (mi && mi.photo) {
+                const img = document.createElement('img');
+                img.src = mi.photo;
+                img.alt = mi.name;
+                photos.appendChild(img);
+            } else {
+                const em = document.createElement('div');
+                em.className = 'mc-emoji';
+                em.textContent = (mi && mi.emoji) ? mi.emoji : '🍲';
+                photos.appendChild(em);
+            }
+        });
+        const nameEl = document.createElement('div');
+        nameEl.className = 'mycombo-name';
+        nameEl.textContent = combo.name;
+        const listEl = document.createElement('div');
+        listEl.className = 'mycombo-list';
+        listEl.innerHTML = combo.items.map(function(i) {
+            return (i.qty > 1 ? i.qty + '× ' : '') + i.name;
+        }).join(' · ');
+        const btns = document.createElement('div');
+        btns.className = 'mycombo-btns';
+        const add = document.createElement('button');
+        add.className = 'btn btn-primary';
+        add.textContent = '🛒 Добавить в корзину';
+        add.onclick = function() { addMyComboToCart(index); };
+        const edit = document.createElement('button');
+        edit.className = 'btn btn-outline';
+        edit.textContent = '✎ Изменить';
+        edit.onclick = function() { openMyComboBuilder(index); };
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger';
+        del.textContent = '🗑';
+        del.onclick = function() { deleteMyCombo(index); };
+        btns.appendChild(add);
+        btns.appendChild(edit);
+        btns.appendChild(del);
+        card.appendChild(photos);
+        card.appendChild(nameEl);
+        card.appendChild(listEl);
+        card.appendChild(btns);
+        container.appendChild(card);
+    });
 }
 
 // ---------- Успешное оформление ----------
@@ -2988,6 +3453,7 @@ function checkout() {
     myName = customerName;
     let comment = document.getElementById('customer-comment').value.trim();
 
+    let leaveAtDoor = false;
     if (orderMode === 'Доставка') {
         const addrEl = document.getElementById('delivery-address');
         const deliveryAddress = addrEl ? addrEl.value.trim() : '';
@@ -2995,7 +3461,10 @@ function checkout() {
             alert("Укажите, куда доставить — поле «Куда доставить?» 🚚");
             return;
         }
-        comment = (comment ? comment + ' | ' : '') + '🚚 Доставка: ' + deliveryAddress + ' (доставка 10 ₽)';
+        const doorCb = document.getElementById('delivery-leave-at-door');
+        leaveAtDoor = !!(doorCb && doorCb.checked);
+        comment = (comment ? comment + ' | ' : '') + '🚚 Доставка: ' + deliveryAddress + ' (доставка 10 ₽)' +
+            (leaveAtDoor ? ' | 🚪 Оставить у дверей' : ' | 🤝 Передать в руки');
     }
 
     const items = cart.map(function(i) {
@@ -3008,6 +3477,7 @@ function checkout() {
         comment: comment,
         items: items,
         mode: orderMode,
+        leaveAtDoor: leaveAtDoor,
         status: 'Принят',
         readyTime: '',
         deviceId: deviceId,
@@ -3015,12 +3485,15 @@ function checkout() {
     };
     if (cloudMode) {
         firebase.database().ref('orders').push(order).then(function() {
-            const modeText = orderMode === 'Доставка' ? orderMode + ' (+10 ₽ доставка)' : orderMode;
+            const modeText = orderMode === 'Доставка'
+                ? (orderMode + ' (+10 ₽ доставка, ' + (leaveAtDoor ? 'оставить у дверей' : 'передать в руки') + ')')
+                : orderMode;
             cart = [];
             renderCart();
             document.getElementById('customer-comment').value = '';
             showSuccess(orderCode, modeText);
             showTab('orders');
+            renderRepeatBlock();
         }).catch(function(err) {
             alert("Ошибка отправки: " + err);
         });
@@ -3033,13 +3506,20 @@ function checkout() {
 }
 
 // ---------- Заказы + уведомления ----------
-const PROGRESS_STEPS = ['Принят', 'Готовится', 'Готов к выдаче', 'Завершён'];
+const PROGRESS_STEPS_BASE = ['Принят', 'Готовится', 'Готов к выдаче', 'Завершён'];
+const PROGRESS_STEPS_DELIVERY = ['Принят', 'Готовится', 'Готов к выдаче', 'В пути', 'Доставлен', 'Завершён'];
 
-function buildProgressBar(status) {
+function stepsFor(order) {
+    return (order.mode === 'Доставка') ? PROGRESS_STEPS_DELIVERY : PROGRESS_STEPS_BASE;
+}
+
+function buildProgressBar(order) {
+    const status = order.status || 'Принят';
     const wrap = document.createElement('div');
     wrap.className = 'ord-progress';
-    const idx = PROGRESS_STEPS.indexOf(status);
-    PROGRESS_STEPS.forEach(function(st, i) {
+    const steps = stepsFor(order);
+    const idx = steps.indexOf(status);
+    steps.forEach(function(st, i) {
         const step = document.createElement('div');
         step.className = 'op-step' + (i < idx ? ' done' : i === idx ? ' current' : '');
         const dot = document.createElement('div');
@@ -3051,7 +3531,7 @@ function buildProgressBar(status) {
         step.appendChild(dot);
         step.appendChild(lbl);
         wrap.appendChild(step);
-        if (i < PROGRESS_STEPS.length - 1) {
+        if (i < steps.length - 1) {
             const line = document.createElement('div');
             line.className = 'op-line' + (i < idx ? ' done' : '');
             wrap.appendChild(line);
@@ -3060,10 +3540,21 @@ function buildProgressBar(status) {
     return wrap;
 }
 
+function confirmDeliveryReceived(orderKey) {
+    const order = allOrders[orderKey];
+    if (!order) return;
+    if (!confirm("Подтверждаете, что забрали заказ " + (order.code || '') + "?")) return;
+    if (cloudMode) {
+        firebase.database().ref('orders/' + orderKey + '/status').set('Завершён').then(function() {
+            alert("Спасибо! Заказ завершён 💛\nНе забудьте оценить его — звёздочка ждёт вас ниже.");
+        });
+    }
+}
+
 function renderOrderCard(order, forAdmin) {
     const div = document.createElement('div');
     const status = order.status || 'Принят';
-    div.className = 'order-card' + (status === 'Готов к выдаче' ? ' card-ready' : '');
+    div.className = 'order-card' + ((status === 'Готов к выдаче' || status === 'Доставлен') ? ' card-ready' : '');
     const mode = order.mode || 'В заведении';
     const modeClass = mode === 'С собой' ? 'mode-takeaway'
         : mode === 'Доставка' ? 'mode-delivery' : 'mode-dinein';
@@ -3072,11 +3563,26 @@ function renderOrderCard(order, forAdmin) {
         '<strong>' + (order.customer || 'Гость') + '</strong> · ' + (order.timestamp || '') +
         ' <span class="mode-tag ' + modeClass + '">' + mode + '</span><br>' +
         '<strong>Статус: </strong><span class="status-tag st-' + status + '">' + status + '</span>';
+    if (mode === 'Доставка' && order.leaveAtDoor) html += ' <span class="mode-tag mode-takeaway">🚪 У дверей</span>';
     if (order.readyTime) html += '<br><strong>⏰ Будет готов: </strong><span class="ready-time">' + order.readyTime + '</span>';
     if (order.comment) html += '<br><strong>Комментарий: </strong>' + order.comment;
     div.innerHTML = html;
 
-    div.appendChild(buildProgressBar(status));
+    div.appendChild(buildProgressBar(order));
+
+    // фото доставки для заказа «у дверей»
+    if (mode === 'Доставка' && order.leaveAtDoor && order.deliveryPhoto) {
+        const photoTitle = document.createElement('div');
+        photoTitle.className = 'rating-count';
+        photoTitle.style.marginTop = '8px';
+        photoTitle.textContent = '📸 Фото доставки от курьера:';
+        div.appendChild(photoTitle);
+        const ph = document.createElement('img');
+        ph.src = order.deliveryPhoto;
+        ph.alt = 'Фото доставки';
+        ph.style.cssText = 'max-width:100%;max-height:240px;border-radius:14px;margin-top:6px;border:1px solid rgba(212,175,55,.35);';
+        div.appendChild(ph);
+    }
 
     (order.items || []).forEach(function(i) {
         const line = document.createElement('div');
@@ -3084,6 +3590,18 @@ function renderOrderCard(order, forAdmin) {
         line.textContent = '🍲 ' + i.name + ' × ' + i.qty + (i.note ? ' — ' + i.note : '');
         div.appendChild(line);
     });
+
+    // Кнопка «Забрал заказ» — только для доставки «у дверей», когда курьер доставил
+    if (!forAdmin && mode === 'Доставка' && order.leaveAtDoor &&
+        status === 'Доставлен' && status !== 'Завершён') {
+        const takeBtn = document.createElement('button');
+        takeBtn.className = 'btn btn-success';
+        takeBtn.style.marginTop = '10px';
+        takeBtn.style.width = '100%';
+        takeBtn.textContent = '✅ Забрал заказ — завершить';
+        takeBtn.onclick = function() { confirmDeliveryReceived(order._key); };
+        div.appendChild(takeBtn);
+    }
 
     if (!forAdmin && status === 'Завершён' && !order.rated) {
         const rateBtn = document.createElement('button');
@@ -3104,7 +3622,11 @@ function renderOrderCard(order, forAdmin) {
     if (forAdmin) {
         const btns = document.createElement('div');
         btns.className = 'status-btns';
-        STATUS_LIST.forEach(function(st) {
+        // для доставки добавляем статусы «В пути» и «Доставлен»
+        const list = (order.mode === 'Доставка')
+            ? ['Принят', 'Готовится', 'Готов к выдаче', 'В пути', 'Доставлен', 'Завершён']
+            : STATUS_LIST;
+        list.forEach(function(st) {
             const b = document.createElement('button');
             b.className = 'status-btn st-' + st;
             b.textContent = st;
@@ -3165,13 +3687,19 @@ function startOrdersListener() {
                     pushNotification('🔔 Новый заказ ' + code + '!', (order.customer || 'Гость') + ': ' + list);
                 }
 
-                if (prevStatus !== undefined && prevStatus !== status && status === 'Готов к выдаче') {
-                    if (isMine || (!order.deviceId && (!myName || order.customer === myName))) {
+                if (prevStatus !== undefined && prevStatus !== status) {
+                    if (status === 'Готов к выдаче' && (isMine || (!order.deviceId && (!myName || order.customer === myName)))) {
                         beep();
                         const ready = order.readyTime ? ' Будет готов в ' + order.readyTime + '.' : ' Забирайте!';
                         const msg = '✅ Заказ ' + code + ' готов к выдаче!' + ready + ' 💛';
                         showBanner(msg, 'order-ready');
                         pushNotification('✅ Заказ ' + code + ' готов!', 'Ваш заказ готов к выдаче.' + (order.readyTime ? ' Время: ' + order.readyTime : ''));
+                    }
+                    if (status === 'Доставлен' && isMine) {
+                        beep();
+                        const door = order.leaveAtDoor ? ' Заказ у ваших дверей 🚪' : ' Заказ доставлен 🤝';
+                        showBanner('📦 Заказ ' + code + ' доставлен!' + door, 'order-ready');
+                        pushNotification('📦 Заказ ' + code + ' доставлен!', door + (order.leaveAtDoor ? ' Заберите его и нажмите «Забрал заказ».' : ''));
                     }
                 }
 
@@ -3181,10 +3709,11 @@ function startOrdersListener() {
 
         renderMyOrders();
         renderAdminOrders();
+        renderRepeatBlock();
     });
 }
 
-// Фильтрация: только свои заказы (исправление чужих заказов)
+// Фильтрация: только свои заказы
 function myOrdersList() {
     return Object.keys(allOrders)
         .map(function(k) { allOrders[k]._key = k; return allOrders[k]; })
@@ -3254,7 +3783,7 @@ function updateProfileStats() {
     });
     const done = mine.filter(function(k) { return allOrders[k].status === 'Завершён'; }).length;
     document.getElementById('profile-stats').textContent =
-        '📦 Заказов: ' + mine.length + ' · ✅ Завершено: ' + done + ' · ⭐ Отзывов о нас: ' + Object.keys(allReviews).length;
+        '📦 Заказов: ' + mine.length + ' · ✅ Завершено: ' + done + ' · 🧩 Моих комбо: ' + myCombos.length + ' · ⭐ Отзывов о нас: ' + Object.keys(allReviews).length;
 }
 
 function saveProfile() {
@@ -3301,6 +3830,7 @@ function logoutAdmin() {
 
 // ---------- Запуск ----------
 if (myName) document.getElementById('customer-name').value = myName;
+ensureDeliveryOption();
 checkNotificationPermission();
 updateShopStatus();
 renderCart();
@@ -3310,10 +3840,12 @@ loadCombos();
 loadReviews();
 startOrdersListener();
 startSettingsListener();
+loadMyCombos();
+renderMyCombos();
 
 // ---------- ЭКРАН «МЫ ОБНОВИЛИСЬ» ----------
 (function () {
-    const UPDATE_VERSION = 'v2';
+    const UPDATE_VERSION = 'v3';
     const FLAG = 'stolovaya_update_seen';
 
     function showUpdateScreen() {
@@ -3331,7 +3863,6 @@ startSettingsListener();
         document.getElementById('upd-close').addEventListener('click', close);
     }
 
-    // показать после скрытия splash-заставки
     window.addEventListener('load', function () {
         setTimeout(showUpdateScreen, 2400);
     });
@@ -3348,314 +3879,410 @@ setTimeout(function() {
 }, 2500);
 </script>
 <script>
-/* ============ LUXURY SCRIPTS: избранное, рекомендации, настройки ============ */
+/* ============ LUXURY: общие помощники ============ */
+function LS(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function setLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-// Инициализация личных настроек пользователя
-var userFavorites = JSON.parse(LS('stolovaya_favorites', '[]'));
-var personalTheme = LS('stolovaya_personal_theme', '');
+var LUX_SOUND_MAP = { tap: 'tap', add: 'add', remove: 'remove', fav: 'add', unfav: 'remove', order: 'order', notif: 'notif', openCart: 'openCart' };
+function luxPlay(name) {
+    var mapped = LUX_SOUND_MAP[name] || name;
+    if (window.playLuxSound) playLuxSound.play(mapped);
+}
+function luxHaptic2(p) {
+    if (LS('lux_haptic_on', '1') !== '1') return;
+    if (!('vibrate' in navigator)) return;
+    var mult = { '1': 0.5, '2': 1, '3': 1.6 }[LS('lux_haptic_int', '2')] || 1;
+    var base = { tap: 8, add: [10, 25, 10], remove: 15, fav: [10, 35, 10], unfav: 12, order: [20, 50, 20], notif: [15, 35, 15] }[p] || 8;
+    var arr = Array.isArray(base) ? base.map(function (x) { return Math.round(x * mult); }) : Math.round(base * mult);
+    try { navigator.vibrate(arr); } catch (e) {}
+}
 
-/* ============ ЛЮКС: избранное ============ */
-function toggleFavorite(itemKey) {
-    const idx = userFavorites.indexOf(itemKey);
+/* ============ ИЗБРАННОЕ ============ */
+var userFavorites = [];
+try { userFavorites = JSON.parse(LS('stolovaya_favorites_' + deviceId, '[]')) || []; } catch (e) { userFavorites = []; }
+
+function isFav(key) { return userFavorites.indexOf(key) !== -1; }
+
+function toggleFavorite(key) {
+    var idx = userFavorites.indexOf(key);
     if (idx !== -1) {
         userFavorites.splice(idx, 1);
-        setLS('stolovaya_favorites', JSON.stringify(userFavorites));
-        sound('unfav');
-        haptic('unfav');
+        luxPlay('unfav'); luxHaptic2('unfav');
     } else {
-        userFavorites.push(itemKey);
-        setLS('stolovaya_favorites', JSON.stringify(userFavorites));
-        sound('fav');
-        haptic('fav');
+        userFavorites.push(key);
+        luxPlay('fav'); luxHaptic2('fav');
     }
-    renderMenu();
+    setLS('stolovaya_favorites_' + deviceId, JSON.stringify(userFavorites));
+    renderMenu(); // перерисуем с сердечками
     renderFavorites();
 }
 
+function makeFavHeart(item) {
+    var heart = document.createElement('button');
+    heart.className = 'fav-heart';
+    heart.title = 'В избранное';
+    heart.textContent = isFav(item._key) ? '❤️' : '🤍';
+    heart.onclick = function (e) {
+        e.stopPropagation();
+        toggleFavorite(item._key);
+        heart.textContent = isFav(item._key) ? '❤️' : '🤍';
+    };
+    return heart;
+}
+
+// вставляем сердечки в карточки меню без перерисовки самого меню
+var _origRenderMenu = (typeof renderMenu === 'function') ? renderMenu : null;
+if (_origRenderMenu) {
+    renderMenu = function () {
+        _origRenderMenu();
+        try {
+            var cards = document.querySelectorAll('#menu-container .menu-item');
+            var visibleItems = allMenuItems.filter(function (item) {
+                return currentCategory === 'Всё' || (item.category || 'Другое') === currentCategory;
+            });
+            var vi = 0;
+            for (var ci = cards.length - 1; ci >= 0; ci--) {
+                var card = cards[ci];
+                if (card.classList.contains('combo-card')) continue;
+                var item = visibleItems[vi] || visibleItems[visibleItems.length - 1 - (cards.length - 1 - ci)];
+                vi++;
+                if (!item || card.querySelector('.fav-heart')) continue;
+                card.style.position = 'relative';
+                card.appendChild(makeFavHeart(item));
+            }
+        } catch (e) {}
+    };
+}
+
+// вкладка «Избранное»: создаём страницу и кнопку навигации динамически
+(function createFavTab() {
+    var nav = document.querySelector('nav');
+    if (nav && !document.getElementById('tab-fav')) {
+        var btn = document.createElement('button');
+        btn.id = 'tab-fav';
+        btn.onclick = function () { showTab('fav'); };
+        btn.innerHTML = '<span class="nav-ico">❤️</span>Избранное';
+        var adminBtn = document.getElementById('tab-admin');
+        nav.insertBefore(btn, adminBtn || null);
+    }
+    var container = document.querySelector('.container');
+    if (container && !document.getElementById('page-fav')) {
+        var page = document.createElement('div');
+        page.id = 'page-fav';
+        page.className = 'page';
+        page.innerHTML =
+            '<div class="card">' +
+            '<h2>❤️ Избранное</h2>' +
+            '<p class="muted" style="padding:0;">Ваши любимые блюда — всегда под рукой.</p>' +
+            '<div id="favorites-container" style="margin-top:12px;"></div>' +
+            '</div>';
+        var footer = container.querySelector('footer');
+        container.insertBefore(page, footer || null);
+    }
+})();
+
 function renderFavorites() {
-    const container = document.getElementById('favorites-container');
+    var container = document.getElementById('favorites-container');
+    if (!container) return;
     container.innerHTML = '';
-    
-    const favItems = allMenuItems.filter(item => 
-        userFavorites.includes(item._key)
-    );
-    
+    var favItems = allMenuItems.filter(function (item) { return isFav(item._key); });
     if (favItems.length === 0) {
-        container.innerHTML = '<div class="muted">Избранное пустое. Сохраняйте любимые блюда ❤️</div>';
+        container.innerHTML = '<div class="muted">Пока пусто. Жмите сердечко 🤍 на карточке блюда — и оно появится здесь ❤️</div>';
         return;
     }
-    
-    favItems.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'rec-card';
-        
-        if (item.photo) {
-            const img = document.createElement('img');
-            img.className = 'menu-photo';
-            img.src = item.photo;
-            card.appendChild(img);
-        } else {
-            const emoji = document.createElement('div');
-            emoji.className = 'rec-emoji';
-            emoji.textContent = item.emoji || '🍲';
-            card.appendChild(emoji);
-        }
-        
-        const title = document.createElement('h4');
-        title.textContent = item.name;
-        card.appendChild(title);
-        
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-primary btn-small';
-        btn.textContent = 'В корзину +';
-        btn.onclick = () => addToCart(item.name, 1, '');
-        card.appendChild(btn);
-        
-        container.appendChild(card);
+    var row = document.createElement('div');
+    row.className = 'rec-row';
+    favItems.forEach(function (item) {
+        row.appendChild(makeDishCard(item, 'В корзину +', function () { addToCart(item.name, 1, ''); }));
     });
+    container.appendChild(row);
 }
 
-/* ============ ЛЮКС: рекомендации ============ */
-function renderDailyRecommendations() {
-    const container = document.getElementById('recommendations-container');
-    container.innerHTML = '';
-    
-    const recItems = shuffleArray(allMenuItems).slice(0, 4);
-    
-    if (recItems.length === 0) return;
-    
-    recItems.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'rec-card';
-        
-        if (item.photo) {
-            const img = document.createElement('img');
-            img.className = 'menu-photo';
-            img.src = item.photo;
-            card.appendChild(img);
-        } else {
-            const emoji = document.createElement('div');
-            emoji.className = 'rec-emoji';
-            emoji.textContent = item.emoji || '🍲';
-            card.appendChild(emoji);
-        }
-        
-        const title = document.createElement('h4');
-        title.textContent = item.name;
-        card.appendChild(title);
-        
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-primary btn-small';
-        btn.textContent = 'Попробовать';
-        btn.onclick = () => addToCart(item.name, 1, '');
-        card.appendChild(btn);
-        
-        container.appendChild(card);
-    });
-}
-
-function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.RANDOM() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-<script>
-/* ============ ЛЮКС: завершение скриптов ============ */
-
-function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
-
-/* ============ ЛЮКС: сюрприз дня ============ */
-function showDailySurprise() {
-    const surpriseContainer = document.getElementById('surprise-container');
-    surpriseContainer.innerHTML = '';
-    
-    if (allMenuItems.length === 0) return;
-    
-    const surpriseItem = shuffleArray(allMenuItems.slice()).shift();
-    
-    const card = document.createElement('div');
-    card.className = 'surprise-card';
-    
-    if (surpriseItem.photo) {
-        const img = document.createElement('img');
+function makeDishCard(item, btnText, onAdd) {
+    var card = document.createElement('div');
+    card.className = 'rec-card';
+    if (item.photo) {
+        var img = document.createElement('img');
         img.className = 'menu-photo';
-        img.src = surpriseItem.photo;
+        img.src = item.photo;
+        img.alt = item.name;
         card.appendChild(img);
     } else {
-        const emoji = document.createElement('div');
-        emoji.className = 'surprise-emoji';
-        emoji.textContent = surpriseItem.emoji || '🍲';
-        card.appendChild(emoji);
+        var em = document.createElement('div');
+        em.className = 'rec-emoji';
+        em.textContent = item.emoji || '🍲';
+        card.appendChild(em);
     }
-    
-    const title = document.createElement('h3');
-    title.className = 'surprise-title';
-    title.textContent = surpriseItem.name;
-    card.appendChild(title);
-    
-    const desc = document.createElement('p');
-    desc.className = 'surprise-desc';
-    desc.textContent = surpriseItem.description || 'Секретное блюдо дня!';
-    card.appendChild(desc);
-    
-    const btn = document.createElement('button');
-    btn.className = 'btn btn-primary btn-large';
-    btn.textContent = 'Попробовать удачу!';
-    btn.onclick = () => addToCart(surpriseItem.name, 1, 'сюрприз дня');
-    card.appendChild(btn);
-    
-    surpriseContainer.appendChild(card);
+    var t = document.createElement('h4');
+    t.textContent = item.name;
+    card.appendChild(t);
+    if (item.soldOut) {
+        var badge = document.createElement('span');
+        badge.className = 'soldout-badge';
+        badge.textContent = 'НЕТ В НАЛИЧИИ';
+        card.appendChild(badge);
+    }
+    var b = document.createElement('button');
+    b.className = 'btn btn-primary';
+    b.textContent = btnText;
+    if (item.soldOut) {
+        b.disabled = true;
+        b.style.opacity = '0.6';
+        b.textContent = 'Нет в наличии ⛔';
+    } else {
+        b.onclick = function () { onAdd(); };
+    }
+    card.appendChild(b);
+    return card;
 }
 
-/* ============ ADMIN PANEL: дополнительные настройки ============ */
-function toggleDarkMode() {
-    document.body.classList.toggle('dark-mode');
-    setLS('stolovaya_dark_mode', document.body.classList.contains('dark-mode') ? '1' : '0');
+/* ============ СОВЕТУЕМ СЕГОДНЯ (без мерцания) ============ */
+function dailySeed() {
+    var d = new Date();
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 }
 
-function applyPersonalTheme() {
-    if (personalTheme) {
-        document.body.style.setProperty('--primary', personalTheme);
-        document.body.style.setProperty('--primary-dark', adjustLightness(personalTheme, -30));
-        document.body.style.setProperty('--accent', adjustLightness(personalTheme, 20));
+function pickDaily(count) {
+    var pool = allMenuItems.filter(function (i) { return !i.soldOut; });
+    if (pool.length === 0) return [];
+    var seed = dailySeed();
+    var res = [];
+    var used = {};
+    while (res.length < Math.min(count, pool.length)) {
+        seed = (seed * 9301 + 49297) % 233280;
+        var idx = Math.floor(seed / 233280 * pool.length) % pool.length;
+        if (!used[idx]) { used[idx] = 1; res.push(pool[idx]); }
+    }
+    return res;
+}
+
+function renderRecommendations() {
+    var container = document.getElementById('recommendations-container');
+    if (!container) return;
+    var picks = pickDaily(4);
+    if (picks.length === 0) { container.innerHTML = ''; return; }
+    container.innerHTML = '';
+    var row = document.createElement('div');
+    row.className = 'rec-row';
+    picks.forEach(function (item) {
+        row.appendChild(makeDishCard(item, 'Попробовать ✨', function () { addToCart(item.name, 1, ''); }));
+    });
+    container.appendChild(row);
+}
+
+(function createRecCard() {
+    var pageMenu = document.getElementById('page-menu');
+    if (pageMenu && !document.getElementById('recommendations-container')) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = '<h2>✨ Советуем сегодня</h2><p class="muted" style="padding:0;">Выборка обновляется раз в день — стабильно и без сюрпризов 😉</p><div id="recommendations-container" style="margin-top:12px;"></div>';
+        var menuCard = pageMenu.querySelector('.card');
+        pageMenu.insertBefore(card, menuCard || null);
+    }
+})();
+
+/* ============ СЮРПРИЗ ДНЯ — 3 способа ============ */
+function shuffleArr(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+}
+
+function surpriseResultFor(mode) {
+    var pool = allMenuItems.filter(function (i) { return !i.soldOut; });
+    if (mode === 'fav') pool = pool.filter(function (i) { return isFav(i._key); });
+    if (pool.length === 0) return null;
+    if (mode === 'daily') {
+        var seed = dailySeed();
+        return pool[seed % pool.length];
+    }
+    return shuffleArr(pool)[0];
+}
+
+function openSurpriseModal() {
+    var modal = document.getElementById('surprise-modal');
+    if (!modal) return;
+    document.getElementById('surprise-result').innerHTML =
+        '<div class="muted" style="padding:8px 0;">Выберите способ — и мы найдём вам блюдо 🎁</div>';
+    modal.classList.add('open');
+}
+
+function closeSurpriseModal() {
+    var modal = document.getElementById('surprise-modal');
+    if (modal) modal.classList.remove('open');
+}
+
+function rollSurprise(mode) {
+    var box = document.getElementById('surprise-result');
+    if (mode === 'fav' && userFavorites.length === 0) {
+        box.innerHTML = '<div class="muted" style="padding:8px 0;">Сначала добавьте блюда в избранное ❤️</div>';
+        return;
+    }
+    var item = surpriseResultFor(mode);
+    if (!item) {
+        box.innerHTML = '<div class="muted" style="padding:8px 0;">Блюд для сюрприза пока нет 😔</div>';
+        return;
+    }
+    var names = { random: '🎲 Случайная удача', fav: '❤️ Из ваших любимых', daily: '📅 Блюдо дня' };
+    box.innerHTML = '';
+    var card = makeDishCard(item, 'В корзину +', function () {
+        addToCart(item.name, 1, 'сюрприз дня 🎁');
+        closeSurpriseModal();
+    });
+    var tag = document.createElement('div');
+    tag.className = 'combo-badge';
+    tag.style.marginBottom = '8px';
+    tag.textContent = names[mode];
+    box.appendChild(tag);
+    box.appendChild(card);
+    luxPlay('add'); luxHaptic2('add');
+}
+
+(function createSurpriseCard() {
+    var pageMenu = document.getElementById('page-menu');
+    if (pageMenu && !document.getElementById('surprise-card')) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.id = 'surprise-card';
+        card.innerHTML =
+            '<h2>🎁 Сюрприз дня</h2>' +
+            '<p class="muted" style="padding:0;">Не можете выбрать? Доверьтесь удаче — три способа на выбор.</p>' +
+            '<button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="openSurpriseModal()">Крутить сюрприз 🎲</button>';
+        var menuCard = pageMenu.querySelector('.card');
+        pageMenu.insertBefore(card, menuCard || null);
+
+        var modal = document.createElement('div');
+        modal.id = 'surprise-modal';
+        modal.className = 'combo-modal';
+        modal.innerHTML =
+            '<div class="card">' +
+            '<h2>🎁 Сюрприз дня</h2>' +
+            '<div class="portion-btns">' +
+            '<button class="portion-btn" onclick="rollSurprise(\'random\')">🎲 Случайно</button>' +
+            '<button class="portion-btn" onclick="rollSurprise(\'fav\')">❤️ Из избранного</button>' +
+            '<button class="portion-btn" onclick="rollSurprise(\'daily\')">📅 Блюдо дня</button>' +
+            '</div>' +
+            '<div id="surprise-result"></div>' +
+            '<button class="btn btn-outline" onclick="closeSurpriseModal()">Закрыть</button>' +
+            '</div>';
+        document.body.appendChild(modal);
+    }
+})();
+
+/* ============ ЛИЧНЫЕ ТЕМЫ + НАСТРОЙКИ (fab) ============ */
+var APP_THEMES = {
+    '':      { name: 'Luxury Black', sw: 'linear-gradient(135deg,#060607,#121316)' },
+    'dark':  { name: 'Тёмный люкс',  sw: 'linear-gradient(135deg,#0B0B0D,#1A1C21)' },
+    'modern':{ name: 'Индиго',       sw: 'linear-gradient(135deg,#0E0E14,#17171F)' },
+    'light': { name: 'Светлый',      sw: 'linear-gradient(135deg,#F4F5F7,#FFFFFF)' }
+};
+
+(function createFab() {
+    if (document.getElementById('utheme-fab')) return;
+    var fab = document.createElement('button');
+    fab.className = 'utheme-fab';
+    fab.id = 'utheme-fab';
+    fab.title = 'Оформление и настройки';
+    fab.textContent = '🎨';
+    fab.onclick = function () {
+        var panel = document.getElementById('utheme-panel');
+        panel.classList.toggle('open');
+        luxPlay('tap');
+    };
+    document.body.appendChild(fab);
+
+    var panel = document.createElement('div');
+    panel.className = 'utheme-panel';
+    panel.id = 'utheme-panel';
+
+    var themeRow = '<h4>🎨 Оформление (только для вас)</h4><div class="utheme-row">';
+    Object.keys(APP_THEMES).forEach(function (key) {
+        themeRow += '<button class="utheme-btn" data-app-theme="' + key + '">' +
+            '<span class="sw" style="background:' + APP_THEMES[key].sw + '"></span>' +
+            APP_THEMES[key].name + '</button>';
+    });
+    themeRow += '</div>';
+
+    panel.innerHTML = themeRow +
+        '<div class="utheme-card">' +
+        '<h3>🔊 Звуки и вибрация</h3>' +
+        '<div class="check-row"><input type="checkbox" id="lux-sound-cb"><label for="lux-sound-cb" style="margin:0;font-weight:500;">Звуки интерфейса</label></div>' +
+        '<div class="form-group"><label>Громкость: <span id="lux-vol-val">50%</span></label>' +
+        '<input type="range" id="lux-vol" min="0" max="100" value="50"></div>' +
+        '<div class="check-row"><input type="checkbox" id="lux-haptic-cb"><label for="lux-haptic-cb" style="margin:0;font-weight:500;">Вибрация</label></div>' +
+        '</div>' +
+        '<div class="utheme-card">' +
+        '<h3>👤 Профиль этого устройства</h3>' +
+        '<p>Имя: <strong>' + (myName || 'не указано') + '</strong></p>' +
+        '<p style="font-size:12px;color:var(--muted);">Имя можно поменять через 👤 в шапке. История заказов и комбо привязаны к этому устройству.</p>' +
+        '</div>';
+
+    document.body.appendChild(panel);
+
+    document.querySelectorAll('.utheme-btn').forEach(function (b) {
+        b.onclick = function () {
+            var key = b.dataset.appTheme;
+            setLS('stolovaya_app_theme', key);
+            applyAppTheme(key);
+            document.querySelectorAll('.utheme-btn').forEach(function (x) {
+                x.classList.toggle('active', x.dataset.appTheme === key);
+            });
+            luxPlay('tap');
+        };
+    });
+
+    var soundCb = panel.querySelector('#lux-sound-cb');
+    var volInp = panel.querySelector('#lux-vol');
+    var volVal = panel.querySelector('#lux-vol-val');
+    var hapticCb = panel.querySelector('#lux-haptic-cb');
+    soundCb.checked = LS('lux_sound_on', '1') === '1';
+    volInp.value = Math.round(parseFloat(LS('lux_sound_vol', '0.5')) * 100);
+    volVal.textContent = volInp.value + '%';
+    hapticCb.checked = LS('lux_haptic_on', '1') === '1';
+    soundCb.onchange = function () { playLuxSound.setOn(soundCb.checked); };
+    volInp.oninput = function () {
+        volVal.textContent = volInp.value + '%';
+        playLuxSound.setVol(volInp.value / 100);
+    };
+    hapticCb.onchange = function () { setLS('lux_haptic_on', hapticCb.checked ? '1' : '0'); };
+
+    var saved = LS('stolovaya_app_theme', '');
+    document.querySelectorAll('.utheme-btn').forEach(function (x) {
+        x.classList.toggle('active', x.dataset.appTheme === saved);
+    });
+})();
+
+function applyAppTheme(key) {
+    if (key) {
+        document.body.dataset.appTheme = key;
+        document.body.classList.add('theme-anim');
+        setTimeout(function () { document.body.classList.remove('theme-anim'); }, 500);
+    } else {
+        delete document.body.dataset.appTheme;
     }
 }
 
-function adjustLightness(color, percentage) {
-    const r = parseInt(color.slice(1, 3), 16);
-    const g = parseInt(color.slice(3, 5), 16);
-    const b = parseInt(color.slice(5, 7), 16);
-    const newR = Math.min(255, Math.max(0, r + (255 * percentage / 100)));
-    const newG = Math.min(255, Math.max(0, g + (255 * percentage / 100)));
-    const newB = Math.min(255, Math.max(0, b + (255 * percentage / 100)));
-    return `#${newR.toString(16).padStart(2, '0')}${newG.toString(16).padStart(2, '0')}${newB.toString(16).padStart(2, '0')}`;
+/* ============ Синхронизация люкс-блоков ============ */
+var _origLoadMenu = (typeof loadMenu === 'function') ? loadMenu : null;
+if (_origLoadMenu) {
+    loadMenu = function () {
+        _origLoadMenu();
+        renderFavorites();
+        renderRecommendations();
+    };
 }
 
-/* ============ ИНИЦИАЛИЗАЦИЯ ============ */
-applyPersonalTheme();
-renderFavorites();
-renderDailyRecommendations();
-showDailySurprise();
-
-/* ============ СТИЛИ ДЛЯ ЛЮКС-КОМПОНЕНТОВ ============ */
-const luxuryStyles = document.createElement('style');
-luxuryStyles.innerHTML = `
-.surprise-card {
-    background: var(--card);
-    border-radius: 24px;
-    padding: 24px;
-    box-shadow: 0 12px 36px rgba(0,0,0,.35);
-<script>
-/* ============ СТИЛИ ДЛЯ ЛЮКС-КОМПОНЕНТОВ (продолжение) ============ */
-luxuryStyles.innerHTML += `
-    .surprise-card {
-        background: var(--card);
-        border-radius: 24px;
-        padding: 24px;
-        box-shadow: 0 12px 36px rgba(0,0,0,.35);
-        max-width: 320px;
-        margin: 0 auto;
-        text-align: center;
-        animation: surpriseFadeIn 1s ease;
-    }
-
-    @keyframes surpriseFadeIn {
-        from { opacity: 0; transform: translateY(-20px); }
-        to { opacity: 1; transform: none; }
-    }
-
-    .surprise-emoji {
-        font-size: 64px;
-        margin: 16px 0;
-    }
-
-    .surprise-title {
-        font-size: 20px;
-        font-weight: 900;
-        color: var(--text);
-        margin: 8px 0 4px;
-    }
-
-    .surprise-desc {
-        font-size: 14px;
-        color: var(--muted);
-        margin: 8px 0 16px;
-    }
-
-    .btn-large {
-        padding: 12px 24px;
-        font-size: 16px;
-        border-radius: 999px;
-        margin-top: 16px;
-    }
-
-    .rec-card {
-        background: var(--card);
-        border: 1px solid var(--card-border);
-        border-radius: 18px;
-        padding: 12px;
-        box-shadow: 0 8px 22px rgba(0,0,0,.4);
-        min-width: 168px;
-        max-width: 210px;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        flex-shrink: 0;
-    }
-
-    .rec-row {
-        display: flex;
-        gap: 12px;
-        overflow-x: auto;
-        padding: 4px 2px 8px;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .fav-heart {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 5;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 1px solid rgba(212,175,55,.35);
-        background: rgba(12,13,15,.85);
-        cursor: pointer;
-        font-size: 17px;
-        line-height: 34px;
-        text-align: center;
-        transition: transform .15s ease;
-    }
-
-    .fav-heart:active {
-        transform: scale(.85);
-    }
-`;
-document.head.appendChild(luxuryStyles);
-
-/* ============ ЗАВЕРШЕНИЕ ДОКУМЕНТА ============ */
-window.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('loading-screen').classList.add('hidden');
-    document.body.classList.remove('loading');
-});
-
-window.addEventListener('beforeunload', () => {
-    // Сохранение состояния
-    setLS('stolovaya_last_tab', currentVisibleTab());
-    setLS('stolovaya_order_mode', orderMode);
-});
-
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-    document.getElementById('splash').classList.add('hide');
-});
+var _origLoadCombos = (typeof loadCombos === 'function') ? loadCombos : null;
+if (_origLoadCombos) {
+    loadCombos = function () {
+        _origLoadCombos();
+        renderFavorites();
+        renderRecommendations();
+    };
+}
 </script>
-
 </body>
 </html>
