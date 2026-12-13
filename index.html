@@ -4286,3 +4286,1528 @@ if (_origLoadCombos) {
 </script>
 </body>
 </html>
+<style>
+/* ================= КУХНЯ ================= */
+.kq-card {
+    background: #0C0D0F; border: 1px solid var(--card-border);
+    border-left: 4px solid var(--primary); border-radius: 14px;
+    padding: 12px; margin-bottom: 10px;
+    animation: cardIn .3s ease both;
+}
+.kq-card.prio { border-left-color: #E06060; box-shadow: 0 0 14px rgba(224,96,96,.15); }
+.kq-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.kq-time { color: var(--muted); font-size: 12px; font-weight: 700; }
+.prio-tag { background: #E06060; color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.kq-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.kq-btns .btn { font-size: 12px; padding: 8px 14px; }
+.kq-items { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* ================= КУРЬЕРЫ ================= */
+.courier-card {
+    background: #0C0D0F; border: 1px solid var(--card-border);
+    border-left: 4px solid #9BC4E0; border-radius: 14px;
+    padding: 12px; margin-bottom: 10px;
+    animation: cardIn .3s ease both;
+}
+.cstat { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.cs-назначен { background: rgba(120,150,220,.2); color: #A5BDEF; }
+.cs-принят { background: rgba(224,150,80,.2); color: #F0B98A; }
+.cs-получен { background: rgba(212,175,55,.2); color: var(--accent); }
+.cs-в пути { background: rgba(155,196,224,.2); color: #9BC4E0; }
+.cs-доставлен { background: rgba(79,191,127,.2); color: #8FD9A8; }
+.assign-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.assign-row select {
+    padding: 8px 10px; border: 1px solid #2A2C30; border-radius: 10px;
+    background: #0C0D0F; color: var(--text); font-family: inherit; font-size: 13px;
+}
+
+/* ================= КАБИНЕТ КУРЬЕРА ================= */
+#courier-overlay {
+    position: fixed; inset: 0; z-index: 9600;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.1), transparent 60%), #060607;
+    color: var(--text); display: none; flex-direction: column; overflow-y: auto;
+    padding: 16px;
+}
+#courier-overlay.show { display: flex; animation: updFade .35s ease; }
+.courier-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; margin: -16px -16px 16px;
+    background: var(--header-grad); border-bottom: 1px solid rgba(212,175,55,.25);
+}
+.courier-top h2 { margin: 0; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--header-title); font-weight: 900; }
+.courier-stats { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.cstat-box {
+    flex: 1; min-width: 90px; background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 12px; text-align: center;
+}
+.cstat-box .num { font-size: 26px; font-weight: 900; color: var(--accent); }
+.cstat-box .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+.cab-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.cab-tab {
+    padding: 9px 16px; border: 1px solid var(--card-border); border-radius: 999px;
+    background: var(--card); color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+}
+.cab-tab.active { background: var(--gold-grad); color: #060607; border-color: transparent; }
+.courier-photo-prev {
+    max-width: 100%; max-height: 200px; border-radius: 12px;
+    border: 1px solid rgba(212,175,55,.35); margin-top: 8px; display: none;
+}
+
+/* ================= СКЛАД ================= */
+.stock-item {
+    background: #0C0D0F; border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 12px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.stock-item .grow { flex: 1; min-width: 130px; }
+.stock-item .s-name { font-weight: 800; font-size: 14px; }
+.stock-item .s-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+.stock-low { color: #F0B98A; font-weight: 800; }
+.stock-out { color: #F0A5A5; font-weight: 800; }
+.stock-warning {
+    background: rgba(224,96,96,.08); border: 1px solid rgba(224,96,96,.4);
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+    font-size: 13px; font-weight: 700; color: #F0A5A5;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.stock-log-item {
+    font-size: 12px; color: var(--muted); font-weight: 600;
+    padding: 6px 0; border-bottom: 1px dashed #26282C;
+}
+
+/* ================= АНАЛИТИКА ================= */
+.an-block { background: #0C0D0F; border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.an-block h4 { margin: 0 0 10px; color: var(--accent); }
+.an-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+.an-row .an-name { flex: 1; min-width: 90px; }
+.an-row .an-val { color: var(--accent); min-width: 30px; text-align: right; }
+.an-track { flex: 2; height: 10px; border-radius: 999px; background: #1F2125; overflow: hidden; min-width: 60px; }
+.an-bar { height: 100%; border-radius: 999px; background: var(--gold-grad); transition: width .6s ease; }
+.an-num-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.an-num { flex: 1; min-width: 110px; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; text-align: center; }
+.an-num .n { font-size: 24px; font-weight: 900; color: var(--accent); }
+.an-num .l { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+/* ================= ЛОЯЛЬНОСТЬ ================= */
+.loyal-badge {
+    display: inline-block; padding: 3px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+    background: var(--gold-grad); color: #060607;
+}
+.ach-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #0C0D0F; border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
+}
+.ach-item.locked { opacity: .45; }
+.ach-item .a-ico { font-size: 26px; }
+.ach-item .a-name { font-weight: 800; font-size: 14px; }
+.ach-item .a-desc { font-size: 12px; color: var(--muted); font-weight: 600; }
+.ach-progress { height: 6px; border-radius: 999px; background: #1F2125; overflow: hidden; margin-top: 4px; }
+.ach-progress div { height: 100%; background: var(--gold-grad); border-radius: 999px; }
+</style>
+
+<script>
+/* ============ НОВЫЕ ВКЛАДКИ АДМИНКИ: Кухня, Курьеры, Склад, Аналитика, Лояльность ============ */
+(function () {
+
+    var NEW_TABS = [
+        { id: 'kitchen',   title: '🍳 Кухня' },
+        { id: 'courier',   title: '🚚 Курьерская' },
+        { id: 'stock',     title: '📦 Склад' },
+        { id: 'analytics', title: '📊 Аналитика' },
+        { id: 'loyalty',   title: '💎 Лояльность' }
+    ];
+
+    var SECTIONS_HTML = {
+        kitchen:
+            '<h3>🍳 Кухня — очередь приготовления</h3>' +
+            '<p class="muted" style="padding:0;">Заказы идут по времени поступления. Нажмите «Приоритет», чтобы поднять заказ наверх.</p>' +
+            '<div id="kitchen-queue"><div class="muted">Загрузка...</div></div>',
+        courier:
+            '<h3>🚚 Курьерская служба</h3>' +
+            '<div class="shop-status-box">' +
+            '<div class="ss-title">🔑 Пароль курьеров</div>' +
+            '<div class="form-group"><input type="text" id="courier-pass-input" placeholder="Новый пароль (сейчас: скрыт)"></div>' +
+            '<button class="btn btn-small btn-primary" onclick="saveCourierPass()">Сохранить пароль</button>' +
+            '</div>' +
+            '<div class="form-group"><label>Добавить курьера (имя)</label><input type="text" id="courier-name-input" placeholder="Например: Папа"></div>' +
+            '<button class="btn btn-primary" onclick="addCourier()">Добавить курьера ➕</button>' +
+            '<div id="couriers-list" style="margin-top:10px;"></div>' +
+            '<hr class="lux-hr">' +
+            '<h3>📦 Доставки — назначение курьеров</h3>' +
+            '<p class="muted" style="padding:0;">Выберите курьера у каждой доставки. Курьер увидит заказ только после назначения.</p>' +
+            '<div id="courier-admin-orders"><div class="muted">Загрузка...</div></div>' +
+            '<button class="btn btn-outline" style="margin-top:10px;" onclick="openCourierCab()">Открыть кабинет курьера 🚚</button>',
+        stock:
+            '<h3>📦 Склад</h3>' +
+            '<div id="stock-warnings"></div>' +
+            '<h4 style="margin:0 0 10px 0;">Добавить продукт</h4>' +
+            '<div class="form-group"><label>Название продукта</label><input type="text" id="stock-name" placeholder="Например: Картофель"></div>' +
+            '<div class="form-group"><label>Количество</label><input type="number" id="stock-qty" value="1" min="0" step="any"></div>' +
+            '<div class="form-group"><label>Единица измерения</label>' +
+            '<select id="stock-unit"><option>шт</option><option>кг</option><option>г</option><option>л</option><option>уп</option></select></div>' +
+            '<div class="form-group"><label>Минимальный остаток (сигнал «мало»)</label><input type="number" id="stock-min" value="0" min="0" step="any"></div>' +
+            '<div class="form-group"><label>Срок годности (не обязательно)</label><input type="date" id="stock-expiry"></div>' +
+            '<div class="form-group"><label>Связать с блюдами меню (когда закончится — предложим отключить)</label>' +
+            '<div id="stock-dishes-picker" class="combo-check-list"><div class="muted" style="padding:5px 0;">Загрузка меню...</div></div></div>' +
+            '<button class="btn btn-primary" onclick="addStockItem()">Добавить на склад ➕</button>' +
+            '<hr class="lux-hr">' +
+            '<h3>Остатки</h3>' +
+            '<div id="stock-list"><div class="muted">Загрузка...</div></div>' +
+            '<hr class="lux-hr">' +
+            '<h3>📜 История операций</h3>' +
+            '<div id="stock-log"><div class="muted">Пока пусто.</div></div>',
+        analytics:
+            '<h3>📊 Аналитика</h3>' +
+            '<div class="form-group"><label>Период</label>' +
+            '<select id="analytics-period" onchange="renderAnalytics()">' +
+            '<option value="today">Сегодня</option>' +
+            '<option value="week">Последние 7 дней</option>' +
+            '<option value="all" selected>Всё время</option>' +
+            '</select></div>' +
+            '<div id="analytics-body"><div class="muted">Загрузка...</div></div>',
+        loyalty:
+            '<h3>💎 Лояльность</h3>' +
+            '<div class="shop-status-box">' +
+            '<div class="ss-title">⭐ Баллы за один завершённый заказ</div>' +
+            '<div class="form-group"><input type="number" id="loyalty-points-input" min="0" value="10"></div>' +
+            '<button class="btn btn-small btn-primary" onclick="saveLoyaltyPoints()">Сохранить</button>' +
+            '</div>' +
+            '<p class="muted" style="padding:0;">Уровни гостей: 🥉 Новичок (0) · 🥈 Бронза (100) · 🥇 Серебро (300) · 💎 Золото (600). Достижения выдаются автоматически.</p>' +
+            '<div id="loyalty-admin-list"><div class="muted">Загрузка...</div></div>'
+    };
+
+    function buildAdminTabs() {
+        var tabsRow = document.querySelector('.admin-tabs');
+        var adminCard = document.querySelector('#admin-content .card');
+        if (!tabsRow || !adminCard) return;
+
+        NEW_TABS.forEach(function (t) {
+            if (!document.getElementById('atab-' + t.id)) {
+                var btn = document.createElement('button');
+                btn.id = 'atab-' + t.id;
+                btn.className = 'admin-tab-btn';
+                btn.textContent = t.title;
+                btn.setAttribute('onclick', "showAdminTab('" + t.id + "')");
+                tabsRow.appendChild(btn);
+            }
+            if (!document.getElementById('admin-sec-' + t.id)) {
+                var sec = document.createElement('div');
+                sec.id = 'admin-sec-' + t.id;
+                sec.className = 'admin-sec';
+                sec.innerHTML = SECTIONS_HTML[t.id];
+                var logout = adminCard.querySelector('p[style*="margin-top:15px"]');
+                adminCard.insertBefore(sec, logout || null);
+            }
+        });
+    }
+
+    // Расширяем переключение вкладок
+    var _origShowAdminTab = window.showAdminTab;
+    window.showAdminTab = function (name) {
+        buildAdminTabs();
+        var handled = false;
+        NEW_TABS.forEach(function (t) {
+            if (t.id === name) handled = true;
+            var sec = document.getElementById('admin-sec-' + t.id);
+            if (sec) sec.classList.toggle('active', t.id === name);
+            var btn = document.getElementById('atab-' + t.id);
+            if (btn) btn.classList.toggle('active', t.id === name);
+        });
+        if (handled) {
+            if (name === 'kitchen') renderKitchenQueue();
+            if (name === 'courier') { renderCouriersAdmin(); renderCourierAdminOrders(); fillCourierPassHint(); }
+            if (name === 'stock') { renderStock(); renderStockLog(); renderStockDishesPicker(); }
+            if (name === 'analytics') renderAnalytics();
+            if (name === 'loyalty') renderLoyaltyAdmin();
+            return;
+        }
+        _origShowAdminTab(name);
+    };
+
+    // Сохранение пароля курьеров в базу (не в код!)
+    window.saveCourierPass = function () {
+        var val = document.getElementById('courier-pass-input').value.trim();
+        if (!val) { alert("Введите новый пароль 🙂"); return; }
+        if (cloudMode) {
+            firebase.database().ref('settings/courierPassword').set(val).then(function () {
+                document.getElementById('courier-pass-input').value = '';
+                alert("Пароль курьеров обновлён ✅");
+            });
+        }
+    };
+    window.fillCourierPassHint = function () {
+        var inp = document.getElementById('courier-pass-input');
+        if (inp) inp.placeholder = settings.courierPassword ? 'Новый пароль (старый скрыт)' : 'Новый пароль (по умолчанию 020513)';
+    };
+
+    buildAdminTabs();
+})();
+
+/* ============ КАБИНЕТ КУРЬЕРА (отдельный экран) ============ */
+(function () {
+
+    var overlay = document.createElement('div');
+    overlay.id = 'courier-overlay';
+    overlay.innerHTML =
+        '<div class="courier-top">' +
+        '<h2>🚚 Столовая Дома · Курьер</h2>' +
+        '<button class="btn btn-danger btn-small" onclick="logoutCourier()">Выйти</button>' +
+        '</div>' +
+        '<div id="courier-login" style="flex:1;display:flex;align-items:center;justify-content:center;">' +
+        '<div class="card" style="width:92%;max-width:380px;">' +
+        '<h2>🔐 Вход для курьера</h2>' +
+        '<div class="form-group"><label>Ваше имя (из списка курьеров)</label>' +
+        '<select id="courier-login-name"><option value="">Выберите имя...</option></select></div>' +
+        '<div class="form-group"><label>Пароль</label>' +
+        '<input type="password" id="courier-login-pass" placeholder="Пароль курьера"></div>' +
+        '<button class="btn btn-primary" style="width:100%;" onclick="loginCourier()">Войти 🚚</button>' +
+        '<button class="btn btn-outline" style="width:100%;" onclick="closeCourierCab()">Закрыть</button>' +
+        '</div></div>' +
+        '<div id="courier-cabinet" style="display:none;flex:1;">' +
+        '<div class="courier-stats" id="courier-stats"></div>' +
+        '<div class="cab-tabs" id="cab-tabs"></div>' +
+        '<div id="courier-cab-list"></div>' +
+        '</div>';
+    document.body.appendChild(overlay);
+
+    window.CAB_TABS = [
+        { id: 'new',      title: '🆕 Новые доставки' },
+        { id: 'wait',     title: '⏳ Ожидают' },
+        { id: 'way',      title: '🛣 В пути' },
+        { id: 'done',     title: '✅ Завершённые' },
+        { id: 'history',  title: '📜 История' }
+    ];
+    window.currentCabTab = 'new';
+
+    window.openCourierCab = function () {
+        document.getElementById('courier-overlay').classList.add('show');
+        var session = LS('stolovaya_courier', '');
+        if (session) {
+            showCourierCabinet(session);
+        } else {
+            document.getElementById('courier-login').style.display = 'flex';
+            document.getElementById('courier-cabinet').style.display = 'none';
+            fillCourierLoginNames();
+        }
+    };
+
+    window.closeCourierCab = function () {
+        document.getElementById('courier-overlay').classList.remove('show');
+    };
+
+    function fillCourierLoginNames() {
+        var sel = document.getElementById('courier-login-name');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">Выберите имя...</option>';
+        (allCouriers || []).forEach(function (n) {
+            var o = document.createElement('option');
+            o.value = n;
+            o.textContent = n;
+            sel.appendChild(o);
+        });
+    }
+    window.fillCourierLoginNames = fillCourierLoginNames;
+
+    window.showCourierCabinet = function (name) {
+        document.getElementById('courier-login').style.display = 'none';
+        document.getElementById('courier-cabinet').style.display = 'block';
+        var top = document.querySelector('#courier-overlay .courier-top h2');
+        top.textContent = '🚚 Кабинет курьера · ' + name;
+        renderCabTabs();
+        renderCourierCab();
+    };
+})();
+</script>
+<script>
+/* ============ КУХНЯ: слушатель + очередь ============ */
+var kitchenPriorities = {};
+try { kitchenPriorities = JSON.parse(LS('stolovaya_kitchen_prio', '{}')) || {}; } catch (e) { kitchenPriorities = {}; }
+
+function renderKitchenQueue() {
+    var container = document.getElementById('kitchen-queue');
+    if (!container) return;
+    container.innerHTML = '';
+
+    var list = Object.keys(allOrders).map(function (k) { allOrders[k]._key = k; return allOrders[k]; });
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Заказов пока нет. Как только поступит новый — он появится здесь 🍳</div>';
+        return;
+    }
+
+    // только активные заказы, не завершённые и не доставленные
+    list = list.filter(function (o) {
+        var st = o.status || 'Принят';
+        return st !== 'Завершён';
+    });
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">Всё приготовлено! Активных заказов нет ✨</div>';
+        return;
+    }
+
+    // сортировка: приоритетные сверху, затем по времени поступления
+    list.sort(function (a, b) {
+        var pa = kitchenPriorities[a._key] ? 1 : 0;
+        var pb = kitchenPriorities[b._key] ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(a.timestamp || '').localeCompare(String(b.timestamp || ''));
+    });
+
+    list.forEach(function (order) {
+        var st = order.status || 'Принят';
+        var card = document.createElement('div');
+        card.className = 'kq-card' + (kitchenPriorities[order._key] ? ' prio' : '');
+
+        var head = document.createElement('div');
+        head.className = 'kq-head';
+        var code = document.createElement('span');
+        code.className = 'code-tag';
+        code.textContent = 'Заказ ' + (order.code || 'F—');
+        var cust = document.createElement('strong');
+        cust.textContent = order.customer || 'Гость';
+        var time = document.createElement('span');
+        time.className = 'kq-time';
+        time.textContent = '· ' + (order.timestamp || '');
+        if (kitchenPriorities[order._key]) {
+            var pr = document.createElement('span');
+            pr.className = 'prio-tag';
+            pr.textContent = '🔥 Приоритет';
+            head.appendChild(pr);
+        }
+        var stTag = document.createElement('span');
+        stTag.className = 'status-tag st-' + st;
+        stTag.textContent = st;
+        head.appendChild(code);
+        head.appendChild(cust);
+        head.appendChild(time);
+        head.appendChild(stTag);
+        if ((order.mode || '') === 'Доставка') {
+            var dTag = document.createElement('span');
+            dTag.className = 'mode-tag mode-delivery';
+            dTag.textContent = '🚚 Доставка';
+            head.appendChild(dTag);
+        }
+        card.appendChild(head);
+
+        var items = document.createElement('div');
+        items.className = 'kq-items';
+        items.innerHTML = (order.items || []).map(function (i) {
+            return '🍲 ' + i.name + ' × ' + i.qty + (i.note ? '<br><small>↳ ' + i.note + '</small>' : '');
+        }).join('<br>');
+        if (order.comment) {
+            items.innerHTML += '<br><small>💬 ' + order.comment + '</small>';
+        }
+        card.appendChild(items);
+
+        var btns = document.createElement('div');
+        btns.className = 'kq-btns';
+
+        if (st === 'Принят') {
+            var startBtn = document.createElement('button');
+            startBtn.className = 'btn btn-small btn-primary';
+            startBtn.textContent = '▶️ Начать готовить';
+            startBtn.onclick = function () { markStatus(order._key, 'Готовится'); };
+            btns.appendChild(startBtn);
+        }
+        if (st === 'Готовится') {
+            var doneBtn = document.createElement('button');
+            doneBtn.className = 'btn btn-small btn-success';
+            doneBtn.textContent = '✅ Приготовлено';
+            var target = (order.mode === 'Доставка') ? 'Готов к выдаче' : 'Готов к выдаче';
+            doneBtn.onclick = function () { markStatus(order._key, 'Готов к выдаче'); };
+            btns.appendChild(doneBtn);
+            var readyTimeRow = document.createElement('div');
+            readyTimeRow.className = 'ready-row';
+            var tInput = document.createElement('input');
+            tInput.type = 'time';
+            tInput.value = order.readyTime || '';
+            var tBtn = document.createElement('button');
+            tBtn.className = 'btn btn-small btn-outline';
+            tBtn.textContent = '⏰ Время готовности';
+            tBtn.onclick = function () {
+                if (tInput.value && cloudMode) {
+                    firebase.database().ref('orders/' + order._key + '/readyTime').set(tInput.value);
+                }
+            };
+            readyTimeRow.appendChild(tInput);
+            readyTimeRow.appendChild(tBtn);
+            btns.appendChild(readyTimeRow);
+        }
+        if (st === 'Готов к выдаче' && (order.mode || '') !== 'Доставка') {
+            var finBtn = document.createElement('button');
+            finBtn.className = 'btn btn-small btn-outline';
+            finBtn.textContent = '🏁 Забран гостем';
+            finBtn.onclick = function () { markStatus(order._key, 'Завершён'); };
+            btns.appendChild(finBtn);
+        }
+
+        var prioBtn = document.createElement('button');
+        prioBtn.className = 'btn btn-small ' + (kitchenPriorities[order._key] ? 'btn-danger' : 'btn-outline');
+        prioBtn.textContent = kitchenPriorities[order._key] ? '🔥 Снять приоритет' : '🔥 Приоритет';
+        prioBtn.onclick = function () {
+            kitchenPriorities[order._key] = !kitchenPriorities[order._key];
+            if (!kitchenPriorities[order._key]) delete kitchenPriorities[order._key];
+            setLS('stolovaya_kitchen_prio', JSON.stringify(kitchenPriorities));
+            renderKitchenQueue();
+        };
+        btns.appendChild(prioBtn);
+
+        card.appendChild(btns);
+        container.appendChild(card);
+    });
+}
+
+/* ============ СКЛАД ============ */
+var allStock = {};
+var allStockLog = {};
+
+function stockItemsRef() { return 'stock'; }
+function stockLogRef() { return 'stockLog'; }
+
+function startStockListener() {
+    if (!cloudMode) return;
+    firebase.database().ref('stock').on('value', function (snap) {
+        allStock = snap.val() || {};
+        renderStock();
+        renderStockWarnings();
+    });
+    firebase.database().ref('stockLog').on('value', function (snap) {
+        allStockLog = snap.val() || {};
+        renderStockLog();
+    });
+}
+
+function stockStatus(item) {
+    var qty = Number(item.qty) || 0;
+    var min = Number(item.min) || 0;
+    if (qty <= 0) return 'out';
+    if (min > 0 && qty <= min) return 'low';
+    return 'ok';
+}
+
+function renderStockWarnings() {
+    var container = document.getElementById('stock-warnings');
+    if (!container) return;
+    container.innerHTML = '';
+    var warnings = [];
+    Object.keys(allStock).forEach(function (k) {
+        var item = allStock[k];
+        var st = stockStatus(item);
+        if (st === 'out') {
+            warnings.push('⛔ «' + item.name + '» — закончился!' + (item.dishes ? ' Связанные блюда: ' + item.dishes : ''));
+        } else if (st === 'low') {
+            warnings.push('⚠️ «' + item.name + '» — мало (' + item.qty + ' ' + (item.unit || 'шт') + ')');
+        }
+        if (item.expiry) {
+            var exp = new Date(item.expiry);
+            var now = new Date();
+            var days = Math.floor((exp - now) / 86400000);
+            if (days < 0) warnings.push('📅 «' + item.name + '» — срок годности истёк!');
+            else if (days <= 2) warnings.push('📅 «' + item.name + '» — срок годности через ' + (days === 0 ? 'сегодня' : days + ' дн.'));
+        }
+    });
+    if (warnings.length === 0) {
+        container.innerHTML = '<div class="stock-warning" style="border-color:rgba(79,191,127,.4);color:#8FD9A8;">✅ Все остатки в порядке</div>';
+        return;
+    }
+    warnings.forEach(function (w) {
+        var d = document.createElement('div');
+        d.className = 'stock-warning';
+        d.textContent = w;
+        container.appendChild(d);
+    });
+}
+
+function renderStock() {
+    var container = document.getElementById('stock-list');
+    if (!container) return;
+    container.innerHTML = '';
+    var keys = Object.keys(allStock);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Склад пуст. Добавьте первый продукт выше ☝️</div>';
+        return;
+    }
+    keys.forEach(function (k) {
+        var item = allStock[k];
+        item._key = k;
+        var st = stockStatus(item);
+        var div = document.createElement('div');
+        div.className = 'stock-item';
+
+        var grow = document.createElement('div');
+        grow.className = 'grow';
+        var nameEl = document.createElement('div');
+        nameEl.className = 's-name';
+        nameEl.textContent = item.name;
+        var meta = document.createElement('div');
+        meta.className = 's-meta';
+        var metaText = 'Остаток: ' + item.qty + ' ' + (item.unit || 'шт');
+        if (item.expiry) metaText += ' · до ' + item.expiry;
+        if (item.dishes) metaText += ' · для: ' + item.dishes;
+        meta.textContent = metaText;
+        var statusEl = document.createElement('div');
+        if (st === 'out') { statusEl.className = 'stock-out'; statusEl.textContent = '⛔ Закончился'; }
+        else if (st === 'low') { statusEl.className = 'stock-low'; statusEl.textContent = '⚠️ Мало'; }
+        else { statusEl.className = 's-meta'; statusEl.textContent = '✅ В норме'; }
+        grow.appendChild(nameEl);
+        grow.appendChild(meta);
+        grow.appendChild(statusEl);
+        div.appendChild(grow);
+
+        var ctl = document.createElement('div');
+        ctl.className = 'mc-qty';
+        var minus = document.createElement('button');
+        minus.textContent = '−';
+        var val = document.createElement('span');
+        val.className = 'mci-q';
+        val.textContent = item.qty;
+        var plus = document.createElement('button');
+        plus.textContent = '+';
+        minus.onclick = function () {
+            var q = Number(item.qty) || 0;
+            if (q > 0) q--;
+            stockChange(k, q, 'списание');
+        };
+        plus.onclick = function () {
+            stockChange(k, (Number(item.qty) || 0) + 1, 'пополнение');
+        };
+        ctl.appendChild(minus);
+        ctl.appendChild(val);
+        ctl.appendChild(plus);
+        div.appendChild(ctl);
+
+        var del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = '🗑';
+        del.onclick = function () {
+            if (!confirm('Удалить «' + item.name + '» со склада?')) return;
+            if (cloudMode) {
+                firebase.database().ref('stock/' + k).remove();
+                stockAddLog('🗑 Удалён продукт «' + item.name + '»');
+            }
+        };
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+}
+
+function stockChange(key, newQty, type) {
+    var item = allStock[key];
+    if (!item || !cloudMode) return;
+    var upd = { qty: newQty };
+    // если продукт закончился и связаны блюда — предложим отключить их
+    if (newQty <= 0 && item.dishes) {
+        var names = item.dishes.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        if (names.length > 0 && confirm('⛔ «' + item.name + '» закончился.\nОтключить из меню блюда: ' + names.join(', ') + '?')) {
+            allMenuItems.forEach(function (mi) {
+                if (names.indexOf(mi.name) !== -1) {
+                    firebase.database().ref('menu/' + mi._key + '/soldOut').set(true);
+                }
+            });
+        }
+    }
+    firebase.database().ref('stock/' + key).update(upd).then(function () {
+        stockAddLog((type === 'списание' ? '➖' : '➕') + ' «' + item.name + '»: ' + newQty + ' ' + (item.unit || 'шт'));
+        if (newQty <= (Number(item.min) || 0)) {
+            pushNotification('⚠️ Склад: ' + item.name, 'Остаток: ' + newQty + ' ' + (item.unit || 'шт'));
+        }
+    });
+}
+
+function stockAddLog(text) {
+    if (!cloudMode) return;
+    firebase.database().ref('stockLog').push({
+        text: text,
+        time: new Date().toLocaleString()
+    });
+}
+
+function renderStockLog() {
+    var container = document.getElementById('stock-log');
+    if (!container) return;
+    container.innerHTML = '';
+    var keys = Object.keys(allStockLog).reverse();
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока пусто.</div>';
+        return;
+    }
+    keys.slice(0, 30).forEach(function (k) {
+        var e = allStockLog[k];
+        var d = document.createElement('div');
+        d.className = 'stock-log-item';
+        d.textContent = e.time + ' · ' + e.text;
+        container.appendChild(d);
+    });
+}
+
+function renderStockDishesPicker() {
+    var picker = document.getElementById('stock-dishes-picker');
+    if (!picker) return;
+    picker.innerHTML = '';
+    if (allMenuItems.length === 0) {
+        picker.innerHTML = '<div class="muted" style="padding:5px 0;">Меню пока пустое.</div>';
+        return;
+    }
+    allMenuItems.forEach(function (item) {
+        var row = document.createElement('div');
+        row.className = 'check-row';
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.dishName = item.name;
+        var lb = document.createElement('label');
+        lb.style.cssText = 'margin:0;font-weight:400;';
+        lb.textContent = (item.emoji ? item.emoji + ' ' : '') + item.name;
+        row.appendChild(cb);
+        row.appendChild(lb);
+        picker.appendChild(row);
+    });
+}
+
+function addStockItem() {
+    if (!isAdminLoggedIn) return;
+    var name = document.getElementById('stock-name').value.trim();
+    var qty = parseFloat(document.getElementById('stock-qty').value) || 0;
+    var unit = document.getElementById('stock-unit').value;
+    var min = parseFloat(document.getElementById('stock-min').value) || 0;
+    var expiry = document.getElementById('stock-expiry').value || '';
+    var dishes = [];
+    document.querySelectorAll('#stock-dishes-picker input[type="checkbox"]').forEach(function (cb) {
+        if (cb.checked) dishes.push(cb.dataset.dishName);
+    });
+    if (!name) { alert('Напишите название продукта 🙂'); return; }
+    if (!cloudMode) return;
+    firebase.database().ref('stock').push({
+        name: name, qty: qty, unit: unit, min: min, expiry: expiry, dishes: dishes.join(', ')
+    }).then(function () {
+        stockAddLog('➕ Новый продукт «' + name + '»: ' + qty + ' ' + unit);
+        document.getElementById('stock-name').value = '';
+        document.getElementById('stock-qty').value = '1';
+        document.getElementById('stock-min').value = '0';
+        document.getElementById('stock-expiry').value = '';
+        document.querySelectorAll('#stock-dishes-picker input[type="checkbox"]').forEach(function (cb) {
+            cb.checked = false;
+        });
+    });
+}
+
+// запуск склада вместе с приложением
+if (typeof startStockListener === 'function') {
+    window.addEventListener('load', function () {
+        startStockListener();
+    });
+}
+</script>
+<script>
+/* ============ КУРЬЕРЫ: данные ============ */
+var allCouriers = [];
+function startCouriersListener() {
+    if (!cloudMode) return;
+    firebase.database().ref('couriers').on('value', function (snap) {
+        allCouriers = snap.val() || [];
+        fillCourierLoginNames();
+        if (document.getElementById('admin-sec-courier') &&
+            document.getElementById('admin-sec-courier').classList.contains('active')) {
+            renderCouriersAdmin();
+        }
+    });
+}
+
+window.addCourier = function () {
+    if (!isAdminLoggedIn) return;
+    var inp = document.getElementById('courier-name-input');
+    var name = inp.value.trim();
+    if (!name) { alert('Напишите имя курьера 🙂'); return; }
+    if (allCouriers.indexOf(name) !== -1) { alert('Такой курьер уже есть 🙂'); return; }
+    if (cloudMode) {
+        allCouriers.push(name);
+        firebase.database().ref('couriers').set(allCouriers).then(function () {
+            inp.value = '';
+        });
+    }
+};
+
+window.removeCourier = function (name) {
+    if (!isAdminLoggedIn) return;
+    if (!confirm('Удалить курьера «' + name + '»?')) return;
+    allCouriers = allCouriers.filter(function (n) { return n !== name; });
+    if (cloudMode) firebase.database().ref('couriers').set(allCouriers);
+};
+
+window.renderCouriersAdmin = function () {
+    var container = document.getElementById('couriers-list');
+    if (!container) return;
+    container.innerHTML = '';
+    if (allCouriers.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Курьеров пока нет. Добавьте первого ☝️</div>';
+        return;
+    }
+    allCouriers.forEach(function (name) {
+        var div = document.createElement('div');
+        div.className = 'admin-item';
+        var e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = '🚚';
+        var grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong>';
+        grow.querySelector('strong').textContent = name;
+        var del = document.createElement('button');
+        del.className = 'btn btn-danger btn-small';
+        del.textContent = '🗑';
+        del.onclick = function () { removeCourier(name); };
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+};
+
+/* ============ НАЗНАЧЕНИЕ КУРЬЕРОВ В АДМИНКЕ ============ */
+window.renderCourierAdminOrders = function () {
+    var container = document.getElementById('courier-admin-orders');
+    if (!container) return;
+    container.innerHTML = '';
+    var list = Object.keys(allOrders)
+        .map(function (k) { allOrders[k]._key = k; return allOrders[k]; })
+        .filter(function (o) { return (o.mode || '') === 'Доставка'; })
+        .reverse();
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Доставок пока нет.</div>';
+        return;
+    }
+    list.forEach(function (order) {
+        var st = order.status || 'Принят';
+        var div = document.createElement('div');
+        div.className = 'courier-card';
+        var head = document.createElement('div');
+        head.className = 'kq-head';
+        var code = document.createElement('span');
+        code.className = 'code-tag';
+        code.textContent = 'Заказ ' + (order.code || 'F—');
+        var cust = document.createElement('strong');
+        cust.textContent = order.customer || 'Гость';
+        var stTag = document.createElement('span');
+        stTag.className = 'status-tag st-' + st;
+        stTag.textContent = st;
+        if (order.leaveAtDoor) {
+            var doorTag = document.createElement('span');
+            doorTag.className = 'mode-tag mode-takeaway';
+            doorTag.textContent = '🚪 У дверей';
+            head.appendChild(doorTag);
+        }
+        head.appendChild(code);
+        head.appendChild(cust);
+        head.appendChild(stTag);
+        div.appendChild(head);
+
+        var items = document.createElement('div');
+        items.className = 'kq-items';
+        items.innerHTML = (order.items || []).map(function (i) {
+            return '🍲 ' + i.name + ' × ' + i.qty;
+        }).join('<br>');
+        if (order.comment) items.innerHTML += '<br><small>💬 ' + order.comment + '</small>';
+        div.appendChild(items);
+
+        if (order.courier) {
+            var cTag = document.createElement('div');
+            cTag.style.cssText = 'font-size:13px;font-weight:800;color:#9BC4E0;margin-top:4px;';
+            cTag.textContent = '🚚 Курьер: ' + order.courier;
+            div.appendChild(cTag);
+        }
+
+        // фото доставки
+        if (order.deliveryPhoto) {
+            var img = document.createElement('img');
+            img.src = order.deliveryPhoto;
+            img.alt = 'Фото доставки';
+            img.style.cssText = 'max-width:100%;max-height:200px;border-radius:12px;margin-top:8px;border:1px solid rgba(212,175,55,.35);';
+            div.appendChild(img);
+        }
+
+        var row = document.createElement('div');
+        row.className = 'assign-row';
+        var sel = document.createElement('select');
+        sel.innerHTML = '<option value="">— назначить курьера —</option>';
+        allCouriers.forEach(function (n) {
+            var o = document.createElement('option');
+            o.value = n;
+            o.textContent = n;
+            if (order.courier === n) o.selected = true;
+            sel.appendChild(o);
+        });
+        var btn = document.createElement('button');
+        btn.className = 'btn btn-small btn-primary';
+        btn.textContent = order.courier ? '🔄 Сменить курьера' : '🚚 Назначить';
+        btn.onclick = function () {
+            if (!sel.value) { alert('Выберите курьера из списка 🙂'); return; }
+            if (cloudMode) {
+                firebase.database().ref('orders/' + order._key).update({
+                    courier: sel.value,
+                    courierStatus: 'назначен'
+                }).then(function () {
+                    if (cloudMode) {
+                        pushNotification('🚚 Назначен курьер', 'Заказ ' + (order.code || '') + ' → ' + sel.value);
+                    }
+                    renderCourierAdminOrders();
+                });
+            }
+        };
+        row.appendChild(sel);
+        row.appendChild(btn);
+
+        if (order.courier && order.courierStatus !== 'доставлен') {
+            var unbtn = document.createElement('button');
+            unbtn.className = 'btn btn-small btn-outline';
+            unbtn.textContent = '✖ Снять';
+            unbtn.onclick = function () {
+                if (cloudMode) {
+                    firebase.database().ref('orders/' + order._key).update({
+                        courier: null,
+                        courierStatus: null
+                    }).then(function () { renderCourierAdminOrders(); });
+                }
+            };
+            row.appendChild(unbtn);
+        }
+        div.appendChild(row);
+        container.appendChild(div);
+    });
+};
+
+/* ============ ВХОД КУРЬЕРА ============ */
+window.loginCourier = function () {
+    var name = document.getElementById('courier-login-name').value;
+    var pass = document.getElementById('courier-login-pass').value;
+    if (!name) { alert('Выберите своё имя из списка 🙂'); return; }
+    var correct = settings.courierPassword || '020513';
+    if (pass !== correct) {
+        alert('Неверный пароль 🚫\nПопросите администратора подсказать актуальный.');
+        return;
+    }
+    // защита от перебора: пауза 2 сек после 3 неверных попыток
+    courierFails = (courierFails || 0);
+    setLS('stolovaya_courier', name);
+    luxHaptic([15, 30, 15]);
+    showCourierCabinet(name);
+};
+
+var courierFails = 0;
+var courierFailsStamp = 0;
+
+/* ============ КАБИНЕТ КУРЬЕРА ============ */
+window.renderCabTabs = function () {
+    var row = document.getElementById('cab-tabs');
+    if (!row) return;
+    row.innerHTML = '';
+    window.CAB_TABS.forEach(function (t) {
+        var b = document.createElement('button');
+        b.className = 'cab-tab' + (window.currentCabTab === t.id ? ' active' : '');
+        b.textContent = t.title;
+        b.onclick = function () {
+            window.currentCabTab = t.id;
+            renderCabTabs();
+            renderCourierCab();
+        };
+        row.appendChild(b);
+    });
+};
+
+function courierOrdersList() {
+    var my = LS('stolovaya_courier', '');
+    return Object.keys(allOrders)
+        .map(function (k) { allOrders[k]._key = k; return allOrders[k]; })
+        .filter(function (o) {
+            return (o.mode || '') === 'Дelivery' || ((o.mode || '') === 'Доставка' && o.courier === my);
+        })
+        .reverse();
+}
+
+window.renderCourierCab = function () {
+    var container = document.getElementById('courier-cab-list');
+    var statsBox = document.getElementById('courier-stats');
+    if (!container) return;
+    var my = LS('stolovaya_courier', '');
+    var all = Object.keys(allOrders)
+        .map(function (k) { allOrders[k]._key = k; return allOrders[k]; })
+        .filter(function (o) { return (o.mode || '') === 'Доставка' && o.courier === my; })
+        .reverse();
+
+    // статистика
+    if (statsBox) {
+        var inWork = all.filter(function (o) {
+            var cs = o.courierStatus || 'назначен';
+            return cs !== 'доставлен';
+        }).length;
+        var done = all.filter(function (o) { return (o.courierStatus || '') === 'доставлен'; }).length;
+        statsBox.innerHTML =
+            '<div class="cstat-box"><div class="num">' + inWork + '</div><div class="lbl">В работе</div></div>' +
+            '<div class="cstat-box"><div class="num">' + done + '</div><div class="lbl">Доставлено</div></div>';
+    }
+
+    container.innerHTML = '';
+    var st = window.currentCabTab;
+    var list = all.filter(function (o) {
+        var cs = o.courierStatus || 'назначен';
+        var orderStatus = o.status || 'Принят';
+        if (st === 'new') return cs === 'назначен' && orderStatus === 'Готов к выдаче';
+        if (st === 'wait') return cs === 'принят' || (cs === 'назначен' && orderStatus !== 'Готов к выдаче');
+        if (st === 'way') return cs === 'в пути';
+        if (st === 'done') return cs === 'доставлен';
+        return true; // история
+    });
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="muted">В этой вкладке пока пусто 🙂</div>';
+        return;
+    }
+    list.forEach(function (order) {
+        container.appendChild(renderCourierOrderCard(order));
+    });
+};
+
+function renderCourierOrderCard(order) {
+    var st = order.status || 'Принят';
+    var cs = order.courierStatus || 'назначен';
+    var div = document.createElement('div');
+    div.className = 'courier-card';
+
+    var head = document.createElement('div');
+    head.className = 'kq-head';
+    var code = document.createElement('span');
+    code.className = 'code-tag';
+    code.textContent = 'Заказ ' + (order.code || 'F—');
+    var cst = document.createElement('span');
+    cst.className = 'cstat cs-' + cs;
+    cst.textContent = cs;
+    head.appendChild(code);
+    head.appendChild(cst);
+    if (order.leaveAtDoor) {
+        var doorTag = document.createElement('span');
+        doorTag.className = 'mode-tag mode-takeaway';
+        doorTag.textContent = '🚪 У дверей';
+        head.appendChild(doorTag);
+    } else {
+        var handTag = document.createElement('span');
+        handTag.className = 'mode-tag mode-dinein';
+        handTag.textContent = '🤝 В руки';
+        head.appendChild(handTag);
+    }
+    div.appendChild(head);
+
+    var items = document.createElement('div');
+    items.className = 'kq-items';
+    items.innerHTML = (order.items || []).map(function (i) {
+        return '🍲 ' + i.name + ' × ' + i.qty + (i.note ? '<br><small>↳ ' + i.note + '</small>' : '');
+    }).join('<br>');
+    div.appendChild(items);
+
+    var info = document.createElement('div');
+    info.style.cssText = 'font-size:13px;font-weight:600;margin-top:6px;line-height:1.5;';
+    info.innerHTML =
+        '👤 ' + (order.customer || 'Гость') + '<br>' +
+        '⏰ ' + (order.timestamp || '') + '<br>' +
+        (order.comment ? '💬 ' + order.comment : '');
+    div.appendChild(info);
+
+    var btns = document.createElement('div');
+    btns.className = 'kq-btns';
+
+    if (cs === 'назначен') {
+        var accept = document.createElement('button');
+        accept.className = 'btn btn-small btn-primary';
+        accept.textContent = '✅ Принять заказ';
+        accept.onclick = function () {
+            if (cloudMode) firebase.database().ref('orders/' + order._key + '/courierStatus').set('принят')
+                .then(function () { renderCourierCab(); });
+        };
+        btns.appendChild(accept);
+    }
+    if (cs === 'принят' && st === 'Готов к выдаче') {
+        var pick = document.createElement('button');
+        pick.className = 'btn btn-small btn-primary';
+        pick.textContent = '📦 Заказ получен';
+        pick.onclick = function () {
+            if (cloudMode) {
+                firebase.database().ref('orders/' + order._key).update({
+                    courierStatus: 'получен',
+                    status: 'В пути'
+                }).then(function () { renderCourierCab(); });
+            }
+        };
+        btns.appendChild(pick);
+    }
+    if (cs === 'получен') {
+        var way = document.createElement('button');
+        way.className = 'btn btn-small btn-primary';
+        way.textContent = '🛣 В пути';
+        way.onclick = function () {
+            if (cloudMode) firebase.database().ref('orders/' + order._key + '/courierStatus').set('в пути')
+                .then(function () { renderCourierCab(); });
+        };
+        btns.appendChild(way);
+    }
+    if (cs === 'в пути') {
+        if (order.leaveAtDoor) {
+            // обязательное фото перед «доставлен»
+            var photoNote = document.createElement('div');
+            photoNote.style.cssText = 'font-size:12px;font-weight:700;color:var(--accent);margin:6px 0;';
+            photoNote.textContent = '📸 Сделайте фото заказа у двери — без фото нельзя завершить доставку.';
+            btns.appendChild(photoNote);
+
+            var fileInp = document.createElement('input');
+            fileInp.type = 'file';
+            fileInp.accept = 'image/*';
+            fileInp.className = 'btn btn-small btn-outline';
+            fileInp.style.cssText = 'font-family:inherit;font-size:12px;';
+            var prev = document.createElement('img');
+            prev.className = 'courier-photo-prev';
+            var tmpPhoto = null;
+            fileInp.onchange = function () {
+                if (!fileInp.files || !fileInp.files[0]) return;
+                compressImage(fileInp.files[0], 800, function (dataURL) {
+                    tmpPhoto = dataURL;
+                    prev.src = dataURL;
+                    prev.style.display = 'block';
+                });
+            };
+            btns.appendChild(fileInp);
+            btns.appendChild(prev);
+
+            var doneBtn = document.createElement('button');
+            doneBtn.className = 'btn btn-small btn-success';
+            doneBtn.textContent = '📍 Доставка завершена';
+            doneBtn.onclick = function () {
+                if (!tmpPhoto) {
+                    alert('Сначала сделайте фото заказа у двери 📸\nБез фото отметить доставку нельзя.');
+                    return;
+                }
+                if (cloudMode) {
+                    firebase.database().ref('orders/' + order._key).update({
+                        courierStatus: 'доставлен',
+                        status: 'Доставлен',
+                        deliveryPhoto: tmpPhoto
+                    }).then(function () {
+                        renderCourierCab();
+                        alert('Отлично! Заказ отмечен как доставленный 📦\nПокупатель завершит его, когда заберёт.');
+                    });
+                }
+            };
+            btns.appendChild(doneBtn);
+        } else {
+            // передача в руки: завершаем сразу
+            var doneBtn2 = document.createElement('button');
+            doneBtn2.className = 'btn btn-small btn-success';
+            doneBtn2.textContent = '📍 Доставка завершена';
+            doneBtn2.onclick = function () {
+                if (cloudMode) {
+                    firebase.database().ref('orders/' + order._key).update({
+                        courierStatus: 'доставлен',
+                        status: 'Завершён'
+                    }).then(function () {
+                        renderCourierCab();
+                        alert('Отлично! Заказ передан в руки 🤝');
+                    });
+                }
+            };
+            btns.appendChild(doneBtn2);
+        }
+    }
+    if (btns.children.length > 0) div.appendChild(btns);
+    return div;
+}
+
+window.logoutCourier = function () {
+    if (!confirm('Выйти из кабинета курьера?')) return;
+    try { localStorage.removeItem('stolovaya_courier'); } catch (e) {}
+    document.getElementById('courier-overlay').classList.remove('show');
+};
+
+/* ============ СИНХРОНИЗАЦИЯ СТАТУСОВ КУРЬЕРА С ЗАКАЗАМИ ============ */
+var _origStartOrdersListener = (typeof startOrdersListener === 'function') ? startOrdersListener : null;
+if (_origStartOrdersListener) {
+    startOrdersListener = function () {
+        _origStartOrdersListener();
+        // перерисовываем кабинет курьера, если открыт
+        if (document.getElementById('courier-overlay') &&
+            document.getElementById('courier-overlay').classList.contains('show') &&
+            document.getElementById('courier-cabinet').style.display !== 'none') {
+            renderCourierCab();
+        }
+    };
+}
+
+// запуск слушателей курьеров
+window.addEventListener('load', function () {
+    startCouriersListener();
+});
+</script>
+<script>
+/* ============ ЛОЯЛЬНОСТЬ ============ */
+var LOYAL_LEVELS = [
+    { min: 600, name: '💎 Золото' },
+    { min: 300, name: '🥇 Серебро' },
+    { min: 100, name: '🥈 Бронза' },
+    { min: 0,   name: '🥉 Новичок' }
+];
+
+function loyalLevelFor(points) {
+    var p = Number(points) || 0;
+    for (var i = 0; i < LOYAL_LEVELS.length; i++) {
+        if (p >= LOYAL_LEVELS[i].min) return LOYAL_LEVELS[i];
+    }
+    return LOYAL_LEVELS[LOYAL_LEVELS.length - 1];
+}
+
+var allLoyalty = {};
+function startLoyaltyListener() {
+    if (!cloudMode) return;
+    firebase.database().ref('loyalty').on('value', function (snap) {
+        allLoyalty = snap.val() || {};
+        if (document.getElementById('admin-sec-loyalty') &&
+            document.getElementById('admin-sec-loyalty').classList.contains('active')) {
+            renderLoyaltyAdmin();
+        }
+        updateProfileLoyalty();
+    });
+}
+
+function myLoyalty() {
+    return allLoyalty[deviceId] || { points: 0, log: {} };
+}
+
+function awardLoyaltyPoints(orderKey) {
+    if (!cloudMode) return;
+    var order = allOrders[orderKey];
+    if (!order) return;
+    if (order.loyaltyAwarded) return; // защита от повторного начисления
+    var perOrder = Number(settings.loyaltyPointsPerOrder);
+    if (!perOrder || perOrder < 0) perOrder = 10;
+    var key = order.deviceId || ('name_' + (order.customer || 'Гость'));
+    var cur = allLoyalty[key] || { points: 0, log: {}, name: order.customer || 'Гость' };
+    cur.name = order.customer || cur.name || 'Гость';
+    cur.points = (Number(cur.points) || 0) + perOrder;
+    cur.log = cur.log || {};
+    cur.log['e' + Date.now()] = {
+        text: '➕ ' + perOrder + ' баллов · заказ ' + (order.code || ''),
+        time: new Date().toLocaleString()
+    };
+    cur.ach = cur.ach || {};
+    checkAchievements(cur);
+    firebase.database().ref('loyalty/' + key).set(cur);
+    firebase.database().ref('orders/' + orderKey + '/loyaltyAwarded').set(true);
+}
+
+window.saveLoyaltyPoints = function () {
+    if (!isAdminLoggedIn) return;
+    var val = parseInt(document.getElementById('loyalty-points-input').value, 10);
+    if (isNaN(val) || val < 0) { alert('Введите число баллов от 0 🙂'); return; }
+    if (cloudMode) {
+        firebase.database().ref('settings/loyaltyPointsPerOrder').set(val).then(function () {
+            alert('Сохранено: ' + val + ' баллов за завершённый заказ ✅');
+        });
+    }
+};
+
+window.renderLoyaltyAdmin = function () {
+    var container = document.getElementById('loyalty-admin-list');
+    if (!container) return;
+    container.innerHTML = '';
+    var inp = document.getElementById('loyalty-points-input');
+    if (inp && !inp.value) inp.value = settings.loyaltyPointsPerOrder || 10;
+    var keys = Object.keys(allLoyalty);
+    if (keys.length === 0) {
+        container.innerHTML = '<div class="muted" style="padding:5px 0;">Пока нет участников программы. Баллы начнут копиться после первых завершённых заказов.</div>';
+        return;
+    }
+    keys.sort(function (a, b) { return (allLoyalty[b].points || 0) - (allLoyalty[a].points || 0); });
+    keys.forEach(function (k) {
+        var u = allLoyalty[k];
+        var lvl = loyalLevelFor(u.points);
+        var div = document.createElement('div');
+        div.className = 'admin-item';
+        var e = document.createElement('span');
+        e.className = 'a-emoji';
+        e.textContent = '💎';
+        var grow = document.createElement('div');
+        grow.className = 'grow';
+        grow.innerHTML = '<strong></strong><br><span></span>';
+        grow.querySelector('strong').textContent = u.name || 'Гость';
+        grow.querySelector('span').textContent = (u.points || 0) + ' баллов · ' + lvl.name;
+        var achCount = Object.keys(u.ach || {}).length;
+        if (achCount > 0) {
+            var achTag = document.createElement('div');
+            achTag.style.cssText = 'font-size:12px;color:var(--accent);font-weight:700;';
+            achTag.textContent = '🏆 Достижений: ' + achCount;
+            grow.appendChild(achTag);
+        }
+        var adj = document.createElement('div');
+        adj.className = 'a-btns';
+        var addBtn = document.createElement('button');
+        addBtn.className = 'btn btn-small btn-outline';
+        addBtn.textContent = '+10';
+        addBtn.onclick = function () {
+            var cur = allLoyalty[k] || { points: 0 };
+            firebase.database().ref('loyalty/' + k + '/points').set((Number(cur.points) || 0) + 10);
+            firebase.database().ref('loyalty/' + k + '/log/e' + Date.now()).set({
+                text: '➕ 10 баллов · вручено администратором',
+                time: new Date().toLocaleString()
+            });
+        };
+        var subBtn = document.createElement('button');
+        subBtn.className = 'btn btn-small btn-outline';
+        subBtn.textContent = '−10';
+        subBtn.onclick = function () {
+            var cur = allLoyalty[k] || { points: 0 };
+            var np = Math.max(0, (Number(cur.points) || 0) - 10);
+            firebase.database().ref('loyalty/' + k + '/points').set(np);
+            firebase.database().ref('loyalty/' + k + '/log/e' + Date.now()).set({
+                text: '➖ 10 баллов · списано администратором',
+                time: new Date().toLocaleString()
+            });
+        };
+        adj.appendChild(addBtn);
+        adj.appendChild(subBtn);
+        div.appendChild(e);
+        div.appendChild(grow);
+        div.appendChild(adj);
+        container.appendChild(div);
+    });
+};
+
+/* Личная лояльность в профиле */
+var _origOpenProfileModal = (typeof openProfileModal === 'function') ? openProfileModal : null;
+if (_origOpenProfileModal) {
+    openProfileModal = function () {
+        _origOpenProfileModal();
+        updateProfileLoyalty();
+    };
+}
+
+function updateProfileLoyalty() {
+    var box = document.getElementById('profile-loyalty');
+    if (!box) {
+        var stats = document.getElementById('profile-stats');
+        if (!stats) return;
+        box = document.createElement('div');
+        box.id = 'profile-loyalty';
+        box.style.cssText = 'background:#0C0D0F;border:1px solid var(--card-border);border-radius:14px;padding:12px;margin-bottom:12px;';
+        stats.parentNode.insertBefore(box, stats.nextSibling);
+    }
+    var lo = myLoyalty();
+    var lvl = loyalLevelFor(lo.points);
+    var nextLvl = null;
+    for (var i = 0; i < LOYAL_LEVELS.length; i++) {
+        if (LOYAL_LEVELS[i].min > (Number(lo.points) || 0)) { nextLvl = LOYAL_LEVELS[i]; break; }
+    }
+    var html = '<div style="font-weight:900;color:var(--accent);margin-bottom:4px;">' + lvl.name + ' · ' + (lo.points || 0) + ' баллов</div>';
+    if (nextLvl) {
+        var prevMin = lvl.min || 0;
+        var pct = Math.min(100, Math.round(((lo.points - prevMin) / Math.max(1, nextLvl.min - prevMin)) * 100));
+        html += '<div class="ach-progress"><div style="width:' + pct + '%;"></div></div>';
+        html += '<div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;">До «' + nextLvl.name + '»: ' + (nextLvl.min - (lo.points || 0)) + ' баллов</div>';
+    }
+    // достижения
+    var ach = lo.ach || {};
+    var ACH_DEFS = [
+        { id: 'first1',  ico: '🎉', name: 'Первый заказ',   need: 1 },
+        { id: 'order10', ico: '🔟', name: '10 заказов',     need: 10 },
+        { id: 'order25', ico: '🎯', name: '25 заказов',     need: 25 },
+        { id: 'order50', ico: '🏆', name: '50 заказов',     need: 50 },
+        { id: 'regular', ico: '💛', name: 'Постоянный гость', need: 5 }
+    ];
+    html += '<div style="font-weight:800;margin-top:10px;">🏆 Достижения</div>';
+    ACH_DEFS.forEach(function (a) {
+        var got = !!ach[a.id];
+        html += '<div class="ach-item' + (got ? '' : ' locked') + '">' +
+            '<span class="a-ico">' + a.ico + '</span>' +
+            '<span><span class="a-name">' + a.name + '</span><br>' +
+            '<span class="a-desc">' + (got ? 'Получено ✅' : 'Нужно заказов: ' + a.need) + '</span>' +
+            '</span></div>';
+    });
+    // история баллов
+    var logKeys = Object.keys(lo.log || {}).reverse();
+    if (logKeys.length > 0) {
+        html += '<div style="font-weight:800;margin-top:10px;">📜 История баллов</div>';
+        logKeys.slice(0, 10).forEach(function (k) {
+            html += '<div class="stock-log-item">' + (lo.log[k].time || '') + ' · ' + lo.log[k].text + '</div>';
+        });
+    }
+    box.innerHTML = html;
+}
+
+/* Начисление при завершении заказа */
+var _origMarkStatus = (typeof markStatus === 'function') ? markStatus : null;
+if (_origMarkStatus) {
+    markStatus = function (key, status) {
+        _origMarkStatus(key, status);
+        if (status === 'Завершён') {
+            awardLoyaltyPoints(key);
+        }
+    };
+}
+var _origConfirmDeliveryReceived = (typeof confirmDeliveryReceived === 'function') ? confirmDeliveryReceived : null;
+if (_origConfirmDeliveryReceived) {
+    confirmDeliveryReceived = function (orderKey) {
+        _origConfirmDeliveryReceived(orderKey);
+        awardLoyaltyPoints(orderKey);
+    };
+}
+
+/* ============ ДОСТИЖЕНИЯ ============ */
+function checkAchievements(cur) {
+    if (!cur || !cur.log) return;
+    var completed = 0;
+    Object.keys(allOrders).forEach(function (k) {
+        var o = allOrders[k];
+        if ((o.deviceId || '') === deviceId && o.status === 'Завершён') completed++;
+    });
+    var counts = { first1: 1, order10: 10, order25: 25, order50: 50, regular: 5 };
+    Object.keys(counts).forEach(function (id) {
+        if (completed >= counts[id] && !cur.ach[id]) {
+            cur.ach[id] = true;
+            cur.log['a' + Date.now() + id] = {
+                text: '🏆 Достижение получено!',
+                time: new Date().toLocaleString()
+            };
+        }
+    });
+}
+
+/* ============ АНАЛИТИКА ============ */
+window.renderAnalytics = function () {
+    var body = document.getElementById('analytics-body');
+    if (!body) return;
+    var period = document.getElementById('analytics-period') ? document.getElementById('analytics-period').value : 'all';
+
+    var now = new Date();
+    var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var weekStart = todayStart - 6 * 86400000;
+
+    var list = Object.keys(allOrders).map(function (k) { allOrders[k]._key = k; return allOrders[k]; });
+    if (period === 'today') {
+        list = list.filter(function (o) { return parseOrderTime(o.timestamp) >= todayStart; });
+    } else if (period === 'week') {
+        list = list.filter(function (o) { return parseOrderTime(o.timestamp) >= weekStart; });
+    }
+
+    var total = list.length;
+    var done = list.filter(function (o) { return o.status === 'Завершён'; }).length;
+    var active = total - done;
+    var cancelled = 0; // статус отмены в системе нет — считаем активные незавершённые
+    var deliveries = list.filter(function (o) { return (o.mode || '') === 'Доставка'; });
+    var delivered = deliveries.filter(function (o) { return (o.courierStatus || '') === 'доставлен'; }).length;
+
+    // популярность блюд
+    var dishCount = {};
+    list.forEach(function (o) {
+        (o.items || []).forEach(function (i) {
+            dishCount[i.name] = (dishCount[i.name] || 0) + (i.qty || 1);
+        });
+    });
+    var dishArr = Object.keys(dishCount).map(function (n) { return { name: n, count: dishCount[n] }; });
+    dishArr.sort(function (a, b) { return b.count - a.count; });
+    var maxCount = dishArr.length ? dishArr[0].count : 1;
+
+    // активность по дням
+    var byDay = {};
+    list.forEach(function (o) {
+        var d = parseOrderTime(o.timestamp);
+        if (!d) return;
+        var day = new Date(d).toLocaleDateString();
+        byDay[day] = (byDay[day] || 0) + 1;
+    });
+    var dayArr = Object.keys(byDay).map(function (d) { return { day: d, count: byDay[d] }; });
+    dayArr.sort(function (a, b) { return parseOrderTime(a.day) - 0 || 0; });
+    var maxDay = dayArr.length ? Math.max.apply(null, dayArr.map(function (x) { return x.count; })) : 1;
+
+    // загруженность кухни
+    var cooking = list.filter(function (o) { return o.status === 'Готовится'; }).length;
+    var readyQ = list.filter(function (o) { return o.status === 'Готов к выдаче'; }).length;
+
+    // курьеры: эффективность
+    var courierStats = {};
+    deliveries.forEach(function (o) {
+        if (!o.courier) return;
+        if (!courierStats[o.courier]) courierStats[o.courier] = { assigned: 0, delivered: 0 };
+        courierStats[o.courier].assigned++;
+        if ((o.courierStatus || '') === 'доставлен') courierStats[o.courier].delivered++;
+    });
+
+    if (total === 0) {
+        body.innerHTML = '<div class="muted">За этот период заказов нет. Статистика появится, как только начнут поступать заказы 📊</div>';
+        return;
+    }
+
+    var html = '<div class="an-num-row">' +
+        '<div class="an-num"><div class="n">' + total + '</div><div class="l">Всего заказов</div></div>' +
+        '<div class="an-num"><div class="n">' + done + '</div><div class="l">Завершено</div></div>' +
+        '<div class="an-num"><div class="n">' + active + '</div><div class="l">В работе</div></div>' +
+        '</div>';
+    html += '<div class="an-num-row">' +
+        '<div class="an-num"><div class="n">' + deliveries.length + '</div><div class="l">Доставок</div></div>' +
+        '<div class="an-num"><div class="n">' + delivered + '</div><div class="l">Доставлено курьерами</div></div>' +
+        '<div class="an-num"><div class="n">' + (done / Math.max(1, total) * 100).toFixed(0) + '%</div><div class="l">Завершённых</div></div>' +
+        '</div>';
+
+    if (dishArr.length > 0) {
+        html += '<h4 style="margin:14px 0 8px;">🔥 Самые популярные блюда</h4>';
+        dishArr.slice(0, 5).forEach(function (d) {
+            html += '<div class="an-row"><span class="an-name">' + d.name + '</span>' +
+                '<span class="an-track"><span class="an-bar" style="width:' + (d.count / maxCount * 100) + '%;"></span></span>' +
+                '<span class="an-val">' + d.count + '</span></div>';
+        });
+        var least = dishArr.slice(-3).reverse().filter(function (d) { return d.count < maxCount; });
+        if (least.length > 0) {
+            html += '<h4 style="margin:14px 0 8px;">🍂 Реже всего заказывают</h4>';
+            least.forEach(function (d) {
+                html += '<div class="an-row"><span class="an-name">' + d.name + '</span>' +
+                    '<span class="an-track"><span class="an-bar" style="width:' + Math.max(4, d.count / maxCount * 100) + '%;"></span></span>' +
+                    '<span class="an-val">' + d.count + '</span></div>';
+            });
+        }
+    }
+
+    html += '<h4 style="margin:14px 0 8px;">📅 Заказы по дням</h4>';
+    dayArr.slice(-7).forEach(function (d) {
+        html += '<div class="an-row"><span class="an-name">' + d.day + '</span>' +
+            '<span class="an-track"><span class="an-bar" style="width:' + (d.count / maxDay * 100) + '%;"></span></span>' +
+            '<span class="an-val">' + d.count + '</span></div>';
+    });
+
+    html += '<h4 style="margin:14px 0 8px;">🍳 Загруженность кухни</h4>' +
+        '<div class="an-row"><span class="an-name">Готовятся сейчас</span>' +
+        '<span class="an-val">' + cooking + '</span></div>' +
+        '<div class="an-row"><span class="an-name">Готовы к выдаче</span>' +
+        '<span class="an-val">' + readyQ + '</span></div>';
+
+    var cKeys = Object.keys(courierStats);
+    if (cKeys.length > 0) {
+        html += '<h4 style="margin:14px 0 8px;">🚚 Эффективность курьеров</h4>';
+        cKeys.forEach(function (n) {
+            var s = courierStats[n];
+            html += '<div class="an-row"><span class="an-name">' + n + '</span>' +
+                '<span class="an-track"><span class="an-bar" style="width:' + (s.delivered / Math.max(1, s.assigned) * 100) + '%;"></span></span>' +
+                '<span class="an-val">' + s.delivered + '/' + s.assigned + '</span></div>';
+        });
+    }
+
+    body.innerHTML = html;
+};
+
+function parseOrderTime(str) {
+    if (!str) return 0;
+    var d = new Date(str);
+    return isNaN(d.getTime()) ? 0 : d.getTime();
+}
+
+/* ============ ФИНАЛЬНЫЙ ЗАПУСК ВСЕГО НОВОГО ============ */
+window.addEventListener('load', function () {
+    startLoyaltyListener();
+});
+</script>
+
+</body>
+</html>
